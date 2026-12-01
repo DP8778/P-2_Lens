@@ -1,0 +1,66 @@
+/** Rohlik Group research figures. Amounts in EUR millions, fiscal years end on 30 April.
+ * Figures are transcribed from the cited company documents, not price/market data.
+ * Management-account history and secondary reporting are explicitly distinguished.
+ */
+export const rohlikSources = {
+  overview: "https://www.rohlik.fund/public/files/ke-stazeni-en/rohlik_company_overview-.pdf#page=7",
+  annual2025: "https://www.rohlik.fund/public/files/ke-stazeni-en/rohlik-group-annual-report-fy-2025.pdf",
+  annual2026: "https://www.rohlik.fund/public/files/ke-stazeni-en/vyrocni-zprava-rohlik-group-fy-2026_eng.pdf",
+  company2026: "https://www.rohlik.fund/rohlik-group",
+  prospectus: "https://assets-eu-01.kc-usercontent.com/23883f12-8a12-01af-3f05-426faedce691/bb8b2535-03ad-4f58-8dd8-127453dd1b23/JT_Rohlik%20Bonds_Prospekt%2BKID_2024.pdf#page=103",
+  ownership2025: "https://cdn.rohlik.cz/files/finance/RFII_annual_report_final.pdf#page=22",
+  bonds: "https://rohlikdluhopisy.cz/",
+  fundReports: "https://www.rohlik.fund/dokumenty-ke-stazeni",
+  "2026Summary": "https://www.seznamzpravy.cz/clanek/ekonomika-firmy-rohlik-se-blizi-k-cernym-cislum-trzby-skupiny-prekonaly-36-miliard-316223",
+} as const;
+
+export type Evidence = "company-management" | "audited" | "company-summary" | "press-summary";
+export const rohlikRevenue: ReadonlyArray<{ endYear: number; millionEur: number; evidence: Evidence; source: string }> = [
+  { endYear: 2020, millionEur: 172, evidence: "company-management", source: rohlikSources.overview },
+  { endYear: 2021, millionEur: 326, evidence: "company-management", source: rohlikSources.overview },
+  { endYear: 2022, millionEur: 498, evidence: "company-management", source: rohlikSources.overview },
+  { endYear: 2023, millionEur: 633, evidence: "company-management", source: rohlikSources.overview },
+  { endYear: 2024, millionEur: 830.589, evidence: "audited", source: `${rohlikSources.annual2025}#page=18` },
+  { endYear: 2025, millionEur: 1114.353, evidence: "audited", source: `${rohlikSources.annual2025}#page=18` },
+  { endYear: 2026, millionEur: 1480, evidence: "company-summary", source: rohlikSources.company2026 },
+];
+
+export const rohlikAudited: ReadonlyArray<{
+  endYear: number; revenue: number; grossProfit: number; operatingLoss: number;
+  netLoss: number; borrowings: number; leases: number; cash: number; netDebt: number;
+  equity: number; restated: boolean;
+}> = [
+  { endYear: 2024, revenue: 830.589, grossProfit: 282.125, operatingLoss: -78.744, netLoss: -94.419,
+    borrowings: 66.463, leases: 134.526, cash: 48.013, netDebt: 152.976, equity: 106.874, restated: true },
+  { endYear: 2025, revenue: 1114.353, grossProfit: 389.417, operatingLoss: -72.821, netLoss: -92.641,
+    borrowings: 80.671, leases: 138.704, cash: 41.597, netDebt: 177.778, equity: 92.282, restated: false },
+];
+
+/** 2026 is a press transcription of the published group annual report, pending direct table reconciliation.
+ * It is NOT inserted into the audited debt-component series. */
+export const rohlik2026Reported = { grossDebtIncludingLeases: 319.4, netLoss: -66.1,
+  adjustedEbitda: 23.2, operatingCashFlow: 12.7, source: rohlikSources["2026Summary"] } as const;
+
+/** Share capital percentages at the date of the 2024 bond prospectus; not a current cap table. */
+export const rohlikOwners2024 = [
+  { name: "Rohlik.cz investment a.s. / Tomáš Čupr", percentage: 40.27 },
+  { name: "Vitavest / Index Ventures", percentage: 12.83 },
+  { name: "EMEH RHLK", percentage: 9.59 },
+  { name: "Sofina Ventures", percentage: 8.90 },
+  { name: "EBRD", percentage: 7.30 },
+  { name: "Partech Growth II", percentage: 6.84 },
+  { name: "Ostatní akcionáři", percentage: 14.27 },
+] as const;
+
+export const historicalFilingArchive = [
+  { name: "VELKÁ PECKA · 2016", explanation: "Výroční zpráva české provozní společnosti. Jiná právnická osoba než konsolidovaná skupina.", url: "https://drive.google.com/file/d/15_5dDo8Q5TJHGTKTxicFpRdrTmHYclU4/view" },
+  { name: "VELKÁ PECKA · období do dubna 2018", explanation: "Historická výroční zpráva provozní společnosti, v archivu označená jako 2017.", url: "https://drive.google.com/file/d/1u0RUsT0N-dOhjSblwPWYvR8sr3ngQQha/view" },
+  { name: "Rohlik.cz Investment · duben 2019", explanation: "Auditovaná konsolidovaná výroční zpráva dřívějšího holdingu.", url: "https://drive.google.com/file/d/155VWGQYCRvHzsOH5CV45NhSFc5OGKPeC/view" },
+  { name: "Rohlik.cz Investment · duben 2020", explanation: "Auditovaná konsolidovaná výroční zpráva dřívějšího holdingu.", url: "https://drive.google.com/file/d/1OaRFtltlV-jrE4Jw5rV8h2ZL7G9DPkt7/view" },
+  { name: "Rohlik.cz Investment · duben 2021", explanation: "Auditovaná konsolidovaná výroční zpráva dřívějšího holdingu.", url: "https://drive.google.com/file/d/16IH7FJCzwO8kutOvEnGVWLwA5XCaGe1K/view" },
+  { name: "Rohlik.cz Investment · duben 2022", explanation: "Auditovaná konsolidovaná výroční zpráva dřívějšího holdingu.", url: "https://drive.google.com/file/d/1zfA4HXZeb5dEP-NlHrv6B-7Ve4VxshmT/view" },
+  { name: "Rohlik.cz Investment · duben 2023", explanation: "Auditovaná konsolidovaná výroční zpráva dřívějšího holdingu.", url: "https://drive.google.com/file/d/1CeRNiABEpvPdTndRtld8sVUrJ1f1omrM/view" },
+  { name: "Rohlik.cz Investment · duben 2024", explanation: "Auditovaná konsolidovaná závěrka dřívějšího holdingu; současně již existuje Rohlik Group.", url: "https://drive.google.com/file/d/12Kk3kic1QL5HqnZdddxyi_1BeY_-B8Qt/view" },
+  { name: "Rohlik Group · k 30. 4. 2025", explanation: "Auditovaná konsolidovaná závěrka IFRS včetně opraveného srovnání k dubnu 2024.", url: rohlikSources.annual2025 },
+  { name: "Rohlik Group · k 30. 4. 2026", explanation: "Novější konsolidovaná výroční zpráva; aktuální výchozí dokument pro další aktualizaci čísel.", url: rohlikSources.annual2026 },
+] as const;
