@@ -12,3 +12,453 @@
 .archive{border-top:1px solid var(--color-border-default)}.archive a{display:grid;grid-template-columns:65px 1fr 30px;gap:20px;padding:23px 8px;border-bottom:1px solid var(--color-border-default);text-decoration:none;color:var(--color-text-primary)}.archive a:hover{background:var(--color-bg-subtle)}.archive a>span{color:var(--color-data-accent);font-size:13px}.archive strong{font-weight:570}.archive p{margin-top:5px}.archiveNote{margin-top:23px;color:var(--color-text-secondary);font-size:13px;line-height:1.7}.footer{display:grid;grid-template-columns:200px 1fr;gap:25px;margin-top:85px;padding:28px 0;border-top:1px solid var(--color-border-default)}.footer strong{font-size:13px}
 @media(max-width:900px){.heroMain{grid-template-columns:1fr;min-height:0;gap:35px}.hero h1{margin-top:30px}.heroAside{max-width:600px}.debtRow{grid-template-columns:70px 1fr 90px}.debtRow>small{grid-column:2/-1;margin-top:-15px}.ownerLayout{grid-template-columns:1fr}.caption{display:block}.caption>span:last-child{margin-top:12px}}
 @media(max-width:640px){.page{width:calc(100% - 30px);padding-top:18px}.heroMeta{display:block;padding:18px}.heroMeta span{display:block;margin:4px 0}.heroMain{padding:30px 22px}.hero h1{font-size:clamp(64px,18vw,100px)}.toc{padding:0 12px}.toc a{padding:13px}.disclosure,.footer{grid-template-columns:1fr;gap:8px}.section{padding-top:75px}.kpis,.explainGrid,.resultStrip{grid-template-columns:1fr}.kpis>div{min-height:145px}.kpis strong{margin-top:20px}.figure{padding:18px}.figureTop{display:block}.figureTop>span{display:block;margin-top:8px}.revenueChart{grid-template-columns:32px 1fr;height:270px}.revenueBars{gap:3px}.revenueColumn>strong{font-size:9px;writing-mode:vertical-rl;transform:rotate(180deg)}.revenueColumn>span{font-size:10px}.debtRow{grid-template-columns:55px 1fr 70px;gap:8px}.debtRow>b{font-size:11px}.debtRow>small{font-size:10px}.resultStrip>div+div{border-left:0;border-top:1px solid var(--color-border-default)}.ownerCard,.ownerSide{padding:20px}.archive a{grid-template-columns:30px 1fr 20px;gap:10px}}
+
+.moneyFlow {
+  margin-top: 76px;
+  padding-top: 56px;
+  border-top: 1px solid var(--color-border-default);
+  scroll-margin-top: 24px;
+}
+.flowHeading,
+.costHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 26px;
+}
+.flowHeading h2 {
+  margin: 11px 0 0;
+  font-size: clamp(31px, 4vw, 48px);
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+.flowHeading > p,
+.costHeading > p {
+  max-width: 470px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.revenueSource {
+  display: grid;
+  grid-template-columns: 1fr 36px 1fr;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+  padding: 24px 28px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 15px;
+  background: var(--color-bg-surface);
+}
+.sourceIntro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sourceIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  background: var(--color-bg-subtle);
+  color: var(--color-data-accent);
+  font-size: 23px;
+}
+.sourceIntro > div,
+.sourceTotal {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sourceIntro .overline {
+  font-size: 9px;
+}
+.sourceIntro strong {
+  font-size: 18px;
+  font-weight: 570;
+  letter-spacing: -0.025em;
+}
+.sourceIntro small,
+.sourceTotal > small {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.sourceArrow {
+  text-align: center;
+  color: var(--color-data-accent);
+  font-size: 24px;
+}
+.sourceTotal {
+  padding-left: 24px;
+  border-left: 1px solid var(--color-border-default);
+}
+.sourceTotal > span {
+  font-size: 9px;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.sourceTotal > strong {
+  font-size: 30px;
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.sourceTotal > strong small {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.sourceNote {
+  grid-column: 1/-1;
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-border-default);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.waterfallFigure {
+  padding-bottom: 23px;
+}
+.waterfallScroll {
+  overflow-x: auto;
+  margin: 18px -8px 0;
+  padding: 0 8px;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+.waterfall {
+  display: block;
+  width: 100%;
+  min-width: 880px;
+  height: auto;
+  overflow: visible;
+}
+.chartGrid {
+  stroke: var(--color-border-default);
+  stroke-width: 1;
+}
+.zeroLine {
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+.axisLabel {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+  font-family: inherit;
+}
+.categoryLabel {
+  fill: var(--color-text-secondary);
+  font-size: 10px;
+  font-family: inherit;
+}
+.connector {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.barValue {
+  fill: var(--color-text-primary);
+  font-size: 10px;
+  font-weight: 650;
+  font-family: inherit;
+}
+.barValueInside {
+  fill: var(--color-bg-surface);
+}
+.waterfallRevenue {
+  fill: var(--color-data-accent);
+}
+.waterfallCost {
+  fill: var(--color-border-strong);
+}
+.waterfallSubtotal {
+  fill: var(--color-text-primary);
+}
+.waterfallGain {
+  fill: #4c9a7a;
+}
+.waterfallLoss {
+  fill: #bd655f;
+}
+.chartNote {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-default);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.chartNote > span:first-child {
+  max-width: 720px;
+}
+.chartNote .sourceLink {
+  white-space: nowrap;
+}
+.costSection {
+  margin-top: 54px;
+}
+.costHeading {
+  margin-bottom: 20px;
+}
+.costHeading h3 {
+  margin: 9px 0 0;
+  font-size: 27px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.costGrid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.15fr 1.15fr;
+  gap: 12px;
+  align-items: stretch;
+}
+.costCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 14px;
+  background: var(--color-bg-surface);
+}
+.costEyebrow {
+  display: block;
+  color: var(--color-data-accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.costTotal {
+  display: block;
+  margin: 30px 0 2px;
+  font-size: clamp(29px, 3vw, 39px);
+  line-height: 1;
+  font-weight: 560;
+  letter-spacing: -0.055em;
+}
+.costTotal small {
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.costShare {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.costTrack,
+.costItemTrack {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-bg-subtle);
+}
+.costTrack {
+  margin-top: 17px;
+}
+.costTrack i,
+.costItemTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-data-accent);
+}
+.costOfSales p {
+  margin: 18px 0 auto;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.costSource {
+  display: block;
+  margin-top: 18px;
+  font-size: 10px;
+}
+.costCardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.costCardHead h4 {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+.costCardTotal {
+  text-align: right;
+  white-space: nowrap;
+}
+.costCardTotal strong {
+  display: block;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.costCardTotal small {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+.costItems {
+  display: grid;
+  gap: 12px;
+}
+.costItemLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.costItemLabel span {
+  color: var(--color-text-secondary);
+}
+.costItemLabel strong {
+  white-space: nowrap;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.costItemTrack {
+  height: 4px;
+}
+.costItemTrack i {
+  background: var(--color-border-strong);
+}
+.costCard:not(.costOfSales) .costItem:first-child .costItemTrack i {
+  background: var(--color-data-accent);
+}
+.costCaveat {
+  margin: 14px 0 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .costGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .costOfSales {
+    grid-column: 1/-1;
+  }
+  .flowHeading,
+  .costHeading {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .flowHeading > p,
+  .costHeading > p {
+    max-width: 680px;
+  }
+}
+@media (max-width: 640px) {
+  .moneyFlow {
+    margin-top: 55px;
+    padding-top: 36px;
+  }
+  .revenueSource {
+    grid-template-columns: 1fr 24px 1fr;
+    gap: 10px;
+    padding: 18px 15px;
+  }
+  .sourceIntro {
+    gap: 9px;
+  }
+  .sourceIcon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    font-size: 18px;
+  }
+  .sourceIntro .overline,
+  .sourceTotal > span {
+    font-size: 8px;
+  }
+  .sourceIntro strong {
+    font-size: 14px;
+  }
+  .sourceIntro small,
+  .sourceTotal > small {
+    font-size: 9px;
+  }
+  .sourceTotal {
+    padding-left: 12px;
+  }
+  .sourceTotal > strong {
+    font-size: 22px;
+  }
+  .sourceTotal > strong small {
+    font-size: 10px;
+  }
+  .sourceNote {
+    font-size: 10px;
+  }
+  .waterfall {
+    min-width: 900px;
+  }
+  .chartNote {
+    display: block;
+  }
+  .chartNote > span {
+    display: block;
+  }
+  .chartNote .sourceLink {
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .costSection {
+    margin-top: 38px;
+  }
+  .costGrid {
+    grid-template-columns: 1fr;
+  }
+  .costOfSales {
+    grid-column: auto;
+  }
+  .costCard {
+    padding: 19px;
+  }
+  .costTotal {
+    margin-top: 22px;
+  }
+}
+
+.revenueMix{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:18px 32px;padding-top:19px;border-top:1px solid var(--color-border-default)}
+.revenueMixHeading{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.revenueMixHeading>div{display:flex;align-items:baseline;gap:12px}
+.revenueMixHeading .overline{font-size:9px}
+.revenueMixHeading>div>small{color:var(--color-text-muted);font-size:10px}
+.revenueMixHeading>.sourceLink{font-size:10px}
+.revenueTypeList{display:grid;align-content:start;gap:13px}
+.revenueTypeLabel{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px;font-size:11px}
+.revenueTypeLabel>span{color:var(--color-text-secondary)}
+.revenueTypeLabel>strong{white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}
+.revenueTypeLabel>strong small{color:var(--color-text-muted);font-size:10px;font-weight:450}
+.revenueTypeTrack{height:5px;overflow:hidden;border-radius:8px;background:var(--color-bg-subtle)}
+.revenueTypeTrack i{display:block;height:100%;border-radius:8px}
+.revenueMain{background:var(--color-data-accent)}
+.revenueOther{background:var(--color-border-strong);min-width:5px}
+.regionMix{padding-left:20px;border-left:1px solid var(--color-border-default)}
+.regionMix>span{display:block;margin-bottom:10px;font-size:10px;color:var(--color-text-muted);font-weight:650;letter-spacing:.04em}
+.regionMix>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.regionMix>div>span{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;border-radius:6px;background:var(--color-bg-subtle);font-size:10px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.regionMix strong{font-weight:550;color:var(--color-text-primary)}
+.revenueMix .sourceNote{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--color-border-default);font-size:10px}
+@media(max-width:640px){.revenueMix{grid-template-columns:1fr;gap:15px}.revenueMixHeading{grid-column:auto;align-items:start;flex-direction:column;gap:7px}.revenueMixHeading>div{align-items:start;flex-direction:column;gap:4px}.regionMix{padding:14px 0 0;border-left:0;border-top:1px solid var(--color-border-default)}.revenueMix .sourceNote{grid-column:auto}}
