@@ -64,3 +64,65 @@ export const historicalFilingArchive = [
   { name: "Rohlik Group · k 30. 4. 2025", explanation: "Auditovaná konsolidovaná závěrka IFRS včetně opraveného srovnání k dubnu 2024.", url: rohlikSources.annual2025 },
   { name: "Rohlik Group · k 30. 4. 2026", explanation: "Novější konsolidovaná výroční zpráva; aktuální výchozí dokument pro další aktualizaci čísel.", url: rohlikSources.annual2026 },
 ] as const;
+
+/** Detailed audited income statement for the year ended 30 April 2025, EUR thousands converted to EUR millions. */
+export const rohlikIncomeStatement2025 = {
+  endYear: 2025,
+  revenue: 1114.353,
+  costOfSales: 724.936,
+  grossProfit: 389.417,
+  sellingAndDistribution: 354.029,
+  administrative: 102.864,
+  otherOperatingIncome: 4.005,
+  operatingProfitBeforeExceptional: -63.471,
+  exceptionalItems: -9.35,
+  operatingLoss: -72.821,
+  netFinance: -15.141,
+  associateProfit: 0.055,
+  lossBeforeTax: -87.907,
+  incomeTax: -4.734,
+  netLoss: -92.641,
+  source: `${rohlikSources.annual2025}#page=18`,
+} as const;
+
+/** FY2025 selling/distribution and administrative expense notes (EUR millions). */
+export const rohlikCostDetails2025 = {
+  sellingAndDistribution: [
+    { label: "Kurýři a agenturní pracovníci", amount: 174.35 },
+    { label: "Zaměstnanecké náklady", amount: 39.368 },
+    { label: "Odpisy", amount: 41.608 },
+    { label: "Vozový park: servis, pojištění a palivo", amount: 26.612 },
+    { label: "Materiál a obaly", amount: 26.51 },
+    { label: "Platební brány a hotovostní operace", amount: 10.411 },
+    { label: "Energie a služby skladů", amount: 9.616 },
+    { label: "Ostatní prodejní a distribuční náklady", amount: 25.554 },
+  ],
+  administrative: [
+    { label: "Zaměstnanecké náklady", amount: 47.277 },
+    { label: "IT, právní a odborné služby", amount: 14.613 },
+    { label: "Marketing a reklama", amount: 13.366 },
+    { label: "Amortizace a znehodnocení nehmotných aktiv", amount: 6.989 },
+    { label: "Odpisy", amount: 5.544 },
+    { label: "Očekávané úvěrové ztráty", amount: 3.36 },
+    { label: "Náklady na nízkonákladové leasingy", amount: 0.841 },
+    { label: "Ostatní správní náklady", amount: 10.874 },
+  ],
+  source: `${rohlikSources.annual2025}#page=44`,
+} as const;
+
+/** Revenue disaggregation by goods/service and region for the year ended 30 April 2025, EUR millions. */
+export const rohlikRevenueBreakdown2025 = {
+  byType: [
+    { label: "Potraviny, doručení a lékárna", amount: 1085.072 },
+    { label: "Ostatní služby", amount: 22.796 },
+    { label: "Prémiové poplatky", amount: 6.485 },
+  ],
+  byRegion: [
+    { label: "Česko", amount: 674.329 },
+    { label: "Německo", amount: 217.456 },
+    { label: "Maďarsko", amount: 138.436 },
+    { label: "Rakousko", amount: 52.389 },
+    { label: "Ostatní", amount: 31.743 },
+  ],
+  source: `${rohlikSources.annual2025}#page=24`,
+} as const;
