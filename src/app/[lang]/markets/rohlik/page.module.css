@@ -462,3 +462,26 @@
 .regionMix strong{font-weight:550;color:var(--color-text-primary)}
 .revenueMix .sourceNote{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--color-border-default);font-size:10px}
 @media(max-width:640px){.revenueMix{grid-template-columns:1fr;gap:15px}.revenueMixHeading{grid-column:auto;align-items:start;flex-direction:column;gap:7px}.revenueMixHeading>div{align-items:start;flex-direction:column;gap:4px}.regionMix{padding:14px 0 0;border-left:0;border-top:1px solid var(--color-border-default)}.revenueMix .sourceNote{grid-column:auto}}
+
+.switcher{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--color-border-default);border-radius:11px;background:var(--color-bg-subtle)}
+.switcher button{font:inherit;font-size:12px;padding:10px 15px;border:1px solid transparent;border-radius:8px;color:var(--color-text-secondary);background:transparent;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.switcher button[aria-pressed=true]{background:var(--color-bg-surface);border-color:var(--color-border-default);color:var(--color-text-primary);box-shadow:var(--shadow-sm)}
+.switcher button:hover{color:var(--color-data-accent)}
+.switcher button:focus-visible,.chartButton:focus-visible,.waterfallScroll:focus-visible{outline:2px solid var(--color-data-accent);outline-offset:3px}
+.revenuePanel{padding:28px;border:1px solid var(--color-border-default);background:var(--color-bg-surface);border-radius:16px;margin-bottom:48px}
+.revenuePanelMeta{display:flex;justify-content:space-between;gap:16px;margin-bottom:30px;font-size:12px;color:var(--color-text-secondary)}
+.revenuePanelMeta strong{color:var(--color-text-primary)}
+.revenuePanel .revenueTypeList{min-height:230px;animation:panelIn .24s ease-out}
+.revenuePanel .revenueTypeLabel{font-size:14px}.revenuePanel .revenueTypeLabel strong{font-size:14px}
+.revenuePanel .revenueTypeTrack{height:8px}.revenuePanel .revenueTypeTrack i{animation:barIn .4s ease-out;transform-origin:left}
+.flowIntro{font-size:14px;line-height:1.6;max-width:740px;color:var(--color-text-secondary)}
+.chartButton{cursor:pointer}.chartButton rect{transition:filter .2s,stroke .2s}.chartButton:hover rect,.chartButton[aria-pressed=true] rect:not([fill=transparent]){stroke:var(--color-data-accent);stroke-width:2}
+.costDetail .costCard{max-width:none;padding:28px}.costDetail .costItems{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}.costDetail .costItemLabel,.costDetail .costItemLabel strong{font-size:12px}.costDetail .costCardHead h4{font-size:21px}
+.detailReveal{animation:panelIn .24s ease-out}.costDetail .costCard p{font-size:14px;color:var(--color-text-secondary)}
+.dataDisclosure{margin-top:70px;border:1px solid var(--color-border-default);border-radius:16px;padding:24px;background:var(--color-bg-surface)}
+.dataDisclosure>summary{cursor:pointer;font-size:20px;font-weight:550}.dataDisclosure>summary span{margin-left:20px;color:var(--color-text-muted);font-size:12px;font-weight:400}.dataDisclosure .section{padding-top:40px}.dataDisclosure .sectionHeading h2{font-size:30px}.dataDisclosure .sectionHeading p{font-size:13px}
+@keyframes panelIn{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.detailReveal,.revenuePanel .revenueTypeList,.revenuePanel .revenueTypeTrack i{animation:none}.switcher button,.chartButton rect{transition:none}}
+@media(max-width:640px){.costDetail .costItems{grid-template-columns:1fr}.revenuePanel{padding:18px}.revenuePanelMeta{flex-direction:column;gap:8px}.revenueTypeLabel{flex-wrap:wrap}.switcher button{padding:10px;font-size:11px}.dataDisclosure>summary span{display:block;margin:10px 0 0}.dataDisclosure{padding:18px}}
+.ownerMethod summary{cursor:pointer;font-size:12px;color:var(--color-data-accent);padding:10px 0}.ownerMethod p{font-size:12px}
