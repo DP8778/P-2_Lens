@@ -1,4 +1,4 @@
-import { rohlik2026Reported, rohlikAudited, rohlikOwners2024, rohlikRevenue } from "@/lib/finance/rohlik-research";
+import { rohlik2026Reported, rohlikAudited, rohlikCostDetails2025, rohlikIncomeStatement2025, rohlikOwners2024, rohlikRevenue, rohlikRevenueBreakdown2025 } from "@/lib/finance/rohlik-research";
 
 describe("Rohlik research provenance and financial reconciliation", () => {
   it("reconciles the audited debt components to the reported net debt", () => {
@@ -17,5 +17,16 @@ describe("Rohlik research provenance and financial reconciliation", () => {
 
   it("reconciles the dated 2024 share-capital table", () => {
     expect(rohlikOwners2024.reduce((sum, owner) => sum + owner.percentage, 0)).toBeCloseTo(100, 2);
+  });
+
+  it("reconciles the audited earnings waterfall and detailed operating costs", () => {
+    const statement = rohlikIncomeStatement2025;
+    expect(statement.revenue - statement.costOfSales).toBeCloseTo(statement.grossProfit, 3);
+    expect(statement.grossProfit - statement.sellingAndDistribution - statement.administrative + statement.otherOperatingIncome).toBeCloseTo(statement.operatingProfitBeforeExceptional, 3);
+    expect(statement.operatingProfitBeforeExceptional + statement.exceptionalItems).toBeCloseTo(statement.operatingLoss, 3);
+    expect(rohlikCostDetails2025.sellingAndDistribution.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(statement.sellingAndDistribution, 3);
+    expect(rohlikCostDetails2025.administrative.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(statement.administrative, 3);
+    expect(rohlikRevenueBreakdown2025.byType.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(statement.revenue, 3);
+    expect(rohlikRevenueBreakdown2025.byRegion.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(statement.revenue, 3);
   });
 });
