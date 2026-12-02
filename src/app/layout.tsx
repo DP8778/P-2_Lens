@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { appearanceInitScript } from "@/lib/appearance";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: { default: "Lens", template: "%s · Lens" },
@@ -9,8 +10,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="cs" data-theme="light" suppressHydrationWarning>
-      <head><script id="lens-appearance" dangerouslySetInnerHTML={{ __html: appearanceInitScript }} /></head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script id="lens-appearance" strategy="beforeInteractive">
+          {appearanceInitScript}
+        </Script>
+      </body>
     </html>
   );
 }
