@@ -588,3 +588,239 @@
     transition: none;
   }
 }
+/* Lens income-flow palette: light gradient treatment and dark contrast. */
+.card {
+  --flow-blue: #4977d8;
+  --flow-teal: #319b91;
+  --flow-rose: #c57686;
+}
+:global([data-theme="dark"]) .card {
+  --flow-blue: #79a9ec;
+  --flow-teal: #61c8ba;
+  --flow-rose: #e39a99;
+}
+.chartLayout {
+  grid-template-columns: minmax(0, 2.1fr) minmax(205px, 0.85fr) minmax(200px, 0.8fr);
+  gap: 30px;
+  align-items: center;
+  padding: 26px 0 34px;
+  border-block: 1px solid var(--color-border-default);
+}
+.chartLayout > div:first-child {
+  min-width: 0;
+}
+.chartLayout .scroll svg {
+  min-width: 580px;
+}
+.steps {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.ribbon {
+  opacity: 1;
+}
+.ribbon.dimmed {
+  opacity: 0.18;
+}
+.chartNode rect {
+  fill: var(--flow-blue);
+}
+.chartNode .nodeHit {
+  fill: transparent;
+}
+.chartNode.grossNode rect {
+  fill: var(--flow-teal);
+}
+.chartNode.costNode rect {
+  fill: var(--flow-rose);
+}
+.resultPanel {
+  padding-left: 0;
+  border-left: 0;
+  position: relative;
+}
+.resultPanel h2 {
+  letter-spacing: 0.04em;
+  font-size: 11px;
+}
+.resultPanel .available {
+  font-size: 24px;
+  color: var(--flow-teal);
+}
+.resultPanel .incomeNote {
+  font-size: 11px;
+}
+.costList {
+  gap: 12px;
+}
+.costList button {
+  grid-template-columns: 1fr;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--flow-rose) 24%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--flow-rose) 12%, var(--color-bg-surface)),
+    var(--color-bg-surface)
+  );
+  transition:
+    border-color 0.18s,
+    background 0.18s;
+}
+.costList button:hover,
+.costList button[aria-pressed="true"] {
+  border-color: var(--flow-rose);
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--flow-rose) 16%, var(--color-bg-surface));
+}
+.costList strong {
+  font-size: 17px;
+  font-weight: 550;
+}
+.costTrack {
+  height: 4px;
+}
+.costTrack i {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--flow-rose) 40%, var(--color-bg-surface)),
+    var(--flow-rose)
+  );
+}
+.totalCost {
+  display: grid;
+  font-size: 11px !important;
+  gap: 6px;
+}
+.totalCost strong {
+  font-size: 18px;
+}
+.finalResult {
+  margin-top: 130px;
+  padding-left: 22px;
+}
+.finalResult::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 50px;
+  bottom: 40px;
+  width: 18px;
+  border: 1.5px solid var(--flow-rose);
+  border-left: 0;
+  border-radius: 0 16px 16px 0;
+  opacity: 0.65;
+}
+.finalResult::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: calc(50% + 5px);
+  width: 18px;
+  height: 1.5px;
+  background: var(--flow-rose);
+}
+.resultCalculation {
+  display: grid;
+  gap: 7px;
+}
+.resultCalculation span {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.resultCalculation strong {
+  font-size: 18px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+.equals {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 23px;
+  margin: 6px 0;
+}
+.resultPanel .lossResult {
+  margin: 0;
+  padding: 16px;
+  border-color: color-mix(in srgb, var(--flow-rose) 45%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--flow-rose) 18%, var(--color-bg-surface)),
+    color-mix(in srgb, var(--flow-rose) 5%, var(--color-bg-surface))
+  );
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--flow-rose) 8%, transparent);
+}
+.lossResult strong {
+  font-size: 27px;
+  color: var(--flow-rose);
+}
+.lossResult small {
+  font-size: 11px;
+}
+.detail {
+  background: var(--color-bg-subtle);
+}
+@media (max-width: 1250px) {
+  .chartLayout {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .chartLayout > div:first-child {
+    grid-column: 1/-1;
+  }
+  .resultPanel {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .finalResult {
+    margin-top: 0;
+    padding-left: 26px;
+  }
+  .costList {
+    grid-template-columns: 1fr;
+  }
+  .costList button {
+    grid-template-columns: 1fr auto;
+  }
+  .resultPanel .lossResult {
+    max-width: none;
+  }
+}
+@media (max-width: 650px) {
+  .chartLayout {
+    grid-template-columns: 1fr;
+  }
+  .chartLayout .scroll svg {
+    min-width: 650px;
+  }
+  .finalResult {
+    padding: 24px 0 0;
+    border-top: 1px solid var(--color-border-default);
+  }
+  .finalResult::before {
+    left: 50%;
+    top: -25px;
+    height: 24px;
+    width: 0;
+    border-right: 1.5px solid var(--flow-rose);
+    border-top: 0;
+    border-bottom: 0;
+    border-radius: 0;
+    bottom: auto;
+  }
+  .finalResult::after {
+    display: none;
+  }
+  .costList button {
+    grid-template-columns: 1fr auto;
+  }
+  .lossResult strong {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .costList button {
+    transition: none;
+  }
+}

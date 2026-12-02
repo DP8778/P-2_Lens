@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { rohlikFlow as flow } from "@/lib/finance/rohlik-flow";
 import { rohlikRevenueBreakdown2025 } from "@/lib/finance/rohlik-research";
 import styles from "./IncomeFlow.module.css";
@@ -76,6 +76,7 @@ const explanations: Record<string, string> = {
 };
 
 export default function IncomeFlow() {
+  const gradientId = useId().replace(/:/g, "");
   const [selected, setSelected] = useState<string | null>(null);
   const active = items.find((node) => node.id === selected);
   const choose = (id: string) => setSelected((current) => (current === id ? null : id));
@@ -109,6 +110,20 @@ export default function IncomeFlow() {
                 role="group"
                 aria-labelledby="income-flow-title income-flow-desc"
               >
+                <defs>
+                  <linearGradient id={`${gradientId}-revenue`}>
+                    <stop stopColor="var(--flow-blue)" stopOpacity=".3" />
+                    <stop offset="1" stopColor="var(--flow-blue)" stopOpacity=".85" />
+                  </linearGradient>
+                  <linearGradient id={`${gradientId}-gross`}>
+                    <stop stopColor="var(--flow-blue)" stopOpacity=".85" />
+                    <stop offset="1" stopColor="var(--flow-teal)" stopOpacity=".8" />
+                  </linearGradient>
+                  <linearGradient id={`${gradientId}-goods`}>
+                    <stop stopColor="var(--flow-blue)" stopOpacity=".55" />
+                    <stop offset="1" stopColor="var(--flow-rose)" stopOpacity=".8" />
+                  </linearGradient>
+                </defs>
                 <title id="income-flow-title">Rozdělení tržeb Rohlik Group za rok 2025</title>
                 <desc id="income-flow-desc">
                   Tři zdroje tvoří tržby {amount(s.revenue)}. Po odečtení zboží za{" "}
@@ -128,6 +143,9 @@ export default function IncomeFlow() {
                     <g key={`${link.from}-${link.to}`}>
                       <path
                         d={d}
+                        style={{
+                          fill: `url(#${gradientId}-${link.to === "goods" ? "goods" : link.to === "gross" ? "gross" : "revenue"})`,
+                        }}
                         className={`${styles.ribbon} ${link.to === "goods" ? styles.costRibbon : link.to === "gross" ? styles.grossRibbon : ""} ${selected && selected !== link.from && selected !== link.to ? styles.dimmed : ""}`}
                       />
                       <path
@@ -194,7 +212,7 @@ export default function IncomeFlow() {
             </div>
           </div>
           <aside className={styles.resultPanel} aria-label="Další náklady a výsledek">
-            <h2>03 · Náklady a výsledek</h2>
+            <h2>03 · Další náklady</h2>
             <p>Na další náklady zbývá</p>
             <button
               type="button"
@@ -243,19 +261,21 @@ export default function IncomeFlow() {
               <span>Další náklady celkem</span>
               <strong>{amount(flow.totalCosts)}</strong>
             </button>
-            <div
-              className={styles.comparison}
-              aria-label={`K dispozici ${amount(s.grossProfit + flow.otherIncome)}, náklady ${amount(flow.totalCosts)}`}
-            >
-              <span
-                style={{
-                  width: `${((s.grossProfit + flow.otherIncome) / flow.totalCosts) * 100}%`,
-                }}
-              >
-                K dispozici
-              </span>
-              <span>Chybí</span>
+          </aside>
+          <aside
+            className={`${styles.resultPanel} ${styles.finalResult}`}
+            aria-label="Konečný výsledek po nákladech"
+          >
+            <h2>04 · Výsledek</h2>
+            <div className={styles.resultCalculation}>
+              <span>Hrubý zisk a ostatní výnosy</span>
+              <strong>{amount(s.grossProfit + flow.otherIncome)}</strong>
+              <span>− další náklady</span>
+              <strong>− {amount(flow.totalCosts)}</strong>
             </div>
+            <span className={styles.equals} aria-hidden="true">
+              =
+            </span>
             <button
               type="button"
               className={styles.lossResult}
@@ -265,7 +285,7 @@ export default function IncomeFlow() {
             >
               <span>Čistá ztráta</span>
               <strong>{amount(s.netLoss)}</strong>
-              <small>Náklady převýšily výnosy. Zobrazit vysvětlení ↗</small>
+              <small>Po odečtení všech nákladů ↗</small>
             </button>
           </aside>
         </div>
@@ -292,7 +312,8 @@ export default function IncomeFlow() {
         <figcaption className={styles.caption}>
           <span>
             Šířky pásů odpovídají částkám. Vpravo porovnáváme zbývající výnosy s dalšími náklady;
-            ztráta je výsledek tohoto srovnání. Jde o výsledovku, nikoli cash flow.
+            spojnice k výsledku vyjadřuje výpočet, nikoli další peněžní tok. Jde o výsledovku,
+            nikoli cash flow.
           </span>
           <a href={s.source} target="_blank" rel="noopener noreferrer">
             Výsledovka 2025 ↗
