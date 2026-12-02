@@ -7,8 +7,10 @@ describe("Rohlik flow exploration", () => {
     expect(screen.getByText(/Klikni na položku v grafu/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^Prodej a distribuce: 354,0/ }));
     expect(screen.getByText(/Náklady na doručení a prodej/)).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByRole("button", { name: /Tržby → Prodané zboží/ }), { key: "Enter" });
+    fireEvent.keyDown(screen.getByRole("button", { name: /Tržby celkem → Prodané zboží/ }), { key: "Enter" });
     expect(screen.getByText(/Pořizovací náklady na prodané zboží/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Potraviny, doručení a lékárna:/ }));
+    expect(screen.getByText(/Výkaz tyto tři části dále nerozděluje/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Zavřít detail" }));
     expect(screen.getByText(/Klikni na položku v grafu/)).toBeInTheDocument();
   });
