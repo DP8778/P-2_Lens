@@ -4,6 +4,7 @@ import { isLocale } from "@/i18n/getDictionary";
 import { historicalFilingArchive, rohlik2026Reported, rohlikAudited, rohlikOwners2024, rohlikRevenue, rohlikSources } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 import EarningsFlow from "./EarningsFlow";
+import IncomeFlow from "./IncomeFlow";
 
 const decimal = (n: number, digits = 1) => new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
 const source = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>{label} ↗</a>;
@@ -57,8 +58,9 @@ export default async function RohlikPage({ params }: { params: Promise<{ lang: s
 
 
 
-    <section className={styles.section} id="vykonnost" aria-labelledby="performance-title"><div className={styles.sectionHeading}><span className={styles.overline}>01 / VÝKONNOST</span><h2 id="performance-title">Jak rychle Rohlik roste?</h2><p>Tržby v čase. Tmavé sloupce jsou auditované, poslední modrý je údaj společnosti.</p></div>
+    <section className={styles.section} id="vykonnost" aria-labelledby="performance-title"><div className={styles.sectionHeading}><span className={styles.overline}>01 / VÝKONNOST</span><h2 id="performance-title">Jak Rohlik hospodaří?</h2><p>Rozdělení tržeb, náklady a vývoj v čase.</p></div>
       <div className={styles.kpis}><div><span>TRŽBY · 2025 / AUDIT</span><strong>€1,114<span> mld.</span></strong><small>+34,2 % proti opravenému srovnání 2024</small></div><div><span>HRUBÁ MARŽE · 2025 / VÝPOČET</span><strong>{decimal(latestAudited.grossProfit / latestAudited.revenue * 100)}<span> %</span></strong><small>389,4 mil. EUR hrubého zisku / 1 114,4 mil. EUR tržeb</small></div><div><span>ČISTÝ VÝSLEDEK · 2025 / AUDIT</span><strong className={styles.negative}>−€92,6<span> mil.</span></strong><small>Provozní výsledek: ztráta 72,8 mil. EUR</small></div></div>
+      <IncomeFlow />
       <RevenueChart />
       <EarningsFlow />
     </section>
