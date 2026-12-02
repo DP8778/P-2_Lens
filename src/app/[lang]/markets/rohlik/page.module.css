@@ -485,3 +485,5 @@
 @media(prefers-reduced-motion:reduce){.detailReveal,.revenuePanel .revenueTypeList,.revenuePanel .revenueTypeTrack i{animation:none}.switcher button,.chartButton rect{transition:none}}
 @media(max-width:640px){.costDetail .costItems{grid-template-columns:1fr}.revenuePanel{padding:18px}.revenuePanelMeta{flex-direction:column;gap:8px}.revenueTypeLabel{flex-wrap:wrap}.switcher button{padding:10px;font-size:11px}.dataDisclosure>summary span{display:block;margin:10px 0 0}.dataDisclosure{padding:18px}}
 .ownerMethod summary{cursor:pointer;font-size:12px;color:var(--color-data-accent);padding:10px 0}.ownerMethod p{font-size:12px}
+.page>.toc{margin:0 0 54px;border:1px solid var(--color-border-default);border-radius:12px;background:var(--color-bg-surface)}
+@media(max-width:640px){.page>.toc{margin-bottom:36px}.page>.toc a{padding:14px 12px}}

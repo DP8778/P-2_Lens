@@ -54,13 +54,11 @@ export default async function RohlikPage({ params }: { params: Promise<{ lang: s
   const latestAudited = rohlikAudited[1];
   return <main className={styles.page}>
     <Link href={`/${lang}/markets`} className={styles.back}>← Markets</Link>
-    <header className={styles.hero}><div className={styles.heroMeta}><span>MARKETS / COMPANY DEEP DIVE</span><span>NEVEŘEJNĚ OBCHODOVANÁ SKUPINA · IČO 09960678</span></div><div className={styles.heroMain}><div><div className={styles.mark}>R<span>.</span></div><h1>Rohlik<span>.</span></h1><p>Jak roste evropský online supermarket — a kolik kapitálu ten růst stojí?</p></div><div className={styles.heroAside}><span>ROHLIK GROUP · KONSOLIDOVANÁ DATA</span><p>Růst → zdroje tržeb → náklady → financování.</p></div></div><nav className={styles.toc} aria-label="Obsah stránky"><a href="#vykonnost">Růst</a><a href="#tok-penez">Výsledovka</a><a href="#dluh">Bilance</a><a href="#vlastnictvi">Akcionáři</a><a href="#archiv">Výkazy</a></nav></header>
+    <IncomeFlow />
+    <nav className={styles.toc} aria-label="Obsah stránky"><a href="#vykonnost">Růst</a><a href="#tok-penez">Výsledovka</a><a href="#dluh">Bilance</a><a href="#vlastnictvi">Akcionáři</a><a href="#archiv">Výkazy</a></nav>
 
-
-
-    <section className={styles.section} id="vykonnost" aria-labelledby="performance-title"><div className={styles.sectionHeading}><span className={styles.overline}>01 / VÝKONNOST</span><h2 id="performance-title">Jak Rohlik hospodaří?</h2><p>Rozdělení tržeb, náklady a vývoj v čase.</p></div>
+    <section className={styles.section} id="vykonnost" aria-labelledby="performance-title"><div className={styles.sectionHeading}><span className={styles.overline}>01 / VÝKONNOST</span><h2 id="performance-title">Jak rychle Rohlik roste?</h2><p>Tržby v čase a jejich skladba.</p></div>
       <div className={styles.kpis}><div><span>TRŽBY · 2025 / AUDIT</span><strong>€1,114<span> mld.</span></strong><small>+34,2 % proti opravenému srovnání 2024</small></div><div><span>HRUBÁ MARŽE · 2025 / VÝPOČET</span><strong>{decimal(latestAudited.grossProfit / latestAudited.revenue * 100)}<span> %</span></strong><small>389,4 mil. EUR hrubého zisku / 1 114,4 mil. EUR tržeb</small></div><div><span>ČISTÝ VÝSLEDEK · 2025 / AUDIT</span><strong className={styles.negative}>−€92,6<span> mil.</span></strong><small>Provozní výsledek: ztráta 72,8 mil. EUR</small></div></div>
-      <IncomeFlow />
       <RevenueChart />
       <EarningsFlow />
     </section>

@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { rohlikFlow as flow } from "@/lib/finance/rohlik-flow";
 import styles from "./IncomeFlow.module.css";
 
@@ -25,29 +28,46 @@ const links = [
   { from: "costs", to: "other", value: flow.otherCosts },
 ];
 
+const explanations: Record<string, string> = {
+  revenue: "Tržby z prodeje zboží a služeb celé skupiny. Jde o výnosy ve výsledovce, nikoli o přijatou hotovost.",
+  goods: "Pořizovací náklady na prodané zboží. Výkaz neuvádí jejich detailní rozpad podle sortimentu.",
+  gross: "Tržby po odečtení nákladů na prodané zboží. Z této částky musí skupina pokrýt provoz, správu a další položky.",
+  income: "Ostatní provozní výnosy a podíl na výsledku přidružených společností. Jsou to dvě odlišné položky spojené zde pouze pro přehlednost.",
+  loss: "Účetní rozdíl mezi výnosy a všemi zachycenými náklady. Přerušovaný tok znázorňuje nepokrytou část; ztráta nepřináší firmě peníze.",
+  costs: "Součet prodeje a distribuce, správy, výjimečných položek, čistých finančních nákladů a daně.",
+  distribution: "Náklady na doručení a prodej zahrnují například kurýry, zaměstnance, odpisy, provoz vozového parku a obaly. Podrobný rozpis je níže v sekci výsledovky.",
+  admin: "Správa zahrnuje například zaměstnance, IT a odborné služby či marketing. Podrobný rozpis je níže v sekci výsledovky.",
+  other: "Čistý souhrn výjimečných položek, finančních nákladů po odečtení výnosů a daňového nákladu. Nejde o jedinou kategorii provozních výdajů.",
+};
+
 export default function IncomeFlow() {
-  return <section className={styles.card} aria-labelledby="income-flow-heading">
-    <header className={styles.header}><div><span className={styles.eyebrow}>ROHLIK GROUP · AUDIT IFRS 2025</span><h2 id="income-flow-heading">Kam směřují tržby?</h2></div><span>1. 5. 2024 – 30. 4. 2025 · mil. EUR</span></header>
+  const [selected, setSelected] = useState<string | null>(null);
+  const active = nodes.find(node => node.id === selected);
+  const choose = (id: string) => setSelected(current => current === id ? null : id);
+  return <section id="prehled" className={styles.card} aria-labelledby="income-flow-heading">
+    <header className={styles.header}><div><span className={styles.eyebrow}>ROHLIK GROUP · AUDIT IFRS 2025</span><h1 id="income-flow-heading">Rohlik: kam směřují tržby?</h1></div><span>1. 5. 2024 – 30. 4. 2025 · mil. EUR</span></header>
+    <p className={styles.hint}>Vyber položku nebo tok v grafu a zobrazí se vysvětlení.</p>
     <p className={styles.intro}>Po nákladech na zboží zbývá {amount(s.grossProfit)} hrubého zisku. Ostatní výnosy nestačí rozdíl dorovnat — výsledkem je ztráta {amount(flow.deficit)}.</p>
     <figure>
       <div className={styles.scroll} tabIndex={0} role="region" aria-label="Tok výsledovky; na malé obrazovce lze posouvat vodorovně">
-        <svg viewBox="0 0 1110 440" role="img" aria-labelledby="income-flow-title income-flow-desc">
+        <svg viewBox="0 0 1110 440" role="group" aria-labelledby="income-flow-title income-flow-desc">
           <title id="income-flow-title">Rozdělení tržeb Rohlik Group za rok 2025</title>
           <desc id="income-flow-desc">Tržby {amount(s.revenue)}, náklady na zboží {amount(s.costOfSales)}, hrubý zisk {amount(s.grossProfit)}. Další náklady {amount(flow.totalCosts)} převyšují hrubý zisk a ostatní výnosy o {amount(flow.deficit)}. Přerušovaný tok znázorňuje účetní ztrátu, nikoli příjem peněz. Přesná čísla jsou v rozbalovací tabulce pod grafem.</desc>
           {links.map(link => {
             const from = nodes.find(n => n.id === link.from)!;
             const to = nodes.find(n => n.id === link.to)!;
-            return <path key={`${link.from}-${link.to}`} className={`${styles.flow} ${link.from === "loss" ? styles.deficit : ""}`} d={`M ${from.x + 5} ${from.y} C ${from.x + 135} ${from.y}, ${to.x - 135} ${to.y}, ${to.x} ${to.y}`} strokeWidth={link.value / s.revenue * 38}>
+            return <path key={`${link.from}-${link.to}`} role="button" tabIndex={0} aria-label={`${from.label} → ${to.label}: ${amount(link.value)}. Otevřít detail ${to.label}`} aria-pressed={selected === link.to} aria-controls="income-flow-detail" onClick={() => choose(link.to)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(link.to); } }} className={`${styles.flow} ${link.from === "loss" ? styles.deficit : ""} ${selected && selected !== link.from && selected !== link.to ? styles.dimmed : ""} ${selected === link.from || selected === link.to ? styles.active : ""}`} d={`M ${from.x + 5} ${from.y} C ${from.x + 135} ${from.y}, ${to.x - 135} ${to.y}, ${to.x} ${to.y}`} strokeWidth={link.value / s.revenue * 38}>
               <title>{from.label} → {to.label}: {amount(link.value)}</title>
             </path>;
           })}
-          {nodes.map(node => <g key={node.id} className={node.id === "loss" ? styles.lossNode : styles.node}>
+          {nodes.map(node => <g key={node.id} role="button" tabIndex={0} aria-label={`${node.label}: ${amount(node.value)}. Otevřít detail`} aria-pressed={selected === node.id} aria-controls="income-flow-detail" onClick={() => choose(node.id)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(node.id); } }} className={`${node.id === "loss" ? styles.lossNode : styles.node} ${selected === node.id ? styles.selected : ""}`}>
             <rect x={node.x} y={node.y - 17} width="5" height="34" rx="2.5" />
             <text x={node.x + 13} y={node.y - 25} className={styles.label}>{node.label}</text>
             <text x={node.x + 13} y={node.y + 5} className={styles.value}>{amount(node.value)}</text>
           </g>)}
         </svg>
       </div>
+      <div id="income-flow-detail" className={styles.detail} aria-live="polite">{active ? <><div><span>VYBRANÁ POLOŽKA</span><strong>{active.label} <em>{amount(active.value)}</em></strong></div><p>{explanations[active.id]}</p><button type="button" onClick={() => setSelected(null)} aria-label="Zavřít detail">×</button></> : <p>Klikni na položku v grafu. Zvýrazní se související toky a tady uvidíš její význam.</p>}</div>
       <figcaption className={styles.caption}><span>Šířka toku odpovídá částce. Přerušovaná větev doplňuje ztrátu do účetní rovnosti; nejde o cash flow.</span><a href={s.source} target="_blank" rel="noopener noreferrer">Výsledovka 2025 ↗</a></figcaption>
     </figure>
     <details className={styles.details}><summary>Částky a vysvětlení toků</summary><table>

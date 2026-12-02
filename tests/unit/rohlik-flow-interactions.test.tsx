@@ -1,0 +1,15 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import IncomeFlow from "@/app/[lang]/markets/rohlik/IncomeFlow";
+
+describe("Rohlik flow exploration", () => {
+  it("opens a cost explanation from a node and a flow, and closes it", () => {
+    render(<IncomeFlow />);
+    expect(screen.getByText(/Klikni na položku v grafu/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Prodej a distribuce: 354,0/ }));
+    expect(screen.getByText(/Náklady na doručení a prodej/)).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("button", { name: /Tržby → Prodané zboží/ }), { key: "Enter" });
+    expect(screen.getByText(/Pořizovací náklady na prodané zboží/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Zavřít detail" }));
+    expect(screen.getByText(/Klikni na položku v grafu/)).toBeInTheDocument();
+  });
+});
