@@ -4,7 +4,6 @@ import { isLocale } from "@/i18n/getDictionary";
 import { historicalFilingArchive, rohlik2026Reported, rohlikAudited, rohlikOwners2024, rohlikRevenue, rohlikRevenueBreakdown2025, rohlikRevenueRegions2024, rohlikSources } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 import EarningsFlow from "./EarningsFlow";
-import SectionNav from "./SectionNav";
 import IncomeFlow from "./IncomeFlowV2";
 
 const decimal = (n: number, digits = 1) => new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
@@ -58,7 +57,6 @@ export default async function RohlikPage({ params }: { params: Promise<{ lang: s
   if (!isLocale(lang)) notFound();
   const latestAudited = rohlikAudited[1];
   return <main className={styles.page}>
-    <SectionNav />
     <Link href={`/${lang}/markets`} className={styles.back}>← Markets</Link>
     <IncomeFlow />
 
