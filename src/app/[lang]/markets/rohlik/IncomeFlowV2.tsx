@@ -30,7 +30,7 @@ const positions: { key: Key; x: number; y: number; tone: string; width?: number 
   { key: "services", x: 30, y: 300, tone: "blue" },
   { key: "premium", x: 30, y: 420, tone: "blue" },
   { key: "revenue", x: 365, y: 240, tone: "teal", width: 205 },
-  { key: "goods", x: 710, y: 115, tone: "amber" },
+  { key: "goods", x: 710, y: 140, tone: "amber" },
   { key: "gross", x: 710, y: 365, tone: "teal" },
   { key: "distribution", x: 1060, y: 180, tone: "slate", width: 215 },
   { key: "admin", x: 1060, y: 305, tone: "slate", width: 215 },
@@ -41,11 +41,11 @@ const unit = 120 / s.revenue;
 const ribbon = (x1: number, x2: number, y1: number, y2: number, h: number) =>
   `M${x1} ${y1} C${x1+75} ${y1} ${x2-75} ${y2} ${x2} ${y2} V${y2+h} C${x2-75} ${y2+h} ${x1+75} ${y1+h} ${x1} ${y1+h}Z`;
 const bands: { key: Key; target: Key; d: string; tone: string; value: number }[] = [
-  { key: "primary", target: "revenue", value: revenue[0].amount, tone: "blue", d: ribbon(220,365,146,244,revenue[0].amount*unit) },
-  { key: "services", target: "revenue", value: revenue[1].amount, tone: "blue", d: ribbon(220,365,330,244+revenue[0].amount*unit,revenue[1].amount*unit) },
-  { key: "premium", target: "revenue", value: revenue[2].amount, tone: "blue", d: ribbon(220,365,453,244+(revenue[0].amount+revenue[1].amount)*unit,revenue[2].amount*unit) },
-  { key: "revenue", target: "goods", value: s.costOfSales, tone: "amber", d: ribbon(570,710,244,146,s.costOfSales*unit) },
-  { key: "revenue", target: "gross", value: s.grossProfit, tone: "teal", d: ribbon(570,710,244+s.costOfSales*unit,394,s.grossProfit*unit) },
+  { key: "primary", target: "revenue", value: revenue[0].amount, tone: "blue", d: ribbon(218,367,120,240,revenue[0].amount*unit) },
+  { key: "services", target: "revenue", value: revenue[1].amount, tone: "blue", d: ribbon(218,367,330,240+revenue[0].amount*unit,revenue[1].amount*unit) },
+  { key: "premium", target: "revenue", value: revenue[2].amount, tone: "blue", d: ribbon(218,367,453,240+(revenue[0].amount+revenue[1].amount)*unit,revenue[2].amount*unit) },
+  { key: "revenue", target: "goods", value: s.costOfSales, tone: "amber", d: ribbon(568,712,240,146,s.costOfSales*unit) },
+  { key: "revenue", target: "gross", value: s.grossProfit, tone: "teal", d: ribbon(568,712,240+s.costOfSales*unit,394,s.grossProfit*unit) },
 ];
 
 export default function IncomeFlowV2() {
@@ -59,7 +59,7 @@ export default function IncomeFlowV2() {
       <div className={styles.viewport} role="region" aria-label="Graf hospodaření, na menší obrazovce jej lze posouvat vodorovně" tabIndex={0}>
         <div className={styles.canvas}>
           <div className={styles.columnHeads}><span>01 / ZDROJE TRŽEB</span><span>02 / ROZDĚLENÍ</span><span>03 / DALŠÍ NÁKLADY</span><span>04 / VÝSLEDEK</span></div>
-          <svg className={styles.flows} viewBox="0 0 1570 580" role="group" aria-labelledby={`${uid}-title ${uid}-desc`}>
+          <svg className={styles.flows} viewBox="0 0 1570 580" preserveAspectRatio="none" role="group" aria-labelledby={`${uid}-title ${uid}-desc`}>
             <title id={`${uid}-title`}>Tržby, náklady a ztráta Rohlik Group v účetním roce 2025</title>
             <desc id={`${uid}-desc`}>Tržby {money(s.revenue)}: potraviny, doručení a lékárna {money(revenue[0].amount)}, ostatní služby {money(revenue[1].amount)}, prémiové poplatky {money(revenue[2].amount)}. Prodané zboží {money(s.costOfSales)}. Hrubý zisk {money(s.grossProfit)}. Další náklady {money(flow.totalCosts)} přesahují hrubý zisk a ostatní výnosy; čistá ztráta je {money(flow.deficit)}.</desc>
             <defs><linearGradient id={`${uid}-blue`}><stop stopColor="#0d988f"/><stop offset="1" stopColor="#31e2ce"/></linearGradient><linearGradient id={`${uid}-teal`}><stop stopColor="#07948b"/><stop offset="1" stopColor="#63dec8"/></linearGradient><linearGradient id={`${uid}-amber`}><stop stopColor="#f9b46b"/><stop offset="1" stopColor="#e2773b"/></linearGradient></defs>
@@ -68,13 +68,13 @@ export default function IncomeFlowV2() {
               <path d={link.d} fill={`url(#${uid}-${link.tone})`} opacity=".78"/>
               <path d={link.d} className={styles.bandHit} role="button" tabIndex={0} aria-label={`${data[link.key].name} → ${data[link.target].name}: ${money(link.value)}. Otevřít detail`} aria-pressed={selected === link.target} aria-controls="income-flow-detail" onClick={() => toggle(link.target)} onKeyDown={(e) => {if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(link.target)}}}/>
             </g>)}
-            <path d="M920 414 C960 414 960 349 994 349 H1020" className={styles.connector}/>
-            <path d="M1035 211 H1020 V490 H1035 M1020 349 H1044" className={styles.bracket}/>
-            <path d="M1275 349 H1320 V365 H1345" className={styles.connector}/>
+            <path d="M898 414 C951 414 951 345 1038 345" className={styles.connector}/>
+            <path d="M1040 222 H1035 V472 H1040 M1035 222 H1062 M1035 347 H1062 M1035 472 H1062" className={styles.bracket}/>
+            <path d="M1275 222 C1310 222 1310 365 1358 365 M1275 347 H1358 M1275 472 C1310 472 1310 365 1358 365" className={styles.resultConnector}/>
           </svg>
           <button type="button" className={styles.otherIncome} onClick={() => toggle("income")} aria-controls="income-flow-detail">+ Ostatní výnosy {money(flow.otherIncome)}</button>
           <button type="button" className={styles.available} onClick={() => toggle("available")} aria-controls="income-flow-detail">K POROVNÁNÍ · {money(available)}</button>
-          {positions.map(({ key, x, y, tone, width }) => <button key={key} type="button" className={`${styles.node} ${styles[tone]} ${selected === key ? styles.selected : ""} ${selected && selected !== key ? styles.muted : ""}`} style={{left:x,top:y,width:width??190}} onClick={() => toggle(key)} aria-label={`${data[key].name}: ${money(data[key].value)}. Otevřít detail`} aria-pressed={selected === key} aria-controls="income-flow-detail"><span>{data[key].name}</span><strong>{money(data[key].value)}</strong></button>)}
+          {positions.map(({ key, x, y, tone, width }) => <button key={key} type="button" className={`${styles.node} ${styles[tone]} ${key === "primary" ? styles.primary : ""} ${key === "revenue" ? styles.revenueNode : ""} ${selected === key ? styles.selected : ""} ${selected && selected !== key ? styles.muted : ""}`} style={{left:`${x / 1570 * 100}%`,top:y,width:`${(width??190) / 1570 * 100}%`}} onClick={() => toggle(key)} aria-label={`${data[key].name}: ${money(data[key].value)}. Otevřít detail`} aria-pressed={selected === key} aria-controls="income-flow-detail"><span>{data[key].name}</span><strong>{money(data[key].value)}</strong></button>)}
           <button type="button" className={styles.costSum} onClick={() => toggle("costs")} aria-controls="income-flow-detail">Další náklady celkem <strong>{money(flow.totalCosts)}</strong></button>
           <p className={styles.lossHint}>VÝNOSY − NÁKLADY = VÝSLEDEK</p>
           <p className={styles.stageNote}>Šířky barevných toků odpovídají vykázaným částkám. Pravá část představuje výpočet, ne tok hotovosti.</p>
