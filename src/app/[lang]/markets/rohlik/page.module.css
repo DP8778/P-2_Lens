@@ -510,3 +510,13 @@
 
 .navSlot{position:relative;min-height:75px}
 .navMarker{position:absolute;top:0;left:0;width:1px}
+
+/* Permanent left rail: the content starts beside it rather than shifting on scroll. */
+.page{width:calc(100% - 222px);max-width:1760px;margin-left:190px;margin-right:32px;padding-top:30px}
+.page > :global(#prehled){width:100%;max-width:none;left:auto;transform:none;margin:0 0 34px}
+.navSlot{height:0;min-height:0}
+.navSlot>.toc.tocSidebar{position:fixed;top:clamp(110px,18vh,230px);left:20px;right:auto;bottom:auto;width:142px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:10px 6px;margin:0;border-radius:14px;box-shadow:0 12px 30px #152b3310;animation:none}
+.navSlot>.toc.tocSidebar a{padding:12px 14px;font-size:13px;border-radius:9px;white-space:nowrap}
+.navSlot>.toc.tocSidebar a[aria-current=location]{box-shadow:inset 3px 0 var(--color-data-accent)}
+@media(max-width:900px){.page{width:calc(100% - 136px);margin-left:120px;margin-right:16px}.navSlot>.toc.tocSidebar{left:10px;width:98px}.navSlot>.toc.tocSidebar a{font-size:11px;padding:10px 8px}}
+@media(max-width:640px){.page{width:calc(100% - 30px);margin:0 auto;padding-top:18px}.navSlot>.toc.tocSidebar{top:auto;bottom:8px;left:8px;right:8px;width:auto;flex-direction:row;justify-content:space-around;overflow-x:auto}.navSlot>.toc.tocSidebar a{font-size:11px;padding:10px 8px}.navSlot>.toc.tocSidebar a[aria-current=location]{box-shadow:inset 0 -3px var(--color-data-accent)}}
