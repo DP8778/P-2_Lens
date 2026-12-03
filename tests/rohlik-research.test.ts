@@ -1,4 +1,4 @@
-import { rohlik2026Reported, rohlikAudited, rohlikCostDetails2025, rohlikIncomeStatement2025, rohlikOwners2024, rohlikRevenue, rohlikRevenueBreakdown2025 } from "@/lib/finance/rohlik-research";
+import { rohlik2026Reported, rohlikAudited, rohlikCostDetails2025, rohlikIncomeStatement2025, rohlikOwners2024, rohlikRevenue, rohlikRevenueBreakdown2025, rohlikRevenueRegions2024 } from "@/lib/finance/rohlik-research";
 
 describe("Rohlik research provenance and financial reconciliation", () => {
   it("reconciles the audited debt components to the reported net debt", () => {
@@ -28,5 +28,7 @@ describe("Rohlik research provenance and financial reconciliation", () => {
     expect(rohlikCostDetails2025.administrative.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(statement.administrative, 3);
     expect(rohlikRevenueBreakdown2025.byType.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(statement.revenue, 3);
     expect(rohlikRevenueBreakdown2025.byRegion.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(statement.revenue, 3);
+    expect(rohlikRevenueRegions2024.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(rohlikAudited[0].revenue, 3);
+    expect(rohlikRevenueRegions2024.map(item => item.label)).toEqual(rohlikRevenueBreakdown2025.byRegion.map(item => item.label));
   });
 });

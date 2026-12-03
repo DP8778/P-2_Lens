@@ -2,14 +2,10 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import EarningsFlow from "@/app/[lang]/markets/rohlik/EarningsFlow";
 
 describe("Rohlik research interactions", () => {
-  it("switches revenue dimensions without displaying both at once", () => {
+  it("keeps the expense waterfall without repeating the regional revenue chart", () => {
     render(<EarningsFlow />);
-    expect(screen.getByText("Česko")).toBeInTheDocument();
-    expect(screen.queryByText("Prémiové poplatky")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Podle služeb" }));
-    expect(screen.getByRole("button", { name: "Podle služeb" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("Prémiové poplatky")).toBeInTheDocument();
-    expect(screen.queryByText("Česko")).not.toBeInTheDocument();
+    expect(screen.getByText("Proč vzniká ztráta?")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Podle zemí" })).not.toBeInTheDocument();
   });
   it("opens the matching cost detail using either the switcher or keyboard on the chart", () => {
     render(<EarningsFlow />);

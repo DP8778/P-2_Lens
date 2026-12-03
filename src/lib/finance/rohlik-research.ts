@@ -136,6 +136,13 @@ export const rohlikRevenueDetail2025 = {
   pharmacyAndServicesSource: `${rohlikSources.annual2025}#page=25`,
 } as const;
 
+/** Audited regional revenues for FY2024, as restated in the FY2025 report, note 4.1 (EUR millions). */
+export const rohlikRevenueRegions2024 = [
+  { label: "Česko", amount: 514.917 }, { label: "Německo", amount: 143.245 },
+  { label: "Maďarsko", amount: 114.152 }, { label: "Rakousko", amount: 39.471 },
+  { label: "Ostatní", amount: 18.804 },
+] as const;
+
 /** Notes 9.1–11, PDF pages 43–44. Signed contributions in EUR millions. */
 export const rohlikOtherDetails2025 = {
   operating: [

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { rohlikIncomeStatement2025, rohlikRevenueBreakdown2025, rohlikCostDetails2025 } from "@/lib/finance/rohlik-research";
+import { rohlikIncomeStatement2025, rohlikCostDetails2025 } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 const decimal = (n: number, digits = 1) => new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
 const source = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>{label} ↗</a>;
@@ -15,7 +15,6 @@ type WaterfallStep = {
 };
 
 export default function EarningsFlow() {
-  const [revenueView, setRevenueView] = useState<"byRegion" | "byType">("byRegion");
   const [costView, setCostView] = useState<"goods" | "distribution" | "admin">("distribution");
   const statement = rohlikIncomeStatement2025;
   const steps: WaterfallStep[] = [
@@ -107,23 +106,6 @@ export default function EarningsFlow() {
   const ticks = [1000, 750, 500, 250, 0, -100];
   return (
     <section className={styles.moneyFlow} id="tok-penez" aria-labelledby="money-flow-title">
-      <div className={styles.flowHeading}>
-        <div><span className={styles.overline}>02 / SKLADBA TRŽEB</span><h2 id="money-flow-title">Odkud tržby přicházejí?</h2></div>
-        <div className={styles.switcher} role="group" aria-label="Členění tržeb">
-          <button type="button" aria-pressed={revenueView === "byRegion"} onClick={() => setRevenueView("byRegion")}>Podle zemí</button>
-          <button type="button" aria-pressed={revenueView === "byType"} onClick={() => setRevenueView("byType")}>Podle služeb</button>
-        </div>
-      </div>
-      <div className={styles.revenuePanel}>
-        <div className={styles.revenuePanelMeta}><span>Rok končící 30. 4. 2025 · audit IFRS</span><strong>Celkem €{decimal(statement.revenue)} mil.</strong></div>
-        <div key={revenueView} className={styles.revenueTypeList} aria-live="polite">
-          {rohlikRevenueBreakdown2025[revenueView].map((item) => <div className={styles.revenueType} key={item.label}>
-            <div className={styles.revenueTypeLabel}><span>{item.label}</span><strong>€{decimal(item.amount)} mil. <small>· {decimal(item.amount / statement.revenue * 100)} %</small></strong></div>
-            <div className={styles.revenueTypeTrack}><i className={styles.revenueMain} style={{width: `${item.amount / statement.revenue * 100}%`}} /></div>
-          </div>)}
-        </div>
-        <div className={styles.chartNote}><span>{revenueView === "byType" ? "Potraviny zahrnují doručení i lékárnu; samostatný rozpad není uveden." : "Podíly na konsolidovaných tržbách skupiny."}</span>{source(rohlikRevenueBreakdown2025.source, "Zdroj · poznámka 4.1")}</div>
-      </div>
       <figure className={`${styles.figure} ${styles.waterfallFigure}`}>
         <div className={styles.figureTop}>
           <div>
