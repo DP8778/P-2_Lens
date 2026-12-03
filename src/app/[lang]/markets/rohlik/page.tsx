@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import localFont from "next/font/local";
 import { isLocale } from "@/i18n/getDictionary";
 import { historicalFilingArchive, rohlik2026Reported, rohlikAudited, rohlikOwners2024, rohlikRevenue, rohlikRevenueBreakdown2025, rohlikRevenueRegions2024, rohlikSources } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 import EarningsFlow from "./EarningsFlow";
 import IncomeFlow from "./IncomeFlowV2";
+
+const geistSerif = localFont({ src: "../../../../fonts/GeistSerif-Variable.woff2", weight: "100 900", display: "swap" });
 
 const decimal = (n: number, digits = 1) => new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
 const regionColors = ["#386dba", "#62a6d3", "#8ab2bd", "#c2af8a", "#cbd4d2"];
@@ -56,7 +59,7 @@ export default async function RohlikPage({ params }: { params: Promise<{ lang: s
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const latestAudited = rohlikAudited[1];
-  return <main className={styles.page}>
+  return <main className={`${styles.page} ${geistSerif.className}`}>
     <Link href={`/${lang}/markets`} className={styles.back}>← Markets</Link>
     <IncomeFlow />
 

@@ -496,4 +496,12 @@
 .regionLegend span{display:inline-flex;align-items:center;gap:6px}.regionLegend i{display:inline-block;width:10px;height:10px;border-radius:2px}
 
 
-.page > :global(#prehled){width:100%;max-width:none;left:auto;transform:none;margin:0 0 34px}
+.page > :global(#prehled){margin:0 0 34px}
+
+/* Serif hierarchy scoped to the Rohlik story; the rest of Lens keeps its own type system. */
+.page{font-size:15px;line-height:1.55}
+.page h2,.page h3,.page h4{font-weight:550;letter-spacing:-.035em}
+.page .sectionHeading h2{font-weight:550;letter-spacing:-.045em}
+.page .figureTop h3,.page .ownerCard h3{font-weight:550}
+.page .kpis strong,.page .ownerSide>strong{font-weight:550}
+.page button,.page input,.page select{font-family:inherit}
