@@ -124,5 +124,31 @@ export const rohlikRevenueBreakdown2025 = {
     { label: "Rakousko", amount: 52.389 },
     { label: "Ostatní", amount: 31.743 },
   ],
-  source: `${rohlikSources.annual2025}#page=24`,
+  source: `${rohlikSources.annual2025}#page=40`,
+} as const;
+
+/** Note 4.1, PDF page 40 (printed page 24). EUR millions; region order matches byRegion above. */
+export const rohlikRevenueDetail2025 = {
+  primary: { previous: 810.477, regions: [658.955, 210.908, 132.918, 51.143, 31.148] },
+  services: { previous: 15.522, regions: [10.829, 5.755, 4.553, 1.131, 0.528] },
+  premium: { previous: 4.59, regions: [4.545, 0.793, 0.965, 0.115, 0.067] },
+  policySource: `${rohlikSources.annual2025}#page=24`,
+  pharmacyAndServicesSource: `${rohlikSources.annual2025}#page=25`,
+} as const;
+
+/** Notes 9.1–11, PDF pages 43–44. Signed contributions in EUR millions. */
+export const rohlikOtherDetails2025 = {
+  operating: [
+    { label: "Výnosy z pronájmu", amount: 10.04 },
+    { label: "Kurzové rozdíly", amount: -0.548 },
+    { label: "Prodej dlouhodobých aktiv", amount: 0.127 },
+    { label: "Opravné položky k pohledávkám", amount: -0.25 },
+    { label: "Ostatní provozní výnosy a náklady, čisté", amount: -5.364 },
+  ],
+  finance: [
+    { label: "Úroky z dluhů a půjček", amount: 6.935 },
+    { label: "Úroky z leasingu", amount: 9.437 },
+    { label: "Úroky z vkladů (snižují náklady)", amount: -1.231 },
+  ],
+  source: `${rohlikSources.annual2025}#page=43`,
 } as const;

@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { rohlikFlow as flow } from "@/lib/finance/rohlik-flow";
 import { rohlikRevenueBreakdown2025 } from "@/lib/finance/rohlik-research";
+import IncomeFlowDetail from "./IncomeFlowDetail";
 import styles from "./IncomeFlowV2.module.css";
 
 const s = flow.statement;
@@ -53,7 +54,20 @@ export default function IncomeFlowV2() {
   const [selected, setSelected] = useState<Key | null>(null);
   const toggle = (id: Key) => setSelected((old) => old === id ? null : id);
   const active = selected ? data[selected] : null;
-  return <section id="prehled" className={styles.card} aria-labelledby="income-flow-heading">
+  const detailRef = useRef<HTMLDivElement>(null);
+  const graphRef = useRef<HTMLElement>(null);
+  const closeDetail = () => {
+    graphRef.current?.querySelector<HTMLButtonElement>(`button[data-flow-node="${selected}"]`)?.focus();
+    setSelected(null);
+  };
+  useEffect(() => {
+    if (!selected || !detailRef.current) return;
+    const rect = detailRef.current.getBoundingClientRect();
+    if (rect.top > window.innerHeight - 100 || rect.bottom < 0) {
+      detailRef.current.scrollIntoView?.({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+  }, [selected]);
+  return <section ref={graphRef} id="prehled" className={styles.card} aria-labelledby="income-flow-heading">
     <header className={styles.header}><div><span className={styles.eyebrow}>ROHLIK GROUP / AUDIT IFRS 2025</span><h1 id="income-flow-heading">Od tržeb k výsledku.</h1><p>Odkud pocházejí tržby, co stojí zboží a proč hospodaření končí ztrátou.</p></div><span>1. 5. 2024 – 30. 4. 2025<br />miliony EUR</span></header>
     <figure>
       <div className={styles.viewport} role="region" aria-label="Graf hospodaření, na menší obrazovce jej lze posouvat vodorovně" tabIndex={0}>
@@ -66,21 +80,21 @@ export default function IncomeFlowV2() {
             {bands.map((link, index) => <g key={index} className={selected && selected !== link.key && selected !== link.target ? styles.faded : styles.band}>
               <path d={link.d} fill={`url(#${uid}-${link.tone})`} className={styles.bandGlow}/>
               <path d={link.d} fill={`url(#${uid}-${link.tone})`} opacity=".78"/>
-              <path d={link.d} className={styles.bandHit} role="button" tabIndex={0} aria-label={`${data[link.key].name} → ${data[link.target].name}: ${money(link.value)}. Otevřít detail`} aria-pressed={selected === link.target} aria-controls="income-flow-detail" onClick={() => toggle(link.target)} onKeyDown={(e) => {if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(link.target)}}}/>
+              <path d={link.d} className={styles.bandHit} role="button" tabIndex={0} aria-label={`${data[link.key].name} → ${data[link.target].name}: ${money(link.value)}. Otevřít detail`} aria-pressed={selected === (link.key === "revenue" ? link.target : link.key)} aria-controls="income-flow-detail" onClick={() => toggle(link.key === "revenue" ? link.target : link.key)} onKeyDown={(e) => {if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(link.key === "revenue" ? link.target : link.key)}}}/>
             </g>)}
             <path d="M898 414 C951 414 951 345 1038 345" className={styles.connector}/>
             <path d="M1040 222 H1035 V472 H1040 M1035 222 H1062 M1035 347 H1062 M1035 472 H1062" className={styles.bracket}/>
             <path d="M1275 222 C1310 222 1310 365 1358 365 M1275 347 H1358 M1275 472 C1310 472 1310 365 1358 365" className={styles.resultConnector}/>
           </svg>
-          <button type="button" className={styles.otherIncome} onClick={() => toggle("income")} aria-controls="income-flow-detail">+ Ostatní výnosy {money(flow.otherIncome)}</button>
-          <button type="button" className={styles.available} onClick={() => toggle("available")} aria-controls="income-flow-detail">K POROVNÁNÍ · {money(available)}</button>
-          {positions.map(({ key, x, y, tone, width }) => <button key={key} type="button" className={`${styles.node} ${styles[tone]} ${key === "primary" ? styles.primary : ""} ${key === "revenue" ? styles.revenueNode : ""} ${selected === key ? styles.selected : ""} ${selected && selected !== key ? styles.muted : ""}`} style={{left:`${x / 1570 * 100}%`,top:y,width:`${(width??190) / 1570 * 100}%`}} onClick={() => toggle(key)} aria-label={`${data[key].name}: ${money(data[key].value)}. Otevřít detail`} aria-pressed={selected === key} aria-controls="income-flow-detail"><span>{data[key].name}</span><strong>{money(data[key].value)}</strong></button>)}
-          <button type="button" className={styles.costSum} onClick={() => toggle("costs")} aria-controls="income-flow-detail">Další náklady celkem <strong>{money(flow.totalCosts)}</strong></button>
+          <button type="button" data-flow-node="income" aria-pressed={selected === "income"} className={styles.otherIncome} onClick={() => toggle("income")} aria-controls="income-flow-detail">+ Ostatní výnosy {money(flow.otherIncome)}</button>
+          <button type="button" data-flow-node="available" aria-pressed={selected === "available"} className={styles.available} onClick={() => toggle("available")} aria-controls="income-flow-detail">K POROVNÁNÍ · {money(available)}</button>
+          {positions.map(({ key, x, y, tone, width }) => <button key={key} data-flow-node={key} type="button" className={`${styles.node} ${styles[tone]} ${key === "primary" ? styles.primary : ""} ${key === "revenue" ? styles.revenueNode : ""} ${selected === key ? styles.selected : ""} ${selected && selected !== key ? styles.muted : ""}`} style={{left:`${x / 1570 * 100}%`,top:y,width:`${(width??190) / 1570 * 100}%`}} onClick={() => toggle(key)} aria-label={`${data[key].name}: ${money(data[key].value)}. Otevřít detail`} aria-pressed={selected === key} aria-controls="income-flow-detail"><span>{data[key].name}</span><strong>{money(data[key].value)}</strong></button>)}
+          <button type="button" data-flow-node="costs" aria-pressed={selected === "costs"} className={styles.costSum} onClick={() => toggle("costs")} aria-controls="income-flow-detail">Další náklady celkem <strong>{money(flow.totalCosts)}</strong></button>
           <p className={styles.lossHint}>VÝNOSY − NÁKLADY = VÝSLEDEK</p>
           <p className={styles.stageNote}>Šířky barevných toků odpovídají vykázaným částkám. Pravá část představuje výpočet, ne tok hotovosti.</p>
         </div>
       </div>
-      <div className={styles.detail} id="income-flow-detail" aria-live="polite">{active ? <><div><span>VYBRANÁ POLOŽKA</span><strong>{active.name}</strong><b>{money(active.value)}</b></div><p>{active.note}</p><button type="button" onClick={() => setSelected(null)} aria-label="Zavřít detail">×</button></> : <p>Vyber položku nebo tok v grafu. Zobrazí se, co částka znamená.</p>}</div>
+      <div ref={detailRef} id="income-flow-detail" aria-live="polite">{active && selected ? <IncomeFlowDetail key={selected} selected={selected} name={active.name} value={active.value} note={active.note} onSelect={setSelected} onClose={closeDetail} /> : <div className={styles.detail}><p>Vyber položku nebo tok v grafu. Zobrazí se, co částka znamená.</p></div>}</div>
       <figcaption className={styles.caption}><span>Rohlik Group, auditovaná konsolidovaná výsledovka za rok končící 30. dubna 2025. Ztráta je účetní výsledek, nikoli náklad nebo peněžní tok.</span><span><a href={s.source} target="_blank" rel="noopener noreferrer">Výsledovka 2025 ↗</a><a href={rohlikRevenueBreakdown2025.source} target="_blank" rel="noopener noreferrer">Členění tržeb ↗</a></span></figcaption>
     </figure>
     <details className={styles.details}><summary>Částky ve výkazu a metodika</summary><table><caption>Rohlik Group · 2025 · mil. EUR. Náklady uvedeny kladně, výsledek se znaménkem.</caption><thead><tr><th>Položka</th><th>mil. EUR</th></tr></thead><tbody>{([["Tržby",s.revenue],["Prodané zboží",s.costOfSales],["Hrubý zisk",s.grossProfit],["Ostatní provozní výnosy",s.otherOperatingIncome],["Podíl na výsledku přidružených společností",s.associateProfit],["Prodej a distribuce",s.sellingAndDistribution],["Správa",s.administrative],["Výjimečné položky",-s.exceptionalItems],["Čisté finanční náklady",-s.netFinance],["Daň",-s.incomeTax],["Čistý výsledek — ztráta",s.netLoss]] as [string,number][]).map(([label,value]) => <tr key={label}><th scope="row">{label}</th><td>{new Intl.NumberFormat("cs-CZ",{minimumFractionDigits:3,maximumFractionDigits:3}).format(value)}</td></tr>)}</tbody></table><p>Ostatní výnosy a podíl jsou dvě oddělené účetní položky seskupené kvůli přehlednosti. Finance, daň a další shrnují výjimečné položky, čisté finanční náklady a daň.</p></details>
