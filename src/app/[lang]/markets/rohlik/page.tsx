@@ -6,6 +6,7 @@ import { historicalFilingArchive, rohlik2026Reported, rohlikAudited, rohlikOwner
 import styles from "./page.module.css";
 import FinancialOverview from "./FinancialOverview";
 import DebtMaturity from "./DebtMaturity";
+import BalanceSheet from "./BalanceSheet";
 import BusinessSummary from "./BusinessSummary";
 import { rohlikFinancingContext } from "@/lib/finance/rohlik-research";
 
@@ -28,14 +29,14 @@ function RevenueChart() {
         <span>{point.endYear}</span></div>)}</div>
     </div>
     <div className={styles.regionLegend} aria-label="Legenda zemí v auditovaných sloupcích">{rohlikRevenueBreakdown2025.byRegion.map((region, i) => <span key={region.label}><i style={{ background: regionColors[i] }} />{region.label}</span>)}</div>
-    <figcaption className={styles.caption}><span>Sloupce 2024 a 2025 zobrazují ověřené tržby podle zemí. U ostatních let rozdělení v této řadě nemáme, proto je nedoplňujeme odhadem. 2020–23: manažerská řada z firemní prezentace · 2024–25: audit IFRS · 2026: údaj společnosti za poslední fiskální rok. Změny struktury skupiny a účetních metod omezují přímé srovnání.</span><span>{source(rohlikSources.overview, "Prezentace")}{source(rohlikSources.annual2025, "Závěrka 2025")}{source(rohlikSources.company2026, "Údaj 2026")}</span></figcaption>
+    <figcaption className={styles.caption}><span>Rozpad na země: audit 2024–25. Ostatní roky: firemní údaje bez ověřeného rozpadu. Změny konsolidace omezují srovnání.</span><span>{source(rohlikSources.overview, "Prezentace")}{source(rohlikSources.annual2025, "Závěrka 2025")}{source(rohlikSources.company2026, "Údaj 2026")}</span></figcaption>
   </figure>;
 }
 
 function DebtChart() {
   const max = rohlik2026Reported.grossDebtIncludingLeases;
   return <figure className={styles.figure}>
-    <div className={styles.figureTop}><div><span className={styles.overline}>03 / FINANCOVÁNÍ</span><h3>Dluh a hotovost</h3></div><span>mil. EUR · stav k 30. dubnu</span></div>
+    <div className={styles.figureTop}><div><span className={styles.overline}>VÝVOJ FINANČNÍHO DLUHU</span><h3>Dluh a hotovost</h3></div><span>mil. EUR · stav k 30. dubnu</span></div>
     <div className={styles.debtRows} role="img" aria-label="V roce 2024 půjčky 66,5, leasingy 134,5, hrubý finanční dluh 201,0, hotovost 48,0 a čistý dluh 153,0 milionů eur. V roce 2025 půjčky 80,7, leasingy 138,7, hrubý dluh 219,4, hotovost 41,6 a čistý dluh 177,8. Za rok 2026 tiskové shrnutí výroční zprávy uvádí hrubý dluh včetně leasingů 319,4; rozklad a čistý dluh zde nejsou ověřeny.">
       {rohlikAudited.map((record) => <div className={styles.debtRow} key={record.endYear}>
         <strong>{record.endYear}{record.restated && <sup>†</sup>}</strong>
@@ -46,37 +47,35 @@ function DebtChart() {
       <div className={styles.debtRow}><strong>2026<span className={styles.asterisk}>*</span></strong><div className={`${styles.debtTrack} ${styles.pressTrack}`}><div style={{ width: "100%" }} /></div><b>319,4 mil.</b><small>rozklad zatím neověřen</small></div>
     </div>
     <div className={styles.legend}><span><i className={styles.loansKey} />Půjčky a úročené závazky</span><span><i className={styles.leasesKey} />Leasingy</span><span><i className={styles.pressKey} />Tiskové shrnutí</span></div>
-    <figcaption className={styles.caption}><span>Hrubý finanční dluh = půjčky + leasingové závazky; čistý dluh = hrubý dluh − hotovost. Nezahrnuje závazky vůči dodavatelům. † Srovnávací rok 2024 je v auditu 2025 opraven. * Číslo 2026 přebíráme ze shrnutí zveřejněné výroční zprávy, zatím bez ověření rozpisu přímo ve výkazu.</span><span>{source(`${rohlikSources.annual2025}#page=41`, "Audit a definice")}{source(rohlikSources["2026Summary"], "Shrnutí 2026")}</span></figcaption>
+    <figcaption className={styles.caption}><span>Půjčky a leasingy, bez dodavatelských závazků. † Opravený audit 2024. * Rok 2026: tiskové shrnutí, rozpis neověřen.</span><span>{source(`${rohlikSources.annual2025}#page=41`, "Audit a definice")}{source(rohlikSources["2026Summary"], "Shrnutí 2026")}</span></figcaption>
   </figure>;
 }
 
 function Ownership() {
-  return <section className={styles.section} id="vlastnictvi" aria-labelledby="ownership-title"><div className={styles.sectionHeading}><span className={styles.overline}>03 / VLASTNICTVÍ</span><h2 id="ownership-title">Kdo Rohlik vlastní?</h2><p>Největším doloženým akcionářem je Tomáš Čupr přes své společnosti. Níže jsou datované podíly; úplné aktuální složení po navýšení kapitálu v roce 2026 není ověřeno.</p></div>
+  return <section className={styles.section} id="vlastnictvi" aria-labelledby="ownership-title"><div className={styles.sectionHeading}><span className={styles.overline}>03 / VLASTNICTVÍ</span><h2 id="ownership-title">Kdo Rohlik vlastní?</h2><p>Podíly podle dokumentů z let 2024–2025. Aktuální úplné složení po financování v roce 2026 není ověřeno.</p></div>
     <div className={styles.ownerLayout}><div className={styles.ownerCard}><span>PROSPEKT DLUHOPISŮ · 2024</span><h3>Rozdělení základního kapitálu</h3><div className={styles.ownerRows}>{rohlikOwners2024.map((owner) => <div key={owner.name} className={styles.ownerRow}><div><span>{owner.name}</span><strong>{decimal(owner.percentage, 2)} %</strong></div><div className={styles.ownerTrack}><i style={{ width: `${owner.percentage / 45 * 100}%` }} /></div></div>)}</div>{source(rohlikSources.prospectus, "Prospekt · tabulka akcionářů")}</div>
-      <div className={styles.ownerSide}><span>POZDĚJŠÍ DOKUMENT · 30. 4. 2025</span><strong>32,07 %</strong><p>přímý podíl Rohlik.cz investment a.s. v Rohlik Group podle konsolidované výroční zprávy. Zpráva dalšího financujícího subjektu kreslí vedle něj 11,42% podíl držený Rohlik Growth SICAV; holding Tomáše Čupra vlastní 50,01 % tohoto fondu.</p><details className={styles.ownerMethod}><summary>Jak číst tyto podíly</summary><p>Podíly různých právnických osob nelze bez dalšího sečíst a vydávat za Čuprův čistý ekonomický podíl. V roce 2026 došlo k dalšímu navýšení kapitálu; aktuální úplný seznam všech vlastníků a tříd akcií zde není ověřen.</p></details>{source(`${rohlikSources.annual2025}#page=42`, "Výroční zpráva 2025")}{source(rohlikSources.ownership2025, "Schéma 2025")}</div></div>
-    <div className={styles.ownershipContext}>
+      <div className={styles.ownerSide}><span>POZDĚJŠÍ DOKUMENT · 30. 4. 2025</span><strong>32,07 %</strong><p>Přímý podíl Rohlik.cz investment a.s. k 30. 4. 2025.</p><details className={styles.ownerMethod}><summary>Jak číst tyto podíly</summary><p>Další účast vede přes Rohlik Growth SICAV. Podíly jednotlivých společností nelze jednoduše sečíst jako osobní podíl Tomáše Čupra.</p></details>{source(`${rohlikSources.annual2025}#page=42`, "Výroční zpráva 2025")}{source(rohlikSources.ownership2025, "Schéma 2025")}</div></div>
+    <details className={styles.compactDetails}><summary>Vlastnické vztahy a financování</summary><div className={styles.ownershipContext}>
       <article><h3>Zakladatel a holding</h3><p>Tomáš Čupr drží účast prostřednictvím společností. Podíl holdingu v Rohlíku není totéž co jeho osobní ekonomický podíl; rozhodující jsou i další vlastnické vrstvy.</p></article>
       <article><h3>Investoři financují expanzi</h3><p>EBRD potvrdila další kapitálovou investici v roce 2024. V kole se účastnily také Sofina, Index Ventures a Quadrille. Oznámení neobsahuje jejich nové přesné procentní podíly.</p>{source(rohlikFinancingContext.ebrdSource, "EBRD · investiční kolo 2024")}</article>
       <article><h3>Akcie a úvěr jsou jiná věc</h3><p>EBRD je doloženým akcionářem. EIB ve svém oznámení poskytuje úvěrové financování. Z úvěru proto neodvozujeme vlastnictví akcií.</p>{source(rohlikFinancingContext.eibSource, "EIB · forma financování")}</article>
-    </div>
+    </div></details>
   </section>;
 }
 
 export default async function RohlikPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const latestAudited = rohlikAudited[1];
   return <main className={`${styles.page} ${geistSerif.className}`}>
     <Link href={`/${lang}/markets`} className={styles.back}>← Markets</Link>
     <FinancialOverview />
 
     <section className={styles.section} id="vykonnost" aria-labelledby="performance-title"><div className={styles.sectionHeading}><span className={styles.overline}>01 / VÝKONNOST</span><h2 id="performance-title">Jak rychle Rohlik roste?</h2><p>Tržby v čase a jejich skladba.</p></div>
-      <div className={styles.kpis}><div><span>TRŽBY · 2025 / AUDIT</span><strong>€1,114<span> mld.</span></strong><small>+34,2 % proti opravenému srovnání 2024</small></div><div><span>HRUBÁ MARŽE · 2025 / VÝPOČET</span><strong>{decimal(latestAudited.grossProfit / latestAudited.revenue * 100)}<span> %</span></strong><small>389,4 mil. EUR hrubého zisku / 1 114,4 mil. EUR tržeb</small></div><div><span>ČISTÝ VÝSLEDEK · 2025 / AUDIT</span><strong className={styles.negative}>−€92,6<span> mil.</span></strong><small>Provozní výsledek: ztráta 72,8 mil. EUR</small></div></div>
       <RevenueChart />
 
     </section>
 
-    <section className={styles.section} id="dluh" aria-labelledby="debt-title"><div className={styles.sectionHeading}><span className={styles.overline}>02 / FINANCOVÁNÍ</span><h2 id="debt-title">Jak se vyvíjí zadlužení?</h2><p>Finanční dluh tvoří půjčky a leasingy. Po odečtení hotovosti dostaneme čistý dluh; závazky vůči dodavatelům do něj nepatří.</p></div><DebtChart /><DebtMaturity />
+    <section className={styles.section} id="dluh" aria-labelledby="debt-title"><div className={styles.sectionHeading}><span className={styles.overline}>02 / FINANCOVÁNÍ</span><h2 id="debt-title">Rozvaha a dluh</h2></div><BalanceSheet /><div className={styles.debtTrend}><DebtChart /></div><details className={styles.compactDetails}><summary>Splatnosti závazků</summary><DebtMaturity /></details>
 
     </section>
 

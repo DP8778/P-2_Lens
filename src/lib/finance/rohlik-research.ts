@@ -174,3 +174,17 @@ export const rohlikFinancingContext = {
   ebrdSource: "https://www.ebrd.com/home/news-and-events/news/2024/ebrd-increases-stake-in-online-food-retailer-rohlik.html",
   maturitySource: `${rohlikSources.annual2025}#page=54`,
 } as const;
+
+/** Consolidated balance sheet: FY2025 report, PDF p.19, EUR millions.
+ * FY2024 is the restated comparative. Other liabilities = provisions + deferred tax
+ * + contract liabilities + income tax payable; never counted as financial debt. */
+export const rohlikBalanceSheets = [
+  { year: 2024, assets: 415.181, equity: 106.874, liabilities: 308.307,
+    nonCurrentAssets: 293.136, inventory: 31.607, receivables: 37.673,
+    currentFinancialAssets: 4.752, cash: 48.013, loans: 66.463, leases: 134.526,
+    payables: 98.200, otherLiabilities: 9.118 },
+  { year: 2025, assets: 457.490, equity: 92.282, liabilities: 365.208,
+    nonCurrentAssets: 303.367, inventory: 43.897, receivables: 59.830,
+    currentFinancialAssets: 8.799, cash: 41.597, loans: 80.671, leases: 138.704,
+    payables: 134.844, otherLiabilities: 10.989 },
+] as const;
