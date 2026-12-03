@@ -4,7 +4,7 @@ import { isLocale } from "@/i18n/getDictionary";
 import { historicalFilingArchive, rohlik2026Reported, rohlikAudited, rohlikOwners2024, rohlikRevenue, rohlikSources } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 import EarningsFlow from "./EarningsFlow";
-import IncomeFlow from "./IncomeFlow";
+import IncomeFlow from "./IncomeFlowV2";
 
 const decimal = (n: number, digits = 1) => new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
 const source = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>{label} ↗</a>;

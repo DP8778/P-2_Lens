@@ -1,0 +1,88 @@
+"use client";
+
+import { useId, useState } from "react";
+import { rohlikFlow as flow } from "@/lib/finance/rohlik-flow";
+import { rohlikRevenueBreakdown2025 } from "@/lib/finance/rohlik-research";
+import styles from "./IncomeFlowV2.module.css";
+
+const s = flow.statement;
+const revenue = rohlikRevenueBreakdown2025.byType;
+const money = (n: number) => `${new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n)} mil. EUR`;
+const available = s.grossProfit + flow.otherIncome;
+const data = {
+  primary: { name: revenue[0].label, value: revenue[0].amount, note: "Souhrnná kategorie potravin, doručení a lékárny. Výkaz tyto tři části dále nerozděluje." },
+  services: { name: revenue[1].label, value: revenue[1].amount, note: "Ostatní služby vykázané samostatně v členění tržeb skupiny." },
+  premium: { name: revenue[2].label, value: revenue[2].amount, note: "Prémiové poplatky vykázané samostatně v členění tržeb skupiny." },
+  revenue: { name: "Tržby celkem", value: s.revenue, note: "Výnosy z prodeje zboží a služeb celé skupiny. Nejde o přijatou hotovost." },
+  goods: { name: "Prodané zboží", value: s.costOfSales, note: "Pořizovací náklady na prodané zboží. Výkaz je dále nerozpadá podle sortimentu." },
+  gross: { name: "Hrubý zisk", value: s.grossProfit, note: "Tržby po odečtení nákladů na prodané zboží. Z této částky musí skupina pokrýt další náklady." },
+  income: { name: "Ostatní výnosy a podíl", value: flow.otherIncome, note: "Součet ostatních provozních výnosů a podílu na výsledku přidružených společností." },
+  available: { name: "Na další náklady zbývá", value: available, note: "Hrubý zisk plus ostatní výnosy a podíl na výsledku přidružených společností. Jde o účetní srovnání, nikoliv hotovost." },
+  distribution: { name: "Prodej a distribuce", value: s.sellingAndDistribution, note: "Náklady na doručení a prodej zahrnují kurýry, zaměstnance, odpisy, provoz vozového parku a obaly." },
+  admin: { name: "Správa a administrativa", value: s.administrative, note: "Správa zahrnuje zaměstnance, IT a odborné služby či marketing." },
+  other: { name: "Finance, daň a další", value: flow.otherCosts, note: "Součet výjimečných položek, čistých finančních nákladů a daně." },
+  costs: { name: "Další náklady celkem", value: flow.totalCosts, note: "Prodej a distribuce, správa, výjimečné položky, čisté finanční náklady a daň." },
+  loss: { name: "Čistá ztráta", value: s.netLoss, note: "Výsledek po odečtení všech nákladů. Záporná částka znamená, že náklady převýšily výnosy. Nejde o peněžní tok." },
+};
+type Key = keyof typeof data;
+const positions: { key: Key; x: number; y: number; tone: string; width?: number }[] = [
+  { key: "primary", x: 30, y: 120, tone: "blue" },
+  { key: "services", x: 30, y: 300, tone: "blue" },
+  { key: "premium", x: 30, y: 420, tone: "blue" },
+  { key: "revenue", x: 365, y: 240, tone: "teal", width: 205 },
+  { key: "goods", x: 710, y: 115, tone: "amber" },
+  { key: "gross", x: 710, y: 365, tone: "teal" },
+  { key: "distribution", x: 1060, y: 180, tone: "slate", width: 215 },
+  { key: "admin", x: 1060, y: 305, tone: "slate", width: 215 },
+  { key: "other", x: 1060, y: 430, tone: "slate", width: 215 },
+  { key: "loss", x: 1360, y: 310, tone: "red", width: 180 },
+];
+const unit = 120 / s.revenue;
+const ribbon = (x1: number, x2: number, y1: number, y2: number, h: number) =>
+  `M${x1} ${y1} C${x1+75} ${y1} ${x2-75} ${y2} ${x2} ${y2} V${y2+h} C${x2-75} ${y2+h} ${x1+75} ${y1+h} ${x1} ${y1+h}Z`;
+const bands: { key: Key; target: Key; d: string; tone: string; value: number }[] = [
+  { key: "primary", target: "revenue", value: revenue[0].amount, tone: "blue", d: ribbon(220,365,146,244,revenue[0].amount*unit) },
+  { key: "services", target: "revenue", value: revenue[1].amount, tone: "blue", d: ribbon(220,365,330,244+revenue[0].amount*unit,revenue[1].amount*unit) },
+  { key: "premium", target: "revenue", value: revenue[2].amount, tone: "blue", d: ribbon(220,365,453,244+(revenue[0].amount+revenue[1].amount)*unit,revenue[2].amount*unit) },
+  { key: "revenue", target: "goods", value: s.costOfSales, tone: "amber", d: ribbon(570,710,244,146,s.costOfSales*unit) },
+  { key: "revenue", target: "gross", value: s.grossProfit, tone: "teal", d: ribbon(570,710,244+s.costOfSales*unit,394,s.grossProfit*unit) },
+];
+
+export default function IncomeFlowV2() {
+  const uid = useId().replace(/:/g, "");
+  const [selected, setSelected] = useState<Key | null>(null);
+  const toggle = (id: Key) => setSelected((old) => old === id ? null : id);
+  const active = selected ? data[selected] : null;
+  return <section id="prehled" className={styles.card} aria-labelledby="income-flow-heading">
+    <header className={styles.header}><div><span className={styles.eyebrow}>ROHLIK GROUP / AUDIT IFRS 2025</span><h1 id="income-flow-heading">Od tržeb k výsledku.</h1><p>Odkud pocházejí tržby, co stojí zboží a proč hospodaření končí ztrátou.</p></div><span>1. 5. 2024 – 30. 4. 2025<br />miliony EUR</span></header>
+    <figure>
+      <div className={styles.viewport} role="region" aria-label="Graf hospodaření, na menší obrazovce jej lze posouvat vodorovně" tabIndex={0}>
+        <div className={styles.canvas}>
+          <div className={styles.columnHeads}><span>01 / ZDROJE TRŽEB</span><span>02 / ROZDĚLENÍ</span><span>03 / DALŠÍ NÁKLADY</span><span>04 / VÝSLEDEK</span></div>
+          <svg className={styles.flows} viewBox="0 0 1570 580" role="group" aria-labelledby={`${uid}-title ${uid}-desc`}>
+            <title id={`${uid}-title`}>Tržby, náklady a ztráta Rohlik Group v účetním roce 2025</title>
+            <desc id={`${uid}-desc`}>Tržby {money(s.revenue)}: potraviny, doručení a lékárna {money(revenue[0].amount)}, ostatní služby {money(revenue[1].amount)}, prémiové poplatky {money(revenue[2].amount)}. Prodané zboží {money(s.costOfSales)}. Hrubý zisk {money(s.grossProfit)}. Další náklady {money(flow.totalCosts)} přesahují hrubý zisk a ostatní výnosy; čistá ztráta je {money(flow.deficit)}.</desc>
+            <defs><linearGradient id={`${uid}-blue`}><stop stopColor="#0d988f"/><stop offset="1" stopColor="#31e2ce"/></linearGradient><linearGradient id={`${uid}-teal`}><stop stopColor="#07948b"/><stop offset="1" stopColor="#63dec8"/></linearGradient><linearGradient id={`${uid}-amber`}><stop stopColor="#f9b46b"/><stop offset="1" stopColor="#e2773b"/></linearGradient></defs>
+            {bands.map((link, index) => <g key={index} className={selected && selected !== link.key && selected !== link.target ? styles.faded : styles.band}>
+              <path d={link.d} fill={`url(#${uid}-${link.tone})`} className={styles.bandGlow}/>
+              <path d={link.d} fill={`url(#${uid}-${link.tone})`} opacity=".78"/>
+              <path d={link.d} className={styles.bandHit} role="button" tabIndex={0} aria-label={`${data[link.key].name} → ${data[link.target].name}: ${money(link.value)}. Otevřít detail`} aria-pressed={selected === link.target} aria-controls="income-flow-detail" onClick={() => toggle(link.target)} onKeyDown={(e) => {if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(link.target)}}}/>
+            </g>)}
+            <path d="M920 414 C960 414 960 349 994 349 H1020" className={styles.connector}/>
+            <path d="M1035 211 H1020 V490 H1035 M1020 349 H1044" className={styles.bracket}/>
+            <path d="M1275 349 H1320 V365 H1345" className={styles.connector}/>
+          </svg>
+          <button type="button" className={styles.otherIncome} onClick={() => toggle("income")} aria-controls="income-flow-detail">+ Ostatní výnosy {money(flow.otherIncome)}</button>
+          <button type="button" className={styles.available} onClick={() => toggle("available")} aria-controls="income-flow-detail">K POROVNÁNÍ · {money(available)}</button>
+          {positions.map(({ key, x, y, tone, width }) => <button key={key} type="button" className={`${styles.node} ${styles[tone]} ${selected === key ? styles.selected : ""} ${selected && selected !== key ? styles.muted : ""}`} style={{left:x,top:y,width:width??190}} onClick={() => toggle(key)} aria-label={`${data[key].name}: ${money(data[key].value)}. Otevřít detail`} aria-pressed={selected === key} aria-controls="income-flow-detail"><span>{data[key].name}</span><strong>{money(data[key].value)}</strong></button>)}
+          <button type="button" className={styles.costSum} onClick={() => toggle("costs")} aria-controls="income-flow-detail">Další náklady celkem <strong>{money(flow.totalCosts)}</strong></button>
+          <p className={styles.lossHint}>VÝNOSY − NÁKLADY = VÝSLEDEK</p>
+          <p className={styles.stageNote}>Šířky barevných toků odpovídají vykázaným částkám. Pravá část představuje výpočet, ne tok hotovosti.</p>
+        </div>
+      </div>
+      <div className={styles.detail} id="income-flow-detail" aria-live="polite">{active ? <><div><span>VYBRANÁ POLOŽKA</span><strong>{active.name}</strong><b>{money(active.value)}</b></div><p>{active.note}</p><button type="button" onClick={() => setSelected(null)} aria-label="Zavřít detail">×</button></> : <p>Vyber položku nebo tok v grafu. Zobrazí se, co částka znamená.</p>}</div>
+      <figcaption className={styles.caption}><span>Rohlik Group, auditovaná konsolidovaná výsledovka za rok končící 30. dubna 2025. Ztráta je účetní výsledek, nikoli náklad nebo peněžní tok.</span><span><a href={s.source} target="_blank" rel="noopener noreferrer">Výsledovka 2025 ↗</a><a href={rohlikRevenueBreakdown2025.source} target="_blank" rel="noopener noreferrer">Členění tržeb ↗</a></span></figcaption>
+    </figure>
+    <details className={styles.details}><summary>Částky ve výkazu a metodika</summary><table><caption>Rohlik Group · 2025 · mil. EUR. Náklady uvedeny kladně, výsledek se znaménkem.</caption><thead><tr><th>Položka</th><th>mil. EUR</th></tr></thead><tbody>{([["Tržby",s.revenue],["Prodané zboží",s.costOfSales],["Hrubý zisk",s.grossProfit],["Ostatní provozní výnosy",s.otherOperatingIncome],["Podíl na výsledku přidružených společností",s.associateProfit],["Prodej a distribuce",s.sellingAndDistribution],["Správa",s.administrative],["Výjimečné položky",-s.exceptionalItems],["Čisté finanční náklady",-s.netFinance],["Daň",-s.incomeTax],["Čistý výsledek — ztráta",s.netLoss]] as [string,number][]).map(([label,value]) => <tr key={label}><th scope="row">{label}</th><td>{new Intl.NumberFormat("cs-CZ",{minimumFractionDigits:3,maximumFractionDigits:3}).format(value)}</td></tr>)}</tbody></table><p>Ostatní výnosy a podíl jsou dvě oddělené účetní položky seskupené kvůli přehlednosti. Finance, daň a další shrnují výjimečné položky, čisté finanční náklady a daň.</p></details>
+  </section>;
+}
