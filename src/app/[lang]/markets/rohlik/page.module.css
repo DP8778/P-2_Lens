@@ -505,3 +505,16 @@
 .page .figureTop h3,.page .ownerCard h3{font-weight:550}
 .page .kpis strong,.page .ownerSide>strong{font-weight:550}
 .page button,.page input,.page select{font-family:inherit}
+
+.page>.overview{margin:0 0 34px}
+.viewToolbar{display:flex;align-items:center;gap:24px;margin:0 0 24px}.viewToolbar p{margin:0;font-size:15px;color:var(--color-text-secondary)}
+.viewToolbar .switcher button{font-size:16px;padding:12px 22px}.financialView{min-width:0}.embeddedWaterfall{margin:0;padding:0}.embeddedWaterfall>.figure{border:0;padding:0;background:transparent}.embeddedWaterfall .costSection{margin-top:24px}
+.debtDeepDive{margin-top:20px}.debtFacts,.ownershipContext,.moatGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.debtFacts article,.ownershipContext article,.moatGrid article{padding:24px;border:1px solid var(--color-border-default);border-radius:16px;background:var(--color-bg-surface)}
+.debtFacts span,.moatGrid article>span{font-size:12px;color:var(--color-text-secondary);letter-spacing:.04em}.debtFacts strong{display:block;font-size:30px;font-weight:550;margin:12px 0}.debtFacts p,.ownershipContext p,.moatGrid p{font-size:16px;line-height:1.55;color:var(--color-text-secondary);margin:12px 0 0}.ownershipContext h3,.moatGrid h3{font-size:24px;line-height:1.15;margin:12px 0}.ownershipContext a,.moatGrid a{display:inline-block;margin-top:18px;font-size:13px;color:var(--color-data-accent)}
+.maturityRows{display:grid;gap:24px;margin:32px 0}.maturityRow{display:grid;grid-template-columns:110px 1fr 100px;gap:8px 20px;align-items:center;font-size:15px}.maturityRow>strong{text-align:right;font-weight:550}.maturityRow>small{grid-column:2/-1;color:var(--color-text-secondary);font-size:12px}.maturityTrack{height:20px;display:flex;background:var(--color-bg-subtle);border-radius:5px;overflow:hidden}.maturityTrack i{display:block;height:100%;transition:width .2s}
+.contextNote{margin:20px 0 0;padding:22px 26px;border-left:3px solid #8ab2bd;background:var(--color-bg-subtle)}.contextNote h3{margin:0;font-size:22px}.contextNote p{font-size:16px;color:var(--color-text-secondary);max-width:950px}
+.summaryLead{padding:30px 0;border-block:1px solid var(--color-border-default)}.summaryLead h3{font-size:30px;margin:0 0 16px}.summaryLead p{max-width:920px;font-size:18px;color:var(--color-text-secondary);line-height:1.6}.summaryLead>span,.moatGrid small{display:block;font-size:13px;color:var(--color-text-muted);line-height:1.5}.moatGrid small{margin-top:24px;padding-top:16px;border-top:1px solid var(--color-border-default)}
+.summaryClosing{margin-top:30px;padding:26px 30px;background:var(--color-bg-subtle);border-radius:14px}.summaryClosing strong{font-size:24px;font-weight:550}.summaryClosing p{max-width:940px;font-size:17px;color:var(--color-text-secondary);margin-bottom:0}
+@media(max-width:850px){.debtFacts,.ownershipContext,.moatGrid{grid-template-columns:1fr}.viewToolbar{align-items:flex-start;flex-direction:column;gap:10px}.maturityRow{grid-template-columns:85px 1fr 90px;gap:8px}.debtDeepDive .figureTop{flex-direction:column}.summaryLead h3{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.maturityTrack i{transition:none}}

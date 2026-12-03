@@ -54,3 +54,5 @@
 @media(max-width:850px){.card{width:calc(100vw - 24px);padding:17px}.header{align-items:start;flex-direction:column;gap:12px}.header>span{text-align:left}.caption{flex-direction:column;gap:10px}.detail{align-items:start}.detail>div{flex-basis:160px}}
 @media(max-width:580px){.detail{flex-direction:column;gap:10px}.detail>div{flex-basis:auto}.detail button{position:absolute;right:36px}.caption>span:last-child{white-space:normal;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.node,.band,.faded{transition:none}}
+
+.embedded{margin:0;padding:0;width:100%;min-width:0}

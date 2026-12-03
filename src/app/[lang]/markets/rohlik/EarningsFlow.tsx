@@ -14,7 +14,7 @@ type WaterfallStep = {
   end: number;
 };
 
-export default function EarningsFlow() {
+export default function EarningsFlow({ embedded = false }: { embedded?: boolean }) {
   const [costView, setCostView] = useState<"goods" | "distribution" | "admin">("distribution");
   const statement = rohlikIncomeStatement2025;
   const steps: WaterfallStep[] = [
@@ -105,12 +105,12 @@ export default function EarningsFlow() {
   const barWidth = 48;
   const ticks = [1000, 750, 500, 250, 0, -100];
   return (
-    <section className={styles.moneyFlow} id="tok-penez" aria-labelledby="money-flow-title">
+    <section className={embedded ? styles.embeddedWaterfall : styles.moneyFlow} id="tok-penez" aria-labelledby="money-flow-title">
       <figure className={`${styles.figure} ${styles.waterfallFigure}`}>
         <div className={styles.figureTop}>
           <div>
             <span className={styles.overline}>VÝSLEDOVKA · AUDIT IFRS</span>
-            <h3>Proč vzniká ztráta?</h3>
+            <h3 id="money-flow-title">Proč vzniká ztráta?</h3>
           </div>
           <span>mil. EUR · k 30. 4. 2025</span>
         </div>

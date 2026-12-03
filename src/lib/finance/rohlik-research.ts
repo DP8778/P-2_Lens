@@ -159,3 +159,18 @@ export const rohlikOtherDetails2025 = {
   ],
   source: `${rohlikSources.annual2025}#page=43`,
 } as const;
+
+/** FY2025 report, PDF p.54 / printed p.38, maturity table; EUR millions.
+ * These are the report's carrying-amount buckets, not an interest-inclusive cash-flow forecast. */
+export const rohlikMaturities2025 = [
+  { label: "Do 3 měsíců", loans: 1.506, leases: 8.278, payables: 134.844 },
+  { label: "3–12 měsíců", loans: 4.260, leases: 22.317, payables: 0 },
+  { label: "1–5 let", loans: 13.373, leases: 81.040, payables: 0 },
+  { label: "Nad 5 let", loans: 61.532, leases: 27.069, payables: 0 },
+] as const;
+export const rohlikFinancingContext = {
+  eibCommitment2026: 30,
+  eibSource: "https://www.eib.org/en/press/all/2026-191-eib-deepens-partnership-with-rohlik-through-a-eur30-million-scale-up-financing-top-up-for-veloq-its-automation-platform",
+  ebrdSource: "https://www.ebrd.com/home/news-and-events/news/2024/ebrd-increases-stake-in-online-food-retailer-rohlik.html",
+  maturitySource: `${rohlikSources.annual2025}#page=54`,
+} as const;

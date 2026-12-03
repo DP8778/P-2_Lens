@@ -49,7 +49,7 @@ const bands: { key: Key; target: Key; d: string; tone: string; value: number }[]
   { key: "revenue", target: "gross", value: s.grossProfit, tone: "teal", d: ribbon(559,720,240+s.costOfSales*unit,394,s.grossProfit*unit) },
 ];
 
-export default function IncomeFlowV2() {
+export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean }) {
   const uid = useId().replace(/:/g, "");
   const [selected, setSelected] = useState<Key | null>(null);
   const toggle = (id: Key) => setSelected((old) => old === id ? null : id);
@@ -67,8 +67,8 @@ export default function IncomeFlowV2() {
       detailRef.current.scrollIntoView?.({ block: "start", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
   }, [selected]);
-  return <section ref={graphRef} id="prehled" className={styles.card} aria-labelledby="income-flow-heading">
-    <header className={styles.header}><div><span className={styles.eyebrow}>ROHLIK GROUP / AUDIT IFRS 2025</span><h1 id="income-flow-heading">Od tržeb k výsledku.</h1><p>Odkud pocházejí tržby, co stojí zboží a proč hospodaření končí ztrátou.</p></div><span>1. 5. 2024 – 30. 4. 2025<br />miliony EUR</span></header>
+  return <section ref={graphRef} id="prehled" className={embedded ? styles.embedded : styles.card} aria-labelledby="income-flow-heading">
+    {!embedded && <header className={styles.header}><div><span className={styles.eyebrow}>ROHLIK GROUP / AUDIT IFRS 2025</span><h1 id="income-flow-heading">Od tržeb k výsledku.</h1><p>Odkud pocházejí tržby, co stojí zboží a proč hospodaření končí ztrátou.</p></div><span>1. 5. 2024 – 30. 4. 2025<br />miliony EUR</span></header>}
     <figure>
       <div className={styles.viewport} role="region" aria-label="Graf hospodaření, na menší obrazovce jej lze posouvat vodorovně" tabIndex={0}>
         <div className={styles.canvas}>
