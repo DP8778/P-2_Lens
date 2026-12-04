@@ -1,3 +1,9 @@
+:global([data-company="rohlik"]) .figure { border-radius: 12px; }
+:global([data-company="rohlik"]) .unsegmented {
+  background: repeating-linear-gradient(45deg, #bcbcb5 0 6px, #d0d0c9 6px 8px);
+}
+:global([data-company="rohlik"]) .historyColumn[aria-pressed="true"] .historyBar { outline-color: var(--color-data-accent); }
+
 .companyLinks {
   display: flex;
   align-items: center;

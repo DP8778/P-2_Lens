@@ -1,3 +1,84 @@
+.page[data-company="rohlik"] {
+  --color-text-primary: #191918;
+  --color-text-secondary: #62625c;
+  --color-text-muted: #72726b;
+  --color-bg-surface: #fff;
+  --color-bg-subtle: #f7f7f5;
+  --color-border-default: #e1e1dc;
+  --color-border-strong: #bcbcb5;
+  --research-teal: #668675;
+  --research-teal-mid: #92aa9b;
+  --research-teal-light: #bbcbbf;
+  --research-amber: #b18b5c;
+  --research-loss: #a25c70;
+  --research-loss-light: #cfabb6;
+  --color-data-accent: #7774b7;
+  --color-accent-soft: #eeedf6;
+  --research-region-1: #30302e;
+  --research-region-2: #787872;
+  --research-region-3: #adaea5;
+  --research-region-4: #d1d1cb;
+  --research-region-5: #7774b7;
+  --flow-income-start: #cdc8e4;
+  --flow-income-end: #a9a0cb;
+  --flow-margin-start: #c1d0c4;
+  --flow-margin-end: #8eac99;
+  --flow-cost-start: #e2d1b8;
+  --flow-cost-end: #bd9b70;
+  --node-income: linear-gradient(145deg, #faf9ff, #e9e7f3);
+  --node-margin: linear-gradient(145deg, #f6faf6, #e1eae2);
+  --node-cost: linear-gradient(145deg, #fcfaf5, #eee6d9);
+  --node-loss: linear-gradient(145deg, #f8f2f3, #eddee3);
+  font-family: var(--font-rohlik-clash), Arial, sans-serif;
+  font-weight: 600;
+}
+.page[data-company="rohlik"] :is(h1, h2, h3) {
+  font-family: var(--font-rohlik-serif), Georgia, serif;
+  font-weight: 400;
+}
+.page[data-company="rohlik"] :is(.sectionHeading h2, .figureTop h3, .ownerCard h3) { font-weight: 400; }
+.page[data-company="rohlik"] :is(button, input, select, svg text) {
+  font-family: inherit;
+}
+.page[data-company="rohlik"] :is(.figure, .ownerCard, .ownerSide) {
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #24231f05;
+}
+.page[data-company="rohlik"] .sectionHeading {
+  border-top: 1px solid var(--color-border-default);
+  padding-top: 18px;
+}
+.page[data-company="rohlik"] .switcher button[aria-pressed="true"] {
+  background: #191918;
+  color: #fff;
+}
+.page[data-company="rohlik"] .overline {
+  color: var(--color-text-secondary);
+}
+.page[data-company="rohlik"] .balanceMetrics > div:first-child strong {
+  color: var(--research-loss);
+}
+:global([data-theme="dark"]) .page[data-company="rohlik"] {
+  --color-text-primary: #eeeae2;
+  --color-text-secondary: #c6c2b9;
+  --color-text-muted: #a6a298;
+  --color-bg-surface: #20201f;
+  --color-bg-subtle: #262625;
+  --color-border-default: #42423e;
+  --color-border-strong: #74746d;
+  --color-accent-soft: #34313e;
+  --color-data-accent: #b0a7d6;
+  --node-income: linear-gradient(145deg, #34313f, #292733);
+  --node-margin: linear-gradient(145deg, #2e3b32, #263129);
+  --node-cost: linear-gradient(145deg, #40372a, #332e25);
+  --node-loss: linear-gradient(145deg, #443039, #35262d);
+  --research-region-1: #d5d4cb;
+  --research-region-2: #b0afa7;
+  --research-region-3: #8b8b83;
+  --research-region-4: #62635d;
+  --research-region-5: #b0a7d6;
+}
+
 .page {
   margin: 0 auto;
   color: var(--color-text-primary);

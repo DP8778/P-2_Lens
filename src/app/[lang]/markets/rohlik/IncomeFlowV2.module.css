@@ -1,3 +1,73 @@
+:global([data-company="rohlik"]) .node {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-default);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+  box-shadow:
+    inset 0 1px 0 #ffffff35,
+    0 5px 12px #24231f08;
+}
+:global([data-company="rohlik"]) .blue {
+  background: var(--node-income);
+}
+:global([data-company="rohlik"]) .teal {
+  background: var(--node-margin);
+}
+:global([data-company="rohlik"]) :is(.amber, .slate) {
+  background: var(--node-cost);
+}
+:global([data-company="rohlik"]) .red {
+  background: var(--node-loss);
+}
+:global([data-company="rohlik"]) .revenueNode {
+  background: linear-gradient(145deg, #373735, #1a1a19);
+  color: #fff;
+  border-color: #494943;
+  box-shadow:
+    inset 0 1px #ffffff38,
+    0 8px 20px #11111118;
+}
+:global([data-company="rohlik"]) .node:is(:hover, .selected) {
+  box-shadow:
+    0 0 0 2px var(--color-data-accent),
+    0 5px 12px #24231f14;
+}
+:global([data-company="rohlik"]) .bandGlow {
+  opacity: 0;
+}
+:global([data-company="rohlik"]) .connector {
+  stroke: var(--research-teal);
+}
+:global([data-company="rohlik"]) .bracket {
+  stroke: var(--research-amber);
+}
+:global([data-company="rohlik"]) .resultConnector {
+  stroke: var(--research-loss);
+}
+:global([data-company="rohlik"])
+  :is(.eyebrow, .available, .costSum, .stageNote, .caption, .details, .lossHint) {
+  color: var(--color-text-secondary);
+}
+:global([data-company="rohlik"]) .otherIncome {
+  color: var(--research-teal);
+}
+:global([data-company="rohlik"]) .caption {
+  border-color: var(--color-border-default);
+}
+:global([data-company="rohlik"]) .caption a {
+  color: var(--color-text-primary);
+}
+:global([data-company="rohlik"])
+  :is(.viewport, .node, .bandHit, .otherIncome, .available, .costSum):focus-visible {
+  outline-color: var(--color-data-accent);
+}
+:global([data-company="rohlik"]) .bandHit:hover {
+  stroke: #7774b733;
+}
+:global([data-company="rohlik"]) .node span {
+  font-weight: 600;
+}
+
 .card {
   position: relative;
   border: 1px solid #dfe5e8;

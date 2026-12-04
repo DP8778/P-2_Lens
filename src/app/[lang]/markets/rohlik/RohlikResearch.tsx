@@ -22,6 +22,14 @@ const geistSerif = localFont({
   src: "../../../../fonts/GeistSerif-Variable.woff2",
   weight: "100 900",
   display: "swap",
+  variable: "--font-rohlik-serif",
+});
+
+const clashDisplay = localFont({
+  src: "../../../../fonts/ClashDisplay-Semibold.woff2",
+  weight: "600",
+  display: "swap",
+  variable: "--font-rohlik-clash",
 });
 
 const decimal = (n: number, digits = 1) =>
@@ -221,7 +229,10 @@ function Ownership() {
 
 export function RohlikResearch({ lang }: { lang: string }) {
   return (
-    <main className={`${styles.page} ${geistSerif.className}`}>
+    <main
+      data-company="rohlik"
+      className={`${styles.page} ${geistSerif.variable} ${clashDisplay.variable}`}
+    >
       <CompanyLinks lang={lang} active="rohlik" />
       <FinancialOverview />
 

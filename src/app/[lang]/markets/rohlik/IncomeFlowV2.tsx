@@ -211,16 +211,16 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
               </desc>
               <defs>
                 <linearGradient id={`${uid}-blue`}>
-                  <stop stopColor="#0d988f" />
-                  <stop offset="1" stopColor="#31e2ce" />
+                  <stop stopColor="var(--flow-income-start, #0d988f)" />
+                  <stop offset="1" stopColor="var(--flow-income-end, #31e2ce)" />
                 </linearGradient>
                 <linearGradient id={`${uid}-teal`}>
-                  <stop stopColor="#07948b" />
-                  <stop offset="1" stopColor="#63dec8" />
+                  <stop stopColor="var(--flow-margin-start, #07948b)" />
+                  <stop offset="1" stopColor="var(--flow-margin-end, #63dec8)" />
                 </linearGradient>
                 <linearGradient id={`${uid}-amber`}>
-                  <stop stopColor="#f9b46b" />
-                  <stop offset="1" stopColor="#e2773b" />
+                  <stop stopColor="var(--flow-cost-start, #f9b46b)" />
+                  <stop offset="1" stopColor="var(--flow-cost-end, #e2773b)" />
                 </linearGradient>
               </defs>
               {bands.map((link, index) => (

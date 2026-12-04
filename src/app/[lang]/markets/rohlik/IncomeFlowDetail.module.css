@@ -13,3 +13,46 @@ button.rowContent{padding:10px 12px;border:1px solid #dce8e2;border-radius:10px;
 @keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.header{flex-wrap:wrap;gap:14px}.header>div{flex-basis:calc(100% - 60px);order:0}.close{order:1}.total{order:2}.rowContent{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;font-size:13px}.rowLabel{grid-column:1/-1}.share{text-align:right}.cards{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}}
+
+:global([data-company="rohlik"]) .panel {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-default);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #24231f05;
+}
+:global([data-company="rohlik"]) :is(.header, .sources) {
+  border-color: var(--color-border-default);
+}
+:global([data-company="rohlik"])
+  :is(.header p, .eyebrow, .metrics dt, .metrics p, .cards p, .note, .caveat, .share, .sources) {
+  color: var(--color-text-secondary);
+}
+:global([data-company="rohlik"]) :is(.metrics > div, .switcher, .caveat) {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border-default);
+}
+:global([data-company="rohlik"]) :is(.cards article, .close, button.rowContent) {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-default);
+}
+:global([data-company="rohlik"]) .switcher button[aria-pressed="true"] {
+  background: #191918;
+  color: #fff;
+}
+:global([data-company="rohlik"]) .track {
+  background: var(--color-border-default);
+}
+:global([data-company="rohlik"]) .track > span {
+  background: var(--color-data-accent);
+}
+:global([data-company="rohlik"]) .track > span.negative {
+  background: var(--research-loss);
+}
+:global([data-company="rohlik"]) .sources a {
+  color: var(--color-text-primary);
+}
+:global([data-company="rohlik"]) .panel :is(button, a):focus-visible {
+  outline-color: var(--color-data-accent);
+}

@@ -9,7 +9,13 @@ export type RevenuePoint = {
 };
 const n = (value: number) =>
   value.toLocaleString("cs-CZ", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-export const regionPalette = ["#286b69", "#649ca0", "#8ab5bd", "#bd8a58", "#a9b5b2"];
+export const regionPalette = [
+  "var(--research-region-1, #286b69)",
+  "var(--research-region-2, #649ca0)",
+  "var(--research-region-3, #8ab5bd)",
+  "var(--research-region-4, #bd8a58)",
+  "var(--research-region-5, #a9b5b2)",
+];
 export default function RevenueHistory({
   title,
   currency,
