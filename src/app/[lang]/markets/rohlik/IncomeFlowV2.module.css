@@ -71,7 +71,7 @@
   width: 100%;
   overflow: hidden;
   background: transparent;
-  height: 540px;
+  height: 585px;
   min-width: 1120px;
 }
 .flows {
@@ -259,7 +259,7 @@
 }
 .costSum {
   left: 67.5%;
-  top: 518px;
+  top: 542px;
   color: #344a4b;
   font-size: 12px;
 }
