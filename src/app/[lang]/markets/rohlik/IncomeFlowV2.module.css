@@ -7,7 +7,7 @@
   left: auto;
   transform: none;
   margin: 0;
-  padding: clamp(20px, 2.4vw, 36px);
+  padding: clamp(18px, 1.8vw, 26px);
   color: var(--color-text-primary);
   border-radius: 20px;
   box-shadow: 0 5px 24px #26394405;
@@ -17,7 +17,7 @@
   justify-content: space-between;
   align-items: end;
   gap: 30px;
-  margin-bottom: 29px;
+  margin-bottom: 16px;
 }
 .eyebrow {
   font-size: 12px;
@@ -28,7 +28,7 @@
 .header h1 {
   letter-spacing: -0.045em;
   line-height: 1.08;
-  font-size: clamp(36px, 4vw, 58px);
+  font-size: clamp(36px, 3.6vw, 52px);
   font-weight: 550;
   margin: 8px 0;
 }
@@ -71,7 +71,7 @@
   width: 100%;
   overflow: hidden;
   background: transparent;
-  height: 585px;
+  height: 525px;
   min-width: 1120px;
 }
 .flows {
@@ -81,7 +81,7 @@
   height: 580px;
   z-index: 1;
   overflow: visible;
-  transform: translateY(-40px);
+  transform: translateY(-65px);
 }
 .band,
 .faded {
@@ -146,7 +146,7 @@
     transform 0.2s,
     box-shadow 0.2s,
     opacity 0.2s;
-  translate: 0 -40px;
+  translate: 0 -65px;
   box-shadow:
     inset 0 1px 2px #ffffff56,
     inset 0 -12px 23px #060e1740,
@@ -243,7 +243,7 @@
   font-weight: 650;
   letter-spacing: 0.01em;
   cursor: pointer;
-  translate: 0 -40px;
+  translate: 0 -65px;
   font-size: 0.8125rem;
 }
 .otherIncome {
@@ -276,7 +276,7 @@
   color: #9b5160;
   letter-spacing: 0.02em;
   max-width: 14%;
-  translate: 0 -40px;
+  translate: 0 -65px;
   font-size: 0.75rem;
 }
 .stageNote {
