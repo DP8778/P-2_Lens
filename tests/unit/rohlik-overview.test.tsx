@@ -7,10 +7,10 @@ it("switches between two views of the same income statement without duplicating 
   render(<FinancialOverview />);
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   expect(screen.getByRole("button", { name: /^Čistá ztráta:/ })).toBeVisible();
-  expect(screen.queryByText("Proč vzniká ztráta?")).not.toBeInTheDocument();
+  expect(screen.queryByText("Od tržeb k čisté ztrátě")).not.toBeInTheDocument();
   const controls = screen.getByRole("group", { name: "Zobrazení výsledovky" });
   fireEvent.click(within(controls).getByRole("button", { name: "Waterfall" }));
-  expect(screen.getByText("Proč vzniká ztráta?")).toBeVisible();
+  expect(screen.getByText("Od tržeb k čisté ztrátě")).toBeVisible();
   expect(screen.queryByRole("button", { name: /^Čistá ztráta:/ })).not.toBeInTheDocument();
   fireEvent.click(within(controls).getByRole("button", { name: "Tok tržeb" }));
   expect(screen.getByRole("button", { name: /^Čistá ztráta:/ })).toBeVisible();

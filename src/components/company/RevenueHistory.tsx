@@ -1,0 +1,151 @@
+"use client";
+import { useId, useState } from "react";
+import styles from "./Research.module.css";
+export type RevenuePoint = {
+  year: number;
+  total: number;
+  evidence: string;
+  regions?: ReadonlyArray<{ label: string; amount: number }>;
+};
+const n = (value: number) =>
+  value.toLocaleString("cs-CZ", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+export const regionPalette = ["#286b69", "#649ca0", "#8ab5bd", "#bd8a58", "#a9b5b2"];
+export default function RevenueHistory({
+  title,
+  currency,
+  period,
+  points,
+  defaultYear,
+  note,
+  sources,
+}: {
+  title: string;
+  currency: string;
+  period: string;
+  points: ReadonlyArray<RevenuePoint>;
+  defaultYear: number;
+  note: string;
+  sources: ReadonlyArray<{ href: string; label: string }>;
+}) {
+  const [year, setYear] = useState(defaultYear);
+  const selected = points.find((p) => p.year === year) ?? points[points.length - 1];
+  const id = useId();
+  const max = Math.ceil(Math.max(...points.map((p) => p.total)) / 500) * 500;
+  return (
+    <figure className={styles.figure} aria-labelledby={`${id}-title`}>
+      <header className={styles.figureHeader}>
+        <h3 id={`${id}-title`}>{title}</h3>
+        <span>
+          mil. {currency} · {period}
+        </span>
+      </header>
+      <div className={styles.historyChart}>
+        <div className={styles.historyAxis} aria-hidden="true">
+          {[max, (max * 2) / 3, max / 3, 0].map((v) => (
+            <span key={v}>{Math.round(v).toLocaleString("cs-CZ")}</span>
+          ))}
+        </div>
+        <div
+          className={styles.historyBars}
+          style={{ gridTemplateColumns: `repeat(${points.length},minmax(0,1fr))` }}
+        >
+          {points.map((point) => (
+            <button
+              type="button"
+              className={styles.historyColumn}
+              key={point.year}
+              aria-pressed={year === point.year}
+              aria-controls={`${id}-detail`}
+              aria-label={`${point.year}: ${n(point.total)} milionů ${currency}, ${point.evidence}. Zobrazit rozdělení tržeb.`}
+              onClick={() => setYear(point.year)}
+            >
+              <span className={styles.columnValue}>{n(point.total)}</span>
+              <span
+                className={`${styles.historyBar} ${!point.regions ? styles.unsegmented : ""}`}
+                style={{ height: `calc((100% - 60px) * ${point.total / max})` }}
+              >
+                {point.regions?.map((r, i) => (
+                  <i
+                    key={r.label}
+                    style={{
+                      height: `${(r.amount / point.total) * 100}%`,
+                      background: regionPalette[i % regionPalette.length],
+                    }}
+                  />
+                ))}
+              </span>
+              <span className={styles.columnYear}>{point.year}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={styles.historyDetail} id={`${id}-detail`} aria-live="polite">
+        <div>
+          <strong>{selected.year}</strong>
+          <span>{selected.evidence}</span>
+          <b>
+            {n(selected.total)} mil. {currency}
+          </b>
+        </div>
+        {selected.regions ? (
+          <dl>
+            {selected.regions.map((r, i) => (
+              <div key={r.label}>
+                <dt>
+                  <i style={{ background: regionPalette[i % regionPalette.length] }} />
+                  {r.label}
+                </dt>
+                <dd>
+                  {n(r.amount)} <small>{n((r.amount / selected.total) * 100)} %</small>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p>
+            Pro tento rok je doložena celková výše tržeb. Rozdělení podle zemí není v použitém
+            zdroji ověřeno.
+          </p>
+        )}
+      </div>
+      <figcaption className={styles.caption}>
+        <span>{note}</span>
+        <span>
+          {sources.map((s) => (
+            <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
+            </a>
+          ))}
+        </span>
+      </figcaption>
+      <details className={styles.dataTable}>
+        <summary>Data v tabulce</summary>
+        <div>
+          <table>
+            <caption>Tržby v milionech {currency}</caption>
+            <thead>
+              <tr>
+                <th>Rok</th>
+                <th>Celkem</th>
+                <th>Rozdělení podle zemí</th>
+                <th>Zdroj dat</th>
+              </tr>
+            </thead>
+            <tbody>
+              {points.map((p) => (
+                <tr key={p.year}>
+                  <th scope="row">{p.year}</th>
+                  <td>{n(p.total)}</td>
+                  <td>
+                    {p.regions?.map((r) => `${r.label} ${n(r.amount)}`).join(" · ") || "Neověřeno"}
+                  </td>
+                  <td>{p.evidence}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  );
+}

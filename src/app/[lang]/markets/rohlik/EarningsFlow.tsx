@@ -2,8 +2,16 @@
 import { useState } from "react";
 import { rohlikIncomeStatement2025, rohlikCostDetails2025 } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
-const decimal = (n: number, digits = 1) => new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
-const source = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>{label} ↗</a>;
+const decimal = (n: number, digits = 1) =>
+  new Intl.NumberFormat("cs-CZ", {
+    maximumFractionDigits: digits,
+    minimumFractionDigits: digits,
+  }).format(n);
+const source = (href: string, label: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
+    {label} ↗
+  </a>
+);
 
 type WaterfallStep = {
   label: string;
@@ -105,17 +113,29 @@ export default function EarningsFlow({ embedded = false }: { embedded?: boolean 
   const barWidth = 48;
   const ticks = [1000, 750, 500, 250, 0, -100];
   return (
-    <section className={embedded ? styles.embeddedWaterfall : styles.moneyFlow} id="tok-penez" aria-labelledby="money-flow-title">
+    <section
+      className={embedded ? styles.embeddedWaterfall : styles.moneyFlow}
+      id="tok-penez"
+      aria-labelledby="money-flow-title"
+    >
       <figure className={`${styles.figure} ${styles.waterfallFigure}`}>
         <div className={styles.figureTop}>
           <div>
             <span className={styles.overline}>VÝSLEDOVKA · AUDIT IFRS</span>
-            <h3 id="money-flow-title">Proč vzniká ztráta?</h3>
+            <h3 id="money-flow-title">Od tržeb k čisté ztrátě</h3>
           </div>
           <span>mil. EUR · k 30. 4. 2025</span>
         </div>
-        <p className={styles.flowIntro}>Hrubý zisk zatím nepokrývá distribuci, správu a další náklady. Vyber nákladovou položku v grafu nebo pod ním a prohlédni si její složení.</p>
-        <div className={styles.waterfallScroll} tabIndex={0} role="region" aria-label="Waterfall výsledovky; vodorovně posuvný graf">
+        <p className={styles.flowIntro}>
+          Hrubý zisk zatím nepokrývá distribuci, správu a další náklady. Vyber nákladovou položku v
+          grafu nebo pod ním a prohlédni si její složení.
+        </p>
+        <div
+          className={styles.waterfallScroll}
+          tabIndex={0}
+          role="region"
+          aria-label="Waterfall výsledovky; vodorovně posuvný graf"
+        >
           <svg
             className={styles.waterfall}
             viewBox="0 0 1100 405"
@@ -165,15 +185,46 @@ export default function EarningsFlow({ embedded = false }: { embedded?: boolean 
                 height > 28 && item.kind === "change"
                   ? `${styles.barValue} ${styles.barValueInside}`
                   : styles.barValue;
-              const target = index === 1 ? "goods" : index === 3 ? "distribution" : index === 4 ? "admin" : undefined;
+              const target =
+                index === 1
+                  ? "goods"
+                  : index === 3
+                    ? "distribution"
+                    : index === 4
+                      ? "admin"
+                      : undefined;
               return (
-                <g key={item.label} role={target ? "button" : undefined} tabIndex={target ? 0 : undefined}
-                  aria-label={target ? `${item.label}: ${displayValue} mil. EUR. Zobrazit detail` : undefined}
-                  aria-pressed={target ? costView === target : undefined} aria-controls={target ? "cost-detail" : undefined}
+                <g
+                  key={item.label}
+                  role={target ? "button" : undefined}
+                  tabIndex={target ? 0 : undefined}
+                  aria-label={
+                    target ? `${item.label}: ${displayValue} mil. EUR. Zobrazit detail` : undefined
+                  }
+                  aria-pressed={target ? costView === target : undefined}
+                  aria-controls={target ? "cost-detail" : undefined}
                   className={target ? styles.chartButton : undefined}
                   onClick={target ? () => setCostView(target) : undefined}
-                  onKeyDown={target ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setCostView(target); } } : undefined}>
-                  {target && <rect x={x - 12} y={barY - 12} width={barWidth + 24} height={Math.max(height + 24, 44)} fill="transparent" />}
+                  onKeyDown={
+                    target
+                      ? (event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            setCostView(target);
+                          }
+                        }
+                      : undefined
+                  }
+                >
+                  {target && (
+                    <rect
+                      x={x - 12}
+                      y={barY - 12}
+                      width={barWidth + 24}
+                      height={Math.max(height + 24, 44)}
+                      fill="transparent"
+                    />
+                  )}
                   {index > 0 && item.kind === "change" && (
                     <line
                       x1={plot.x + step * (index - 1) + (step + barWidth) / 2}
@@ -217,25 +268,71 @@ export default function EarningsFlow({ embedded = false }: { embedded?: boolean 
         </figcaption>
       </figure>
       <div className={styles.costSection}>
-        <div className={styles.costHeading}><h3>Co tvoří náklady?</h3>
+        <div className={styles.costHeading}>
+          <h3>Struktura nákladů</h3>
           <div className={styles.switcher} role="group" aria-label="Detail nákladů">
-            {([['goods', 'Prodané zboží'], ['distribution', 'Prodej a distribuce'], ['admin', 'Správa']] as const).map(([key, label]) =>
-              <button type="button" key={key} aria-pressed={costView === key} aria-controls="cost-detail" onClick={() => setCostView(key)}>{label}</button>)}
+            {(
+              [
+                ["goods", "Prodané zboží"],
+                ["distribution", "Prodej a distribuce"],
+                ["admin", "Správa"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                type="button"
+                key={key}
+                aria-pressed={costView === key}
+                aria-controls="cost-detail"
+                onClick={() => setCostView(key)}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
         <div id="cost-detail" className={styles.costDetail} aria-live="polite">
           <div key={costView} className={styles.detailReveal}>
-            {costView === "goods" ? <article className={styles.costCard}>
-              <h4>Prodané zboží</h4><strong className={styles.costTotal}>€{decimal(statement.costOfSales)} <small>mil.</small></strong>
-              <p>Náklad na prodané zboží: {decimal(statement.costOfSales / statement.revenue * 100)} % tržeb. Rozpad podle sortimentu nebo dodavatelů výkaz neuvádí.</p>
-              {source(statement.source, "Zdroj · výsledovka")}
-            </article> : <CostDetailCard title={costView === "distribution" ? "Prodej a distribuce" : "Správa a administrativa"} index={costView === "distribution" ? "01" : "02"}
-              total={costView === "distribution" ? statement.sellingAndDistribution : statement.administrative}
-              items={costView === "distribution" ? rohlikCostDetails2025.sellingAndDistribution : rohlikCostDetails2025.administrative}
-              sourceHref={rohlikCostDetails2025.source} sourceLabel={costView === "distribution" ? "Zdroj · poznámka 9.4" : "Zdroj · poznámka 9.5"} />}
+            {costView === "goods" ? (
+              <article className={styles.costCard}>
+                <h4>Prodané zboží</h4>
+                <strong className={styles.costTotal}>
+                  €{decimal(statement.costOfSales)} <small>mil.</small>
+                </strong>
+                <p>
+                  Náklad na prodané zboží:{" "}
+                  {decimal((statement.costOfSales / statement.revenue) * 100)} % tržeb. Rozpad podle
+                  sortimentu nebo dodavatelů výkaz neuvádí.
+                </p>
+                {source(statement.source, "Zdroj · výsledovka")}
+              </article>
+            ) : (
+              <CostDetailCard
+                title={
+                  costView === "distribution" ? "Prodej a distribuce" : "Správa a administrativa"
+                }
+                index={costView === "distribution" ? "01" : "02"}
+                total={
+                  costView === "distribution"
+                    ? statement.sellingAndDistribution
+                    : statement.administrative
+                }
+                items={
+                  costView === "distribution"
+                    ? rohlikCostDetails2025.sellingAndDistribution
+                    : rohlikCostDetails2025.administrative
+                }
+                sourceHref={rohlikCostDetails2025.source}
+                sourceLabel={
+                  costView === "distribution" ? "Zdroj · poznámka 9.4" : "Zdroj · poznámka 9.5"
+                }
+              />
+            )}
           </div>
         </div>
-        <p className={styles.costCaveat}>Účetní náklady nejsou totéž co platby: obsahují například i odpisy. Částky v milionech EUR, rok končící 30. 4. 2025.</p>
+        <p className={styles.costCaveat}>
+          Účetní náklady nejsou totéž co platby: obsahují například i odpisy. Částky v milionech
+          EUR, rok končící 30. 4. 2025.
+        </p>
       </div>
     </section>
   );
@@ -243,7 +340,6 @@ export default function EarningsFlow({ embedded = false }: { embedded?: boolean 
 
 function CostDetailCard({
   title,
-  index,
   total,
   items,
   sourceHref,
@@ -261,7 +357,7 @@ function CostDetailCard({
     <article className={styles.costCard}>
       <div className={styles.costCardHead}>
         <div>
-          <span className={styles.costEyebrow}>{index} / NÁKLADOVÁ SKUPINA</span>
+          <span className={styles.costEyebrow}>NÁKLADOVÁ SKUPINA</span>
           <h4>{title}</h4>
         </div>
         <div className={styles.costCardTotal}>
@@ -286,4 +382,3 @@ function CostDetailCard({
     </article>
   );
 }
-

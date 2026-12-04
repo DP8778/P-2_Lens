@@ -4,7 +4,7 @@ import EarningsFlow from "@/app/[lang]/markets/rohlik/EarningsFlow";
 describe("Rohlik research interactions", () => {
   it("keeps the expense waterfall without repeating the regional revenue chart", () => {
     render(<EarningsFlow />);
-    expect(screen.getByText("Proč vzniká ztráta?")).toBeInTheDocument();
+    expect(screen.getByText("Od tržeb k čisté ztrátě")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Podle zemí" })).not.toBeInTheDocument();
   });
   it("opens the matching cost detail using either the switcher or keyboard on the chart", () => {
