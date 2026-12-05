@@ -8,6 +8,7 @@ import {
   rohlikRevenueBreakdown2025,
   rohlikRevenueRegions2024,
   rohlikSources,
+  rohlikValuation,
 } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 import RevenueHistory from "@/components/company/RevenueHistory";
@@ -17,6 +18,7 @@ import DebtMaturity from "./DebtMaturity";
 import BalanceSheet from "./BalanceSheet";
 import BusinessSummary from "./BusinessSummary";
 import RohlikNews from "./RohlikNews";
+import ValuationHistory from "./ValuationHistory";
 import { rohlikFinancingContext } from "@/lib/finance/rohlik-research";
 
 const geistSerif = localFont({
@@ -163,15 +165,67 @@ function DebtChart() {
 }
 
 function Ownership() {
+  const revenue2026 = rohlikRevenue.find((point) => point.endYear === 2026)!.millionEur;
   return (
     <section className={styles.section} id="vlastnictvi" aria-labelledby="ownership-title">
       <div className={styles.sectionHeading}>
         <span className={styles.overline}>VLASTNICTVÍ</span>
-        <h2 id="ownership-title">Akcionáři</h2>
+        <h2 id="ownership-title">Akcie a vlastníci</h2>
         <p>
-          Podíly podle dokumentů z let 2024–2025. Aktuální úplné složení po financování v roce 2026
-          není ověřeno.
+          Soukromá společnost: poslední zveřejněné ocenění investičního kola a novější znalecký
+          odhad. Podíly níže jsou ze starších dokumentů.
         </p>
+      </div>
+      <div className={styles.valuationPanel}>
+        <div className={styles.valuationTop}>
+          <div className={styles.valuationCurrent}>
+            <span>INDIKATIVNÍ OCENĚNÍ · 30. 6. 2026</span>
+            <strong>
+              {decimal(rohlikValuation.externalAppraisal.millionEur / 1000, 3)} mld. EUR
+            </strong>
+            <p>Externí ocenění pro fond Rohlik Growth. Nejde o cenu akcií na burze.</p>
+          </div>
+          <div className={styles.valuationRound}>
+            <span>POSLEDNÍ VEŘEJNĚ DOLOŽENÉ KOLO · 6/2024</span>
+            <strong>
+              {decimal(rohlikValuation.lastDisclosedRound.millionEur / 1000, 2)} mld. EUR
+            </strong>
+            <p>Ocenění odvozené od investičního kola, nikoli dnešní obchodní kurz.</p>
+          </div>
+        </div>
+        <ValuationHistory />
+        <dl className={styles.valuationMetrics}>
+          <div>
+            <dt>P/S · FY2026</dt>
+            <dd>{decimal(rohlikValuation.priceToSalesFY2026, 2)}×</dd>
+            <small>
+              {decimal(rohlikValuation.externalAppraisal.millionEur, 0)} / {decimal(revenue2026, 0)}{" "}
+              mil. EUR tržeb
+            </small>
+          </div>
+          <div>
+            <dt>P/E · FY2026</dt>
+            <dd>nelze použít</dd>
+            <small>Čistá ztráta {decimal(rohlik2026Reported.netLoss)} mil. EUR</small>
+          </div>
+          <div>
+            <dt>Čistá marže · FY2026</dt>
+            <dd>{decimal(rohlikValuation.netMarginFY2026 * 100)} %</dd>
+            <small>Čistý výsledek / tržby</small>
+          </div>
+        </dl>
+        <div className={styles.valuationFoot}>
+          <p>
+            Rohlík není veřejně obchodovaný: aktuální tržní kapitalizaci ani cenu jedné akcie nelze
+            z veřejných dat ověřit. P/S je orientační poměr odhadu k tržbám za rok končící 30. 4.
+            2026.
+          </p>
+          <div>
+            {source(rohlikValuation.lastDisclosedRound.source, "Kolo 2024")}
+            {source(rohlikValuation.externalAppraisal.source, "Ocenění 2026")}
+            {source(rohlik2026Reported.source, "Výsledek 2026")}
+          </div>
+        </div>
       </div>
       <div className={styles.ownerLayout}>
         <div className={styles.ownerCard}>

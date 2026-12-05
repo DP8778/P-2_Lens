@@ -12,6 +12,9 @@ export const rohlikSources = {
   bonds: "https://rohlikdluhopisy.cz/",
   fundReports: "https://www.rohlik.fund/dokumenty-ke-stazeni",
   "2026Summary": "https://www.seznamzpravy.cz/clanek/ekonomika-firmy-rohlik-se-blizi-k-cernym-cislum-trzby-skupiny-prekonaly-36-miliard-316223",
+  valuationRound2024: "https://www.rohlik.fund/public/files/ke-stazeni-en/fond_rohlik_growth_informacni_letak_cz.pdf#page=3",
+  valuationJune2026: "https://www.rohlik.fund/rohlik-group",
+  valuationDec2025: "https://www.amista.cz/files/rohlik/rohlik-growth-sicav-vyrocni-zprava-2025.pdf#page=5",
 } as const;
 
 export type Evidence = "company-management" | "audited" | "company-summary" | "press-summary";
@@ -40,6 +43,23 @@ export const rohlikAudited: ReadonlyArray<{
  * It is NOT inserted into the audited debt-component series. */
 export const rohlik2026Reported = { grossDebtIncludingLeases: 319.4, netLoss: -66.1,
   adjustedEbitda: 23.2, operatingCashFlow: 12.7, source: rohlikSources["2026Summary"] } as const;
+
+/** Private-company indicative valuations (EUR millions), not quoted share prices.
+ * 2024 comes from the disclosed financing round; 2026 is an external fund appraisal. */
+export const rohlikValuation = {
+  lastDisclosedRound: { date: "2024-06", millionEur: 1650, source: rohlikSources.valuationRound2024 },
+  externalAppraisal: { date: "2026-06-30", millionEur: 2058, source: rohlikSources.valuationJune2026 },
+  priceToSalesFY2026: 2058 / rohlikRevenue.find((point) => point.endYear === 2026)!.millionEur,
+  netMarginFY2026: rohlik2026Reported.netLoss / rohlikRevenue.find((point) => point.endYear === 2026)!.millionEur,
+} as const;
+
+/** Sparse observations: round-implied value, then appraisals. Not a quoted price series. */
+export const rohlikValuationHistory = [
+  { date: "2024-06", label: "6/2024", billionEur: 1.65, basis: "Investiční kolo", source: rohlikSources.valuationRound2024 },
+  { date: "2024-12", label: "12/2024", billionEur: 1.92, basis: "Externí ocenění", source: rohlikSources.valuationRound2024 },
+  { date: "2025-12", label: "12/2025", billionEur: 2.08, basis: "Externí ocenění", source: rohlikSources.valuationDec2025 },
+  { date: "2026-06", label: "6/2026", billionEur: rohlikValuation.externalAppraisal.millionEur / 1000, basis: "Externí ocenění", source: rohlikSources.valuationJune2026 },
+] as const;
 
 /** Share capital percentages at the date of the 2024 bond prospectus; not a current cap table. */
 export const rohlikOwners2024 = [

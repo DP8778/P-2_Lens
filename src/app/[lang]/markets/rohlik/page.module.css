@@ -483,6 +483,78 @@
   color: var(--color-text-secondary);
   margin: 0;
 }
+.valuationPanel {
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  background: var(--color-bg-surface);
+  padding: clamp(18px, 2vw, 28px);
+  margin-bottom: 12px;
+}
+.valuationTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, .7fr);
+  gap: 24px;
+  align-items: end;
+}
+.valuationTop span {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .08em;
+}
+.valuationTop strong {
+  display: block;
+  font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  margin: 7px 0;
+}
+.valuationCurrent strong { font-size: clamp(36px, 4vw, 55px); color: var(--color-data-accent); }
+.valuationRound { border-left: 1px solid var(--color-border-default); padding-left: 24px; }
+.valuationRound strong { font-size: clamp(26px, 2.8vw, 38px); }
+.valuationTop p, .valuationFoot p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.valuationChart { margin: 22px 0 0; --chart-line: var(--color-data-accent); }
+.valuationChartHead { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 12px; }
+.valuationChartHead span { color: var(--color-text-secondary); font-size: 11px; letter-spacing: .06em; }
+.valuationChartHead h3 { margin: 3px 0 0; font-size: 22px; line-height: 1.15; }
+.valuationPlotScroll { overflow-x: auto; border: 1px solid var(--color-border-default); border-radius: 8px; background: var(--chart-surface-mid); }
+.valuationPlot { display: block; width: 100%; min-width: 640px; height: 245px; }
+.valuationPoint { cursor: pointer; }
+.valuationPoint:focus-visible { outline: 2px solid var(--color-data-accent); }
+.valuationChartDetail { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; padding: 11px 0 0; font-size: 13px; }
+.valuationChartDetail span { color: var(--color-text-secondary); }
+.valuationChartDetail strong { font-family: var(--font-rohlik-clash-regular), Arial, sans-serif; font-size: 19px; font-weight: 400; }
+.valuationChartDetail a { color: var(--color-data-accent); margin-left: auto; text-underline-offset: 3px; }
+.valuationChartNote { margin: 7px 0 0; color: var(--color-text-muted); font-size: 11px; line-height: 1.5; }
+.valuationMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 24px 0 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.valuationMetrics > div { padding: 0 18px; border-left: 1px solid var(--color-border-default); }
+.valuationMetrics > div:first-child { padding-left: 0; border-left: 0; }
+.valuationMetrics dt { color: var(--color-text-secondary); font-size: 12px; }
+.valuationMetrics dd {
+  margin: 4px 0 2px;
+  font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.2;
+}
+.valuationMetrics small { color: var(--color-text-muted); font-size: 11px; }
+.valuationMetrics > div:nth-child(2) dd, .valuationMetrics > div:nth-child(3) dd { color: var(--research-negative); }
+.valuationFoot { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-top: 15px; }
+.valuationFoot p { max-width: 720px; }
+.valuationFoot > div { display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
 .ownerLayout {
   display: grid;
   grid-template-columns: 1.3fr 0.8fr;
@@ -613,6 +685,14 @@
   }
 }
 @media (max-width: 640px) {
+  .valuationChartHead { display: block; }
+  .valuationChartHead > span { display: block; margin-top: 6px; }
+  .valuationTop, .valuationMetrics { grid-template-columns: 1fr; }
+  .valuationRound { border-left: 0; border-top: 1px solid var(--color-border-default); padding: 16px 0 0; }
+  .valuationMetrics { gap: 14px; }
+  .valuationMetrics > div { border-left: 0; padding: 0; }
+  .valuationFoot { display: block; }
+  .valuationFoot > div { margin-top: 12px; }
   .page {
     padding-top: 18px;
   }
