@@ -272,16 +272,6 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
             >
               + Ostatní výnosy {money(flow.otherIncome)}
             </button>
-            <button
-              type="button"
-              data-flow-node="available"
-              aria-pressed={selected === "available"}
-              className={styles.available}
-              onClick={() => toggle("available")}
-              aria-controls="income-flow-detail"
-            >
-              K POROVNÁNÍ · {money(available)}
-            </button>
             {positions.map(({ key, x, y, tone, width }) => (
               <button
                 key={key}
@@ -312,7 +302,6 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
             >
               Další náklady celkem <strong>{money(flow.totalCosts)}</strong>
             </button>
-            <p className={styles.lossHint}>VÝNOSY − NÁKLADY = VÝSLEDEK</p>
             <p className={styles.stageNote}>
               Šířky barevných toků odpovídají vykázaným částkám. Pravá část představuje výpočet, ne
               tok hotovosti.
@@ -338,9 +327,6 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
         </div>
         <figcaption className={styles.caption}>
           <span>
-            Auditovaná konsolidovaná výsledovka 2025. Hodnoty v mil. EUR; nejde o peněžní tok.
-          </span>
-          <span>
             <a href={s.source} target="_blank" rel="noopener noreferrer">
               Výsledovka 2025 ↗
             </a>
@@ -350,51 +336,6 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
           </span>
         </figcaption>
       </figure>
-      <details className={styles.details}>
-        <summary>Částky ve výkazu a metodika</summary>
-        <table>
-          <caption>
-            Rohlik Group · 2025 · mil. EUR. Náklady uvedeny kladně, výsledek se znaménkem.
-          </caption>
-          <thead>
-            <tr>
-              <th>Položka</th>
-              <th>mil. EUR</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(
-              [
-                ["Tržby", s.revenue],
-                ["Prodané zboží", s.costOfSales],
-                ["Hrubý zisk", s.grossProfit],
-                ["Ostatní provozní výnosy", s.otherOperatingIncome],
-                ["Podíl na výsledku přidružených společností", s.associateProfit],
-                ["Prodej a distribuce", s.sellingAndDistribution],
-                ["Správa", s.administrative],
-                ["Výjimečné položky", -s.exceptionalItems],
-                ["Čisté finanční náklady", -s.netFinance],
-                ["Daň", -s.incomeTax],
-                ["Čistý výsledek — ztráta", s.netLoss],
-              ] as [string, number][]
-            ).map(([label, value]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                <td>
-                  {new Intl.NumberFormat("cs-CZ", {
-                    minimumFractionDigits: 3,
-                    maximumFractionDigits: 3,
-                  }).format(value)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p>
-          Ostatní výnosy a podíl jsou dvě oddělené účetní položky seskupené kvůli přehlednosti.
-          Finance, daň a další shrnují výjimečné položky, čisté finanční náklady a daň.
-        </p>
-      </details>
     </section>
   );
 }

@@ -31,11 +31,11 @@
   --research-loss-light: #f1d7d9;
   --color-data-accent: #5e54e7;
   --color-accent-soft: #eeedfc;
-  --research-region-1: #3f3f46;
+  --research-region-1: #5e54e7;
   --research-region-2: #777780;
   --research-region-3: #adadb2;
   --research-region-4: #cccdd2;
-  --research-region-5: var(--color-data-accent);
+  --research-region-5: #d3d3d7;
   --flow-income-start: #d3d0f8;
   --flow-income-end: #8e87ee;
   --flow-margin-start: #dcebe1;
@@ -149,11 +149,11 @@
   --node-margin: linear-gradient(145deg, #2e3b32, #263129);
   --node-cost: linear-gradient(145deg, #38383e, #2c2c32);
   --node-loss: linear-gradient(145deg, #492f33, #38262a);
-  --research-region-1: #d5d4cb;
+  --research-region-1: #9c94ff;
   --research-region-2: #b0afa7;
   --research-region-3: #8b8b83;
   --research-region-4: #62635d;
-  --research-region-5: var(--color-data-accent);
+  --research-region-5: #50505b;
 }
 
 .page {
