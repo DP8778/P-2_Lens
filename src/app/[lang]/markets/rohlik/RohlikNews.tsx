@@ -13,7 +13,8 @@ type News = {
   }[];
 };
 const messages: Record<string, string> = {
-  no_key: "Pro aktuální zprávy je potřeba připojený AI model s vyhledáváním na webu.",
+  no_key:
+    "Automatické načítání nemá nastavený klíč aplikace. Pro jednorázovou rešerši vlož svůj klíč do formuláře níže a klikni na „Vygenerovat vlastním modelem“.",
   invalid_key: "Tento API klíč model odmítl. Zkontroluj ho a zkus to znovu.",
   app_rate_limited: "Lens teď omezuje počet pokusů s tímto klíčem. Zkus to po uvedené době.",
   provider_rate_limited: "OpenAI právě omezuje počet požadavků pro tento účet. Zkus to později.",
@@ -29,7 +30,9 @@ export default function RohlikNews() {
   const [error, setError] = useState("");
   const [model, setModel] = useState("gpt-5.5");
   const [key, setKey] = useState("");
+  const [serverKeyMissing, setServerKeyMissing] = useState(false);
   const first = useRef(false);
+  const ownModel = useRef<HTMLDetailsElement>(null);
   const load = useCallback(async (own?: { model: string; apiKey: string }) => {
     setState("loading");
     setError("");
@@ -42,6 +45,10 @@ export default function RohlikNews() {
       });
       const payload = await response.json();
       if (!response.ok) {
+        if (!own && payload.error === "no_key") {
+          setServerKeyMissing(true);
+          if (ownModel.current) ownModel.current.open = true;
+        }
         const detail =
           payload.error === "app_rate_limited" && payload.retryAfter
             ? ` Přibližně za ${Math.ceil(payload.retryAfter / 60)} min.`
@@ -69,8 +76,17 @@ export default function RohlikNews() {
       <div className={styles.newsPanel}>
         <div className={styles.newsPanelTop}>
           <span>Posledních 30 dní · souhrn s odkazy na zdroje</span>
-          <button type="button" onClick={() => void load()} disabled={state === "loading"}>
-            Obnovit ↗
+          <button
+            type="button"
+            onClick={() => {
+              if (serverKeyMissing) {
+                if (ownModel.current) ownModel.current.open = true;
+                ownModel.current?.querySelector<HTMLInputElement>('input[type="password"]')?.focus();
+              } else void load();
+            }}
+            disabled={state === "loading"}
+          >
+            {serverKeyMissing ? "Použít vlastní model ↗" : "Obnovit ↗"}
           </button>
         </div>
         <div aria-live="polite" aria-busy={state === "loading"}>
@@ -122,7 +138,7 @@ export default function RohlikNews() {
             . Souhrn vytváří AI; fakta ověř v odkazovaných zdrojích.
           </p>
         )}
-        <details className={styles.newsOwnModel}>
+        <details ref={ownModel} className={styles.newsOwnModel}>
           <summary>Použít vlastní AI model</summary>
           <form
             onSubmit={(event) => {
@@ -136,7 +152,7 @@ export default function RohlikNews() {
             <p>
               Model OpenAI s podporou webového vyhledávání. Klíč se odešle jen pro tento požadavek;
               aplikace ho neukládá. Po odeslání se pole vymaže i při chybě; pro další pokus klíč
-              vlož znovu.
+              vlož znovu. Pokud Chrome nabídne jeho uložení jako hesla, zvol „Nikdy“.
             </p>
             <label>
               Název modelu{" "}
