@@ -25,8 +25,48 @@ type Result = {
   }[];
 };
 let cached: { until: number; result: Result } | undefined;
-const error = (code: string, status = 503) =>
-  Response.json({ error: code }, { status, headers: { "Cache-Control": "no-store" } });
+const quotaCodes = new Set([
+  "insufficient_quota",
+  "credit_balance_exhausted",
+  "organization_usage_limit_exceeded",
+  "organization_spend_limit_exceeded",
+  "project_spend_limit_exceeded",
+  "api_key_spend_limit_exceeded",
+]);
+const error = (code: string, status = 503, retryAfter?: number) =>
+  Response.json(
+    { error: code, ...(retryAfter ? { retryAfter } : {}) },
+    {
+      status,
+      headers: {
+        "Cache-Control": "no-store",
+        ...(retryAfter ? { "Retry-After": String(retryAfter) } : {}),
+      },
+    },
+  );
+
+export function classifyNewsError(reason: unknown) {
+  if (reason instanceof OpenAI.AuthenticationError) return { code: "invalid_key", status: 401 };
+  if (reason instanceof OpenAI.RateLimitError) {
+    if (quotaCodes.has(reason.code || "") || reason.type === "insufficient_quota")
+      return { code: "api_quota", status: 429 };
+    return { code: "provider_rate_limited", status: 429 };
+  }
+  if (
+    reason instanceof OpenAI.NotFoundError ||
+    reason instanceof OpenAI.PermissionDeniedError ||
+    reason instanceof OpenAI.BadRequestError
+  )
+    return { code: "model_unavailable", status: reason.status };
+  return { code: "unavailable", status: 503 };
+}
+
+export function newsRateIdentity(ip: string, personalKey?: string) {
+  const ipHash = createHash("sha256").update(ip).digest("hex");
+  return personalKey
+    ? createHash("sha256").update(`${ipHash}:${personalKey}`).digest("hex")
+    : ipHash;
+}
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
@@ -56,11 +96,13 @@ export async function POST(request: Request) {
   if (!personal && parsed.data.model) return error("invalid_request", 400);
   if (!personal && cached && cached.until > Date.now())
     return Response.json(cached.result, { headers: { "Cache-Control": "no-store" } });
-  const fingerprint = createHash("sha256")
-    .update(request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local")
-    .digest("hex");
-  const limit = checkCompanyResearchLimit(`rohlik-news:${fingerprint}`);
-  if (!limit.allowed) return error("rate_limited", 429);
+  // A page-load using the app key must not spend a visitor's own-key allowance.
+  const rateIdentity = newsRateIdentity(
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local",
+    personal ? key : undefined,
+  );
+  const limit = checkCompanyResearchLimit(`rohlik-news:${rateIdentity}`);
+  if (!limit.allowed) return error("app_rate_limited", 429, limit.retryAfter);
   try {
     const now = new Date();
     const from = new Date(now.getTime() - 30 * 86400000).toISOString().slice(0, 10);
@@ -110,9 +152,8 @@ export async function POST(request: Request) {
     };
     if (!personal) cached = { result, until: Date.now() + 30 * 60_000 };
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
-  } catch (e) {
-    if (e instanceof OpenAI.AuthenticationError) return error("invalid_key", 401);
-    if (e instanceof OpenAI.RateLimitError) return error("rate_limited", 429);
-    return error("unavailable");
+  } catch (reason) {
+    const failure = classifyNewsError(reason);
+    return error(failure.code, failure.status);
   }
 }

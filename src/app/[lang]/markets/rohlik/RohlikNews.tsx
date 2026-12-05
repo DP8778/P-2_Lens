@@ -15,7 +15,12 @@ type News = {
 const messages: Record<string, string> = {
   no_key: "Pro aktuální zprávy je potřeba připojený AI model s vyhledáváním na webu.",
   invalid_key: "Tento API klíč model odmítl. Zkontroluj ho a zkus to znovu.",
-  rate_limited: "Požadavků je teď příliš mnoho. Zkus to za chvíli.",
+  app_rate_limited: "Lens teď omezuje počet pokusů s tímto klíčem. Zkus to po uvedené době.",
+  provider_rate_limited: "OpenAI právě omezuje počet požadavků pro tento účet. Zkus to později.",
+  api_quota:
+    "API účet OpenAI nemá dostupný kredit nebo narazil na limit útraty. Zkontroluj Billing a Limits na platform.openai.com; samotné nastavení klíče na „neomezeno“ nestačí.",
+  model_unavailable:
+    "Zvolený model nebo webové vyhledávání není pro tento API projekt dostupné. Zkus jiný podporovaný model.",
   unavailable: "Zprávy se teď nepodařilo ověřit. Zkus načtení zopakovat.",
 };
 export default function RohlikNews() {
@@ -36,7 +41,13 @@ export default function RohlikNews() {
         cache: "no-store",
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(messages[payload.error] || messages.unavailable);
+      if (!response.ok) {
+        const detail =
+          payload.error === "app_rate_limited" && payload.retryAfter
+            ? ` Přibližně za ${Math.ceil(payload.retryAfter / 60)} min.`
+            : "";
+        throw new Error((messages[payload.error] || messages.unavailable) + detail);
+      }
       setNews(payload as News);
       setState("ready");
     } catch (reason) {
@@ -124,7 +135,8 @@ export default function RohlikNews() {
           >
             <p>
               Model OpenAI s podporou webového vyhledávání. Klíč se odešle jen pro tento požadavek;
-              aplikace ho neukládá.
+              aplikace ho neukládá. Po odeslání se pole vymaže i při chybě; pro další pokus klíč
+              vlož znovu.
             </p>
             <label>
               Název modelu{" "}
