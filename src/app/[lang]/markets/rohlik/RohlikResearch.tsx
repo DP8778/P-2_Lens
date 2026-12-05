@@ -31,6 +31,18 @@ const clashDisplay = localFont({
   display: "swap",
   variable: "--font-rohlik-clash",
 });
+const clashRegular = localFont({
+  src: "../../../../fonts/ClashDisplay-Regular.otf",
+  weight: "400",
+  display: "swap",
+  variable: "--font-rohlik-clash-regular",
+});
+const geistSans = localFont({
+  src: "../../../../fonts/Geist-Variable.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-rohlik-geist",
+});
 
 const decimal = (n: number, digits = 1) =>
   new Intl.NumberFormat("cs-CZ", {
@@ -231,7 +243,7 @@ export function RohlikResearch({ lang }: { lang: string }) {
   return (
     <main
       data-company="rohlik"
-      className={`${styles.page} ${geistSerif.variable} ${clashDisplay.variable}`}
+      className={`${styles.page} ${geistSerif.variable} ${clashDisplay.variable} ${clashRegular.variable} ${geistSans.variable}`}
     >
       <CompanyLinks lang={lang} active="rohlik" />
       <FinancialOverview />

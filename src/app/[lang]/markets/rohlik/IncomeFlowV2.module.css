@@ -65,7 +65,23 @@
   stroke: #7774b733;
 }
 :global([data-company="rohlik"]) .node span {
+  font-family: var(--font-rohlik-geist), Arial, sans-serif;
+  font-weight: 500;
+}
+:global([data-company="rohlik"]) .node strong {
+  font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+  font-size: clamp(15px, 1.15vw, 19px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+:global([data-company="rohlik"]) :is(.revenueNode, .teal, .red) strong {
+  font-family: var(--font-rohlik-clash), Arial, sans-serif;
+  font-size: clamp(18px, 1.35vw, 23px);
   font-weight: 600;
+}
+:global([data-company="rohlik"]) :is(.eyebrow, .stageNote, .caption, .lossHint) {
+  font-family: var(--font-rohlik-geist), Arial, sans-serif;
+  font-weight: 400;
 }
 
 .card {

@@ -29,8 +29,8 @@
   --node-margin: linear-gradient(145deg, #f6faf6, #e1eae2);
   --node-cost: linear-gradient(145deg, #fcfaf5, #eee6d9);
   --node-loss: linear-gradient(145deg, #f8f2f3, #eddee3);
-  font-family: var(--font-rohlik-clash), Arial, sans-serif;
-  font-weight: 600;
+  font-family: var(--font-rohlik-geist), Arial, sans-serif;
+  font-weight: 400;
 }
 .page[data-company="rohlik"] :is(h1, h2, h3) {
   font-family: var(--font-rohlik-serif), Georgia, serif;
@@ -46,7 +46,34 @@
 }
 .page[data-company="rohlik"] .sectionHeading {
   border-top: 1px solid var(--color-border-default);
-  padding-top: 18px;
+  padding-top: 22px;
+  margin-top: 8px;
+}
+.page[data-company="rohlik"] .sectionHeading h2 {
+  font-size: clamp(32px, 3vw, 43px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  margin: 3px 0 12px;
+}
+.page[data-company="rohlik"] .balanceMetrics {
+  gap: 14px;
+  padding-top: 17px;
+  border-top: 1px solid var(--color-border-default);
+}
+.page[data-company="rohlik"] .balanceMetrics > div {
+  gap: 5px;
+  padding-left: 14px;
+  border-left: 1px solid var(--color-border-default);
+}
+.page[data-company="rohlik"] .balanceMetrics span {
+  font-size: 12px;
+  font-weight: 500;
+}
+.page[data-company="rohlik"] .balanceMetrics strong {
+  font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 .page[data-company="rohlik"] .switcher button[aria-pressed="true"] {
   background: #191918;
@@ -54,6 +81,8 @@
 }
 .page[data-company="rohlik"] .overline {
   color: var(--color-text-secondary);
+  font-family: var(--font-rohlik-geist), Arial, sans-serif;
+  font-weight: 600;
 }
 .page[data-company="rohlik"] .balanceMetrics > div:first-child strong {
   color: var(--research-loss);
