@@ -1,54 +1,99 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./page.module.css";
 
 type News = {
   researchedAt: string;
   from: string;
   items: {
+    title?: string;
     text: string;
     eventDate: string;
     sources: { title: string; url: string; domain: string }[];
   }[];
 };
+// Datovaný redakční výběr pro ukázku produktu; nejde o živý přehled.
+const snapshot: News["items"] = [
+  {
+    eventDate: "2026-12-02",
+    title: "Expanze a možný vstup na burzu",
+    text: "Vedení na investorské konferenci mluvilo o dalším růstu a Polsku jako možném trhu. IPO zůstává možností, nikoli oznámeným plánem.",
+    sources: [
+      {
+        title: "Rohlik Group CEO o expanzi a možném IPO",
+        domain: "J&T Banka",
+        url: "https://www.jtbank.cz/clanky/comments/j3icix5wkd-rohlik-group-ceo-o-expanzi-a-moznem-ipo",
+      },
+    ],
+  },
+  {
+    eventDate: "2026-11-19",
+    title: "Nové centrum v Opatovicích",
+    text: "Rohlík otevřel logistický areál spojující vychystávání objednávek s distribucí. Je to další krok ve zvyšování kapacity v Česku.",
+    sources: [
+      {
+        title: "Otevření centra v Opatovicích",
+        domain: "Rohlík / LinkedIn",
+        url: "https://cz.linkedin.com/posts/rohlik-cz_velk%C3%BD-miln%C3%ADk-pro-rohl%C3%ADk-v-%C4%8Desku-ofici%C3%A1ln%C4%9B-activity-7528717362867367936-gD8y",
+      },
+      {
+        title: "Nové centrum Rohlíku v Opatovicích",
+        domain: "Systémy logistiky",
+        url: "https://www.systemylogistiky.cz/2026/11/19/nove-centrum-rohliku-v-opatovicich-spojuje-distribuci-a-vychystavani/",
+      },
+    ],
+  },
+  {
+    eventDate: "2026-11-11",
+    title: "Ocenění značky",
+    text: "Rohlík získal ocenění Nejdůvěryhodnější značka 2026 v kategorii e-shopů s potravinami. Ocenění vyjadřuje vnímání značky, ne hospodářský výsledek.",
+    sources: [
+      {
+        title: "Nejdůvěryhodnější značky 2026",
+        domain: "Organizátor ankety",
+        url: "https://www.duveryhodneznacky.cz/nejduveryhodnejsi-znacky-2026/",
+      },
+      {
+        title: "Rohlík získal ocenění Nejdůvěryhodnější značka 2026",
+        domain: "ČTK / Rohlík",
+        url: "https://www.ceskenoviny.cz/tiskove/zpravy/rohlik-ziskal-oceneni-nejduveryhodnejsi-znacka-2026-mezi-e-shopy-s-potravinami/2900142",
+      },
+    ],
+  },
+];
 const messages: Record<string, string> = {
-  no_key:
-    "Automatické načítání nemá nastavený klíč aplikace. Pro jednorázovou rešerši vlož svůj klíč do formuláře níže a klikni na „Vygenerovat vlastním modelem“.",
   invalid_key: "Tento API klíč model odmítl. Zkontroluj ho a zkus to znovu.",
   app_rate_limited: "Lens teď omezuje počet pokusů s tímto klíčem. Zkus to po uvedené době.",
   provider_rate_limited: "OpenAI právě omezuje počet požadavků pro tento účet. Zkus to později.",
   api_quota:
-    "API účet OpenAI nemá dostupný kredit nebo narazil na limit útraty. Zkontroluj Billing a Limits na platform.openai.com; samotné nastavení klíče na „neomezeno“ nestačí.",
+    "API účet OpenAI nemá dostupný kredit nebo narazil na limit útraty. Zkontroluj Billing a Limits na platform.openai.com; předplatné ChatGPT Plus API kredit nezahrnuje.",
   model_unavailable:
     "Zvolený model nebo webové vyhledávání není pro tento API projekt dostupné. Zkus jiný podporovaný model.",
-  unavailable: "Zprávy se teď nepodařilo ověřit. Zkus načtení zopakovat.",
+  unavailable: "Novější zprávy se teď nepodařilo ověřit. Zůstává archivní výběr.",
 };
 export default function RohlikNews() {
   const [news, setNews] = useState<News | null>(null);
-  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [model, setModel] = useState("gpt-5.5");
   const [key, setKey] = useState("");
-  const [serverKeyMissing, setServerKeyMissing] = useState(false);
-  const first = useRef(false);
   const ownModel = useRef<HTMLDetailsElement>(null);
-  const load = useCallback(async (own?: { model: string; apiKey: string }) => {
-    setState("loading");
+  const liveItems = Boolean(news?.items.length);
+  const items = liveItems ? news!.items : snapshot;
+  async function load(apiKey: string) {
+    setLoading(true);
     setError("");
+    setNews(null);
     try {
       const response = await fetch("/api/ai/rohlik-news", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(own || {}),
+        body: JSON.stringify({ model: model.trim(), apiKey }),
         cache: "no-store",
       });
       const payload = await response.json();
       if (!response.ok) {
-        if (!own && payload.error === "no_key") {
-          setServerKeyMissing(true);
-          if (ownModel.current) ownModel.current.open = true;
-        }
         const detail =
           payload.error === "app_rate_limited" && payload.retryAfter
             ? ` Přibližně za ${Math.ceil(payload.retryAfter / 60)} min.`
@@ -56,17 +101,12 @@ export default function RohlikNews() {
         throw new Error((messages[payload.error] || messages.unavailable) + detail);
       }
       setNews(payload as News);
-      setState("ready");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : messages.unavailable);
-      setState("error");
+    } finally {
+      setLoading(false);
     }
-  }, []);
-  useEffect(() => {
-    if (first.current) return;
-    first.current = true;
-    void load();
-  }, [load]);
+  }
   return (
     <section className={styles.section} aria-labelledby="rohlik-news-title">
       <div className={styles.sectionHeading}>
@@ -75,69 +115,75 @@ export default function RohlikNews() {
       </div>
       <div className={styles.newsPanel}>
         <div className={styles.newsPanelTop}>
-          <span>Posledních 30 dní · souhrn s odkazy na zdroje</span>
+          <span>
+            {liveItems ? "Nová rešerše · posledních 30 dní" : "Archivní výběr · 5. 11.–5. 12. 2026"}
+          </span>
           <button
             type="button"
             onClick={() => {
-              if (serverKeyMissing) {
-                if (ownModel.current) ownModel.current.open = true;
-                ownModel.current?.querySelector<HTMLInputElement>('input[type="password"]')?.focus();
-              } else void load();
+              if (ownModel.current) ownModel.current.open = true;
+              ownModel.current?.querySelector<HTMLInputElement>('input[type="password"]')?.focus();
             }}
-            disabled={state === "loading"}
           >
-            {serverKeyMissing ? "Použít vlastní model ↗" : "Obnovit ↗"}
+            Nová rešerše ↗
           </button>
         </div>
-        <div aria-live="polite" aria-busy={state === "loading"}>
-          {state === "loading" && <p className={styles.newsStatus}>Ověřuji poslední zprávy…</p>}
-          {state === "error" && <p className={styles.newsStatus}>{error}</p>}
-          {state === "ready" &&
-            news &&
-            (news.items.length ? (
-              <div className={styles.newsList}>
-                {news.items.map((item, index) => (
-                  <article key={`${item.eventDate}-${index}`} className={styles.newsItem}>
-                    <time dateTime={item.eventDate}>
-                      {new Intl.DateTimeFormat("cs-CZ", {
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric",
-                      }).format(new Date(`${item.eventDate}T12:00:00Z`))}
-                    </time>
-                    <p>{item.text}</p>
-                    <div className={styles.newsSources}>
-                      {item.sources.map((source) => (
-                        <a
-                          key={source.url}
-                          href={source.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={source.title}
-                        >
-                          {source.domain} ↗
-                        </a>
-                      ))}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <p className={styles.newsStatus}>
-                Za posledních 30 dní se nepodařilo dohledat podstatnou datovanou událost se zdrojem.
-                Starší zprávy sem nedoplňujeme.
-              </p>
+        <div aria-live="polite" aria-busy={loading}>
+          {loading && <p className={styles.newsStatus}>Ověřuji novější zprávy…</p>}
+          {error && (
+            <p className={styles.newsStatus} role="status">
+              {error}
+            </p>
+          )}
+          {news && !liveItems && (
+            <p className={styles.newsStatus}>
+              Za posledních 30 dní se nepodařilo dohledat podstatnou datovanou událost se zdrojem.
+              Zobrazuje se archivní výběr.
+            </p>
+          )}
+          <div className={styles.newsList}>
+            {items.map((item, index) => (
+              <article key={`${item.eventDate}-${index}`} className={styles.newsItem}>
+                <time dateTime={item.eventDate}>
+                  {liveItems ? "Událost" : "Zveřejněno"}{" "}
+                  {new Intl.DateTimeFormat("cs-CZ", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  }).format(new Date(`${item.eventDate}T12:00:00Z`))}
+                </time>
+                {item.title && <h3>{item.title}</h3>}
+                <p>{item.text}</p>
+                <div className={styles.newsSources}>
+                  {item.sources.map((source) => (
+                    <a
+                      key={source.url}
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={source.title}
+                    >
+                      {source.domain} ↗
+                    </a>
+                  ))}
+                </div>
+              </article>
             ))}
+          </div>
         </div>
-        {state === "ready" && news && (
-          <p className={styles.newsFootnote}>
-            Rešerše:{" "}
-            {new Intl.DateTimeFormat("cs-CZ", { dateStyle: "medium" }).format(
-              new Date(news.researchedAt),
-            )}
-            . Souhrn vytváří AI; fakta ověř v odkazovaných zdrojích.
-          </p>
-        )}
+        <p className={styles.newsFootnote}>
+          {liveItems && news ? (
+            <>
+              Rešerše:{" "}
+              {new Intl.DateTimeFormat("cs-CZ", { dateStyle: "medium" }).format(
+                new Date(news.researchedAt),
+              )}
+              . Souhrn vytváří AI; fakta ověř v odkazovaných zdrojích.
+            </>
+          ) : (
+            "Redakční výběr k 5. 12. 2026. Novější zprávy můžeš ověřit vlastním modelem."
+          )}
+        </p>
         <details ref={ownModel} className={styles.newsOwnModel}>
           <summary>Použít vlastní AI model</summary>
           <form
@@ -146,13 +192,14 @@ export default function RohlikNews() {
               if (!key.trim()) return;
               const apiKey = key;
               setKey("");
-              void load({ model: model.trim(), apiKey });
+              void load(apiKey);
             }}
           >
             <p>
-              Model OpenAI s podporou webového vyhledávání. Klíč se odešle jen pro tento požadavek;
-              aplikace ho neukládá. Po odeslání se pole vymaže i při chybě; pro další pokus klíč
-              vlož znovu. Pokud Chrome nabídne jeho uložení jako hesla, zvol „Nikdy“.
+              Model OpenAI s podporou webového vyhledávání. API vyžaduje samostatný placený kredit;
+              ChatGPT Plus nestačí. Klíč se odešle jen pro tento požadavek a aplikace ho neukládá.
+              Po odeslání se pole vymaže; pokud Chrome nabídne uložení klíče jako hesla, zvol
+              „Nikdy“.
             </p>
             <label>
               Název modelu{" "}
@@ -174,7 +221,7 @@ export default function RohlikNews() {
                 autoComplete="off"
               />
             </label>
-            <button type="submit" disabled={state === "loading"}>
+            <button type="submit" disabled={loading}>
               Vygenerovat vlastním modelem
             </button>
           </form>
