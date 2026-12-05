@@ -1,0 +1,136 @@
+.historical {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  padding: 12px 16px;
+  margin: 0 0 20px;
+  border-left: 3px solid var(--research-amber);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+.canvas {
+  height: 530px;
+}
+.adjustments {
+  position: absolute;
+  left: 83.9%;
+  top: 310px;
+  display: grid;
+  gap: 12px;
+  max-width: 15%;
+  z-index: 3;
+}
+.adjustments button {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-default);
+  color: var(--research-teal);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.adjustments button + button {
+  color: var(--research-amber);
+}
+.detail {
+  margin: 18px 0 0;
+  padding: 24px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 16px;
+  background: var(--color-bg-subtle);
+}
+.detail header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+}
+.detail h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 550;
+}
+.detail strong {
+  font-size: 1.25rem;
+  font-weight: 550;
+}
+.detail button {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+  color: inherit;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.detail p {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 900px;
+  color: var(--color-text-secondary);
+}
+.detail a {
+  font-size: 0.8125rem;
+  color: var(--research-teal);
+  text-underline-offset: 4px;
+}
+.detail dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  max-width: 1000px;
+  margin: 20px 0;
+}
+.detail dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-default);
+  font-size: 0.9375rem;
+}
+.detail dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--color-border-default);
+}
+.timeline article {
+  padding-left: 20px;
+  border-left: 2px solid var(--research-teal-mid);
+}
+.timeline span {
+  font-size: 0.8125rem;
+  color: var(--research-teal);
+}
+.timeline h3 {
+  margin: 12px 0;
+  font-size: 1.5rem;
+  font-weight: 550;
+}
+.timeline p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .detail dl {
+    grid-template-columns: 1fr;
+  }
+  .detail {
+    padding: 18px;
+  }
+}
