@@ -1120,6 +1120,81 @@
   gap: 20px;
   margin: 0 0 8px;
 }
+.overviewHeader {
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 76px);
+}
+.overviewHeader > div:first-child {
+  flex: 1 1 48%;
+  min-width: 0;
+}
+.overviewFacts {
+  flex: 1 1 48%;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 8px 0 4px 24px;
+  border-left: 1px solid var(--color-border-default);
+}
+.overviewFactsTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.overviewFactsTop span:first-child {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.overviewFactsTop span:last-child { text-align: right; }
+.overviewFactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 16px;
+}
+.overviewFactGrid > div {
+  min-width: 0;
+  padding: 0 14px;
+  border-left: 1px solid var(--color-border-default);
+}
+.overviewFactGrid > div:first-child { padding-left: 0; border-left: 0; }
+.overviewFactGrid dt {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.overviewFactGrid dd {
+  margin: 6px 0 2px;
+  font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+  font-size: clamp(20px, 2vw, 29px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.overviewFactGrid small {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.overviewFactGrowth dd { color: var(--color-data-accent); }
+.overviewFactMargin dd { color: var(--research-positive-text); }
+.overviewFactLoss dd { color: var(--research-loss); }
+@media (max-width: 1050px) {
+  .overviewHeader { flex-direction: column; gap: 22px; }
+  .overviewFacts { flex: auto; padding: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .overviewFactsTop { flex-wrap: wrap; }
+  .overviewFactsTop span:last-child { text-align: left; }
+  .overviewFactGrid > div { padding: 0 8px; }
+  .overviewFactGrid dd { font-size: 20px; }
+}
 .viewToolbar p {
   margin: 0;
   color: var(--color-text-secondary);
