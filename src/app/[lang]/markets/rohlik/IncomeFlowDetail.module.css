@@ -45,14 +45,20 @@ button.rowContent{padding:10px 12px;border:1px solid #dce8e2;border-radius:10px;
   background: var(--color-border-default);
 }
 :global([data-company="rohlik"]) .track > span {
-  background: var(--color-data-accent);
+  background: var(--research-neutral-3);
 }
 :global([data-company="rohlik"]) .track > span.negative {
-  background: var(--research-loss);
+  background: var(--research-neutral-3);
 }
 :global([data-company="rohlik"]) .sources a {
   color: var(--color-text-primary);
 }
 :global([data-company="rohlik"]) .panel :is(button, a):focus-visible {
   outline-color: var(--color-data-accent);
+}
+
+:global([data-company="rohlik"]) :is(.switcher button, .cards small) { color: var(--color-text-secondary); }
+:global([data-company="rohlik"]) button.rowContent:hover {
+  background: var(--color-accent-soft);
+  border-color: var(--color-data-accent);
 }

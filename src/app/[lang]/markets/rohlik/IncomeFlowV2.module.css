@@ -36,7 +36,7 @@
   opacity: 0;
 }
 :global([data-company="rohlik"]) .connector {
-  stroke: var(--research-teal);
+  stroke: var(--research-neutral-3);
 }
 :global([data-company="rohlik"]) .bracket {
   stroke: var(--research-amber);
@@ -49,7 +49,7 @@
   color: var(--color-text-secondary);
 }
 :global([data-company="rohlik"]) .otherIncome {
-  color: var(--research-teal);
+  color: var(--research-positive-text);
 }
 :global([data-company="rohlik"]) .caption {
   border-color: var(--color-border-default);
@@ -62,7 +62,7 @@
   outline-color: var(--color-data-accent);
 }
 :global([data-company="rohlik"]) .bandHit:hover {
-  stroke: #7774b733;
+  stroke: #5e54e733;
 }
 :global([data-company="rohlik"]) .node span {
   font-family: var(--font-rohlik-geist), Arial, sans-serif;

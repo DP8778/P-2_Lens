@@ -174,7 +174,11 @@ export default function EarningsFlow({ embedded = false }: { embedded?: boolean 
                     ? styles.waterfallLoss
                     : styles.waterfallRevenue
                   : item.kind === "subtotal"
-                    ? styles.waterfallSubtotal
+                    ? item.amount < 0
+                      ? styles.waterfallLoss
+                      : item.amount > 0
+                        ? styles.waterfallSubtotal
+                        : styles.waterfallCost
                     : item.amount < 0
                       ? styles.waterfallCost
                       : styles.waterfallGain;

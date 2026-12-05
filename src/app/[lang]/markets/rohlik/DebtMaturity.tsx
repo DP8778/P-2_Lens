@@ -36,10 +36,25 @@ export default function DebtMaturity() {
             <div key={b.label} className={styles.maturityRow}>
               <span>{b.label}</span>
               <div className={styles.maturityTrack} aria-hidden="true">
-                <i style={{ width: `${(b.loans / max) * 100}%`, background: "#386dba" }} />
-                <i style={{ width: `${(b.leases / max) * 100}%`, background: "#8ab2bd" }} />
+                <i
+                  style={{
+                    width: `${(b.loans / max) * 100}%`,
+                    background: "var(--research-neutral-1)",
+                  }}
+                />
+                <i
+                  style={{
+                    width: `${(b.leases / max) * 100}%`,
+                    background: "var(--research-neutral-2)",
+                  }}
+                />
                 {includeTrade && (
-                  <i style={{ width: `${(b.payables / max) * 100}%`, background: "#c2af8a" }} />
+                  <i
+                    style={{
+                      width: `${(b.payables / max) * 100}%`,
+                      background: "var(--research-neutral-3)",
+                    }}
+                  />
                 )}
               </div>
               <strong>{n(b.loans + b.leases + (includeTrade ? b.payables : 0))} mil.</strong>

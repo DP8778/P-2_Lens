@@ -1,6 +1,10 @@
+/* Keep navigation blue; green is reserved for financial outcomes. */
+:global([data-company="rohlik"]) :is(.companyLinks a:hover, .caption a, .dataTable a, .historyColumn[aria-pressed="true"] .columnYear) {
+  color: var(--color-data-accent);
+}
 :global([data-company="rohlik"]) .figure { border-radius: 12px; }
 :global([data-company="rohlik"]) .unsegmented {
-  background: repeating-linear-gradient(45deg, #bcbcb5 0 6px, #d0d0c9 6px 8px);
+  background: repeating-linear-gradient(45deg, var(--research-neutral-3) 0 6px, var(--research-neutral-4) 6px 8px);
 }
 :global([data-company="rohlik"]) .historyColumn[aria-pressed="true"] .historyBar { outline-color: var(--color-data-accent); }
 

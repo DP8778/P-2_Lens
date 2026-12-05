@@ -6,29 +6,39 @@
   --color-bg-subtle: #f7f7f5;
   --color-border-default: #e1e1dc;
   --color-border-strong: #bcbcb5;
-  --research-teal: #668675;
-  --research-teal-mid: #92aa9b;
-  --research-teal-light: #bbcbbf;
-  --research-amber: #b18b5c;
-  --research-loss: #a25c70;
-  --research-loss-light: #cfabb6;
-  --color-data-accent: #7774b7;
-  --color-accent-soft: #eeedf6;
-  --research-region-1: #30302e;
-  --research-region-2: #787872;
-  --research-region-3: #adaea5;
-  --research-region-4: #d1d1cb;
-  --research-region-5: #7774b7;
-  --flow-income-start: #cdc8e4;
-  --flow-income-end: #a9a0cb;
-  --flow-margin-start: #c1d0c4;
-  --flow-margin-end: #8eac99;
-  --flow-cost-start: #e2d1b8;
-  --flow-cost-end: #bd9b70;
-  --node-income: linear-gradient(145deg, #faf9ff, #e9e7f3);
-  --node-margin: linear-gradient(145deg, #f6faf6, #e1eae2);
-  --node-cost: linear-gradient(145deg, #fcfaf5, #eee6d9);
-  --node-loss: linear-gradient(145deg, #f8f2f3, #eddee3);
+  /* Blue identifies revenue/interaction; green and red identify results.
+     Balance-sheet stocks and cost categories use the neutral scale. */
+  --research-positive: #79ab8d;
+  --research-positive-text: #3e7052;
+  --research-negative: #c65b60;
+  --research-neutral-1: #3f3f46;
+  --research-neutral-2: #777780;
+  --research-neutral-3: #adadb2;
+  --research-neutral-4: #cccdd2;
+  --research-neutral-5: #bfc0c6;
+  --research-teal: var(--research-positive);
+  --research-teal-mid: var(--research-positive);
+  --research-teal-light: #dcebe1;
+  --research-amber: var(--research-neutral-3);
+  --research-loss: var(--research-negative);
+  --research-loss-light: #f1d7d9;
+  --color-data-accent: #5e54e7;
+  --color-accent-soft: #eeedfc;
+  --research-region-1: #3f3f46;
+  --research-region-2: #777780;
+  --research-region-3: #adadb2;
+  --research-region-4: #cccdd2;
+  --research-region-5: var(--color-data-accent);
+  --flow-income-start: #d3d0f8;
+  --flow-income-end: #8e87ee;
+  --flow-margin-start: #dcebe1;
+  --flow-margin-end: var(--research-positive);
+  --flow-cost-start: #e3e3e7;
+  --flow-cost-end: var(--research-neutral-3);
+  --node-income: linear-gradient(145deg, #faf9ff, #eeedfc);
+  --node-margin: linear-gradient(145deg, #f8fbf9, #e1eee5);
+  --node-cost: linear-gradient(145deg, #fafafa, #ededf0);
+  --node-loss: linear-gradient(145deg, #fffafa, #f5e1e2);
   font-family: var(--font-rohlik-geist), Arial, sans-serif;
   font-weight: 400;
 }
@@ -85,7 +95,25 @@
   font-weight: 600;
 }
 .page[data-company="rohlik"] .balanceMetrics > div:first-child strong {
-  color: var(--research-loss);
+  color: var(--color-text-primary);
+}
+.page[data-company="rohlik"] :is(.debtTrack .loans, .loansKey) {
+  background: var(--research-neutral-1);
+}
+.page[data-company="rohlik"] :is(.debtTrack .leases, .leasesKey) {
+  background: var(--research-neutral-2);
+}
+.page[data-company="rohlik"] :is(.pressTrack > div, .pressKey) {
+  background: repeating-linear-gradient(45deg, var(--research-neutral-5) 0 5px, var(--research-neutral-3) 5px 7px);
+}
+.page[data-company="rohlik"] .ownerRow:not(:first-child) .ownerTrack i {
+  background: var(--research-neutral-3);
+}
+.page[data-company="rohlik"] :is(.costTrack, .costItemTrack) i {
+  background: var(--research-neutral-3);
+}
+.page[data-company="rohlik"] .barValueInside {
+  fill: #191918;
 }
 :global([data-theme="dark"]) .page[data-company="rohlik"] {
   --color-text-primary: #eeeae2;
@@ -95,17 +123,23 @@
   --color-bg-subtle: #262625;
   --color-border-default: #42423e;
   --color-border-strong: #74746d;
-  --color-accent-soft: #34313e;
-  --color-data-accent: #b0a7d6;
-  --node-income: linear-gradient(145deg, #34313f, #292733);
+  --color-accent-soft: #302d50;
+  --research-positive-text: #a4cdb4;
+  --research-neutral-1: #d8d8dd;
+  --research-neutral-2: #adadb2;
+  --research-neutral-3: #92929c;
+  --research-neutral-4: #6f6f7a;
+  --research-neutral-5: #50505b;
+  --color-data-accent: #9c94ff;
+  --node-income: linear-gradient(145deg, #34304e, #28263b);
   --node-margin: linear-gradient(145deg, #2e3b32, #263129);
-  --node-cost: linear-gradient(145deg, #40372a, #332e25);
-  --node-loss: linear-gradient(145deg, #443039, #35262d);
+  --node-cost: linear-gradient(145deg, #38383e, #2c2c32);
+  --node-loss: linear-gradient(145deg, #492f33, #38262a);
   --research-region-1: #d5d4cb;
   --research-region-2: #b0afa7;
   --research-region-3: #8b8b83;
   --research-region-4: #62635d;
-  --research-region-5: #b0a7d6;
+  --research-region-5: var(--color-data-accent);
 }
 
 .page {
