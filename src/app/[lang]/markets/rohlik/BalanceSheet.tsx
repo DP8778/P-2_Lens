@@ -88,24 +88,24 @@ export default function BalanceSheet() {
               {
                 label: "Dlouhodobá aktiva",
                 value: b.nonCurrentAssets,
-                color: "var(--research-neutral-1)",
+                color: "var(--research-asset-1)",
               },
-              { label: "Zásoby", value: b.inventory, color: "var(--research-neutral-2)" },
-              { label: "Pohledávky", value: b.receivables, color: "var(--research-neutral-3)" },
+              { label: "Zásoby", value: b.inventory, color: "var(--research-asset-2)" },
+              { label: "Pohledávky", value: b.receivables, color: "var(--research-asset-3)" },
               {
                 label: "Ostatní krátkodobá finanční aktiva",
                 value: b.currentFinancialAssets,
-                color: "var(--research-neutral-4)",
+                color: "var(--research-asset-4)",
               },
-              { label: "Hotovost", value: b.cash, color: "var(--research-neutral-5)" },
+              { label: "Hotovost", value: b.cash, color: "var(--research-asset-5)" },
             ]}
           />
           <BalanceSide
             title="Závazky a vlastní kapitál"
             total={b.liabilities + b.equity}
             items={[
-              { label: "Půjčky", value: b.loans, color: "var(--research-neutral-1)" },
-              { label: "Leasingy", value: b.leases, color: "var(--research-neutral-2)" },
+              { label: "Půjčky", value: b.loans, color: "var(--research-debt-1)" },
+              { label: "Leasingy", value: b.leases, color: "var(--research-debt-2)" },
               {
                 label: "Obchodní a ostatní závazky",
                 value: b.payables,
@@ -116,7 +116,7 @@ export default function BalanceSheet() {
                 value: b.otherLiabilities,
                 color: "var(--research-neutral-4)",
               },
-              { label: "Vlastní kapitál", value: b.equity, color: "var(--research-neutral-5)" },
+              { label: "Vlastní kapitál", value: b.equity, color: "var(--research-asset-2)" },
             ]}
           />
         </div>

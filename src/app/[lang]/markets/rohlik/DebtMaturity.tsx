@@ -39,13 +39,13 @@ export default function DebtMaturity() {
                 <i
                   style={{
                     width: `${(b.loans / max) * 100}%`,
-                    background: "var(--research-neutral-1)",
+                    background: "var(--research-debt-1)",
                   }}
                 />
                 <i
                   style={{
                     width: `${(b.leases / max) * 100}%`,
-                    background: "var(--research-neutral-2)",
+                    background: "var(--research-debt-2)",
                   }}
                 />
                 {includeTrade && (

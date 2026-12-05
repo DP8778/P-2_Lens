@@ -6,8 +6,15 @@
   --color-bg-subtle: #f7f7f5;
   --color-border-default: #e1e1dc;
   --color-border-strong: #bcbcb5;
-  /* Blue identifies revenue/interaction; green and red identify results.
-     Balance-sheet stocks and cost categories use the neutral scale. */
+  /* Blue distinguishes assets, red financial debt, green positive results.
+     Other accounting categories stay neutral. */
+  --research-asset-1: #5e54e7;
+  --research-asset-2: #8982ea;
+  --research-asset-3: #aca7f0;
+  --research-asset-4: #d5d2f8;
+  --research-asset-5: #b7b2f3;
+  --research-debt-1: #c65b60;
+  --research-debt-2: #e19a9e;
   --research-positive: #79ab8d;
   --research-positive-text: #3e7052;
   --research-negative: #c65b60;
@@ -98,13 +105,13 @@
   color: var(--color-text-primary);
 }
 .page[data-company="rohlik"] :is(.debtTrack .loans, .loansKey) {
-  background: var(--research-neutral-1);
+  background: var(--research-debt-1);
 }
 .page[data-company="rohlik"] :is(.debtTrack .leases, .leasesKey) {
-  background: var(--research-neutral-2);
+  background: var(--research-debt-2);
 }
 .page[data-company="rohlik"] :is(.pressTrack > div, .pressKey) {
-  background: repeating-linear-gradient(45deg, var(--research-neutral-5) 0 5px, var(--research-neutral-3) 5px 7px);
+  background: repeating-linear-gradient(45deg, var(--research-debt-2) 0 5px, var(--research-neutral-4) 5px 7px);
 }
 .page[data-company="rohlik"] .ownerRow:not(:first-child) .ownerTrack i {
   background: var(--research-neutral-3);
@@ -125,6 +132,13 @@
   --color-border-strong: #74746d;
   --color-accent-soft: #302d50;
   --research-positive-text: #a4cdb4;
+  --research-asset-1: #8c82f5;
+  --research-asset-2: #756ecd;
+  --research-asset-3: #625eab;
+  --research-asset-4: #4a497c;
+  --research-asset-5: #55518e;
+  --research-debt-1: #dc767b;
+  --research-debt-2: #a84e56;
   --research-neutral-1: #d8d8dd;
   --research-neutral-2: #adadb2;
   --research-neutral-3: #92929c;
