@@ -16,6 +16,7 @@ import FinancialOverview from "./FinancialOverview";
 import DebtMaturity from "./DebtMaturity";
 import BalanceSheet from "./BalanceSheet";
 import BusinessSummary from "./BusinessSummary";
+import RohlikNews from "./RohlikNews";
 import { rohlikFinancingContext } from "@/lib/finance/rohlik-research";
 
 const geistSerif = localFont({
@@ -273,6 +274,7 @@ export function RohlikResearch({ lang }: { lang: string }) {
 
       <Ownership />
       <BusinessSummary />
+      <RohlikNews />
 
       <details className={styles.dataDisclosure} id="archiv">
         <summary>
