@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { rohlikIncomeStatement2025, rohlikCostDetails2025 } from "@/lib/finance/rohlik-research";
+import type { Key } from "./IncomeFlowV2";
 import styles from "./page.module.css";
 const decimal = (n: number, digits = 1) =>
   new Intl.NumberFormat("cs-CZ", {
@@ -22,7 +23,15 @@ type WaterfallStep = {
   end: number;
 };
 
-export default function EarningsFlow({ embedded = false }: { embedded?: boolean }) {
+export default function EarningsFlow({
+  embedded = false,
+  selected,
+  onSelect,
+}: {
+  embedded?: boolean;
+  selected?: Key | null;
+  onSelect?: (key: Key | null) => void;
+}) {
   const [costView, setCostView] = useState<"goods" | "distribution" | "admin">("distribution");
   const statement = rohlikIncomeStatement2025;
   const steps: WaterfallStep[] = [
@@ -189,38 +198,58 @@ export default function EarningsFlow({ embedded = false }: { embedded?: boolean 
                 height > 28 && item.kind === "change"
                   ? `${styles.barValue} ${styles.barValueInside}`
                   : styles.barValue;
-              const target =
-                index === 1
-                  ? "goods"
-                  : index === 3
-                    ? "distribution"
-                    : index === 4
-                      ? "admin"
-                      : undefined;
+              const target = (
+                [
+                  "revenue",
+                  "goods",
+                  "gross",
+                  "distribution",
+                  "admin",
+                  "otherOperating",
+                  "exceptional",
+                  "operating",
+                  "finance",
+                  "loss",
+                ] as const
+              )[index];
+              const actionable =
+                embedded || target === "goods" || target === "distribution" || target === "admin";
+              const activate = () => {
+                if (onSelect) onSelect(selected === target ? null : target);
+                else if (target === "goods" || target === "distribution" || target === "admin")
+                  setCostView(target);
+              };
               return (
                 <g
                   key={item.label}
-                  role={target ? "button" : undefined}
-                  tabIndex={target ? 0 : undefined}
+                  role={actionable ? "button" : undefined}
+                  tabIndex={actionable ? 0 : undefined}
+                  data-metric-id={actionable ? target : undefined}
                   aria-label={
-                    target ? `${item.label}: ${displayValue} mil. EUR. Zobrazit detail` : undefined
+                    actionable
+                      ? `${item.label}: ${displayValue} mil. EUR. Zobrazit detail`
+                      : undefined
                   }
-                  aria-pressed={target ? costView === target : undefined}
-                  aria-controls={target ? "cost-detail" : undefined}
-                  className={target ? styles.chartButton : undefined}
-                  onClick={target ? () => setCostView(target) : undefined}
+                  aria-pressed={
+                    actionable ? (embedded ? selected === target : costView === target) : undefined
+                  }
+                  aria-controls={
+                    actionable ? (embedded ? "overview-detail" : "cost-detail") : undefined
+                  }
+                  className={actionable ? styles.chartButton : undefined}
+                  onClick={actionable ? activate : undefined}
                   onKeyDown={
-                    target
+                    actionable
                       ? (event) => {
                           if (event.key === "Enter" || event.key === " ") {
                             event.preventDefault();
-                            setCostView(target);
+                            activate();
                           }
                         }
                       : undefined
                   }
                 >
-                  {target && (
+                  {actionable && (
                     <rect
                       x={x - 12}
                       y={barY - 12}
@@ -271,73 +300,75 @@ export default function EarningsFlow({ embedded = false }: { embedded?: boolean 
           <span>{source(rohlikIncomeStatement2025.source, "Auditovaná výsledovka · s. 18")}</span>
         </figcaption>
       </figure>
-      <div className={styles.costSection}>
-        <div className={styles.costHeading}>
-          <h3>Struktura nákladů</h3>
-          <div className={styles.switcher} role="group" aria-label="Detail nákladů">
-            {(
-              [
-                ["goods", "Prodané zboží"],
-                ["distribution", "Prodej a distribuce"],
-                ["admin", "Správa"],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                type="button"
-                key={key}
-                aria-pressed={costView === key}
-                aria-controls="cost-detail"
-                onClick={() => setCostView(key)}
-              >
-                {label}
-              </button>
-            ))}
+      {!embedded && (
+        <div className={styles.costSection}>
+          <div className={styles.costHeading}>
+            <h3>Struktura nákladů</h3>
+            <div className={styles.switcher} role="group" aria-label="Detail nákladů">
+              {(
+                [
+                  ["goods", "Prodané zboží"],
+                  ["distribution", "Prodej a distribuce"],
+                  ["admin", "Správa"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  type="button"
+                  key={key}
+                  aria-pressed={costView === key}
+                  aria-controls="cost-detail"
+                  onClick={() => setCostView(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <div id="cost-detail" className={styles.costDetail} aria-live="polite">
-          <div key={costView} className={styles.detailReveal}>
-            {costView === "goods" ? (
-              <article className={styles.costCard}>
-                <h4>Prodané zboží</h4>
-                <strong className={styles.costTotal}>
-                  €{decimal(statement.costOfSales)} <small>mil.</small>
-                </strong>
-                <p>
-                  Náklad na prodané zboží:{" "}
-                  {decimal((statement.costOfSales / statement.revenue) * 100)} % tržeb. Rozpad podle
-                  sortimentu nebo dodavatelů výkaz neuvádí.
-                </p>
-                {source(statement.source, "Zdroj · výsledovka")}
-              </article>
-            ) : (
-              <CostDetailCard
-                title={
-                  costView === "distribution" ? "Prodej a distribuce" : "Správa a administrativa"
-                }
-                index={costView === "distribution" ? "01" : "02"}
-                total={
-                  costView === "distribution"
-                    ? statement.sellingAndDistribution
-                    : statement.administrative
-                }
-                items={
-                  costView === "distribution"
-                    ? rohlikCostDetails2025.sellingAndDistribution
-                    : rohlikCostDetails2025.administrative
-                }
-                sourceHref={rohlikCostDetails2025.source}
-                sourceLabel={
-                  costView === "distribution" ? "Zdroj · poznámka 9.4" : "Zdroj · poznámka 9.5"
-                }
-              />
-            )}
+          <div id="cost-detail" className={styles.costDetail} aria-live="polite">
+            <div key={costView} className={styles.detailReveal}>
+              {costView === "goods" ? (
+                <article className={styles.costCard}>
+                  <h4>Prodané zboží</h4>
+                  <strong className={styles.costTotal}>
+                    €{decimal(statement.costOfSales)} <small>mil.</small>
+                  </strong>
+                  <p>
+                    Náklad na prodané zboží:{" "}
+                    {decimal((statement.costOfSales / statement.revenue) * 100)} % tržeb. Rozpad
+                    podle sortimentu nebo dodavatelů výkaz neuvádí.
+                  </p>
+                  {source(statement.source, "Zdroj · výsledovka")}
+                </article>
+              ) : (
+                <CostDetailCard
+                  title={
+                    costView === "distribution" ? "Prodej a distribuce" : "Správa a administrativa"
+                  }
+                  index={costView === "distribution" ? "01" : "02"}
+                  total={
+                    costView === "distribution"
+                      ? statement.sellingAndDistribution
+                      : statement.administrative
+                  }
+                  items={
+                    costView === "distribution"
+                      ? rohlikCostDetails2025.sellingAndDistribution
+                      : rohlikCostDetails2025.administrative
+                  }
+                  sourceHref={rohlikCostDetails2025.source}
+                  sourceLabel={
+                    costView === "distribution" ? "Zdroj · poznámka 9.4" : "Zdroj · poznámka 9.5"
+                  }
+                />
+              )}
+            </div>
           </div>
+          <p className={styles.costCaveat}>
+            Účetní náklady nejsou totéž co platby: obsahují například i odpisy. Částky v milionech
+            EUR, rok končící 30. 4. 2025.
+          </p>
         </div>
-        <p className={styles.costCaveat}>
-          Účetní náklady nejsou totéž co platby: obsahují například i odpisy. Částky v milionech
-          EUR, rok končící 30. 4. 2025.
-        </p>
-      </div>
+      )}
     </section>
   );
 }

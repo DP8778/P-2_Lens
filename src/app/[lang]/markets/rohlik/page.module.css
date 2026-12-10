@@ -1612,3 +1612,280 @@
   .newsItem { border-right: 0; border-bottom: 1px solid var(--color-border-default); margin-right: 0; padding-right: 0; }
   .newsItem:last-child { border-bottom: 0; }
 }
+
+.unitToolbar {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  margin: 4px 0 16px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 9px;
+  background: var(--color-bg-subtle);
+}
+.unitToolbar button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: 8px 13px;
+  cursor: pointer;
+}
+.unitToolbar button[aria-pressed="true"] {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 1px 5px #19191814;
+}
+.unitToolbar button:focus-visible,
+.comparison button:focus-visible,
+.selectedPreview :is(button, a):focus-visible {
+  outline: 2px solid var(--color-data-accent);
+  outline-offset: 3px;
+}
+.selectedPreview {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 8px 0 12px;
+  padding: 12px 42px 12px 15px;
+  background: var(--color-bg-subtle);
+  border-left: 3px solid var(--color-data-accent);
+  border-radius: 3px 8px 8px 3px;
+}
+.selectedPreview > span {
+  grid-column: 1/-1;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+}
+.selectedPreview strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.selectedPreview p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.selectedPreview a {
+  color: var(--color-data-accent);
+  white-space: nowrap;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+.selectedPreview button {
+  position: absolute;
+  right: 7px;
+  top: 8px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 22px;
+  cursor: pointer;
+}
+.overviewDetail {
+  scroll-margin-block: 20px;
+}
+.comparison {
+  margin: 0;
+  border-top: 1px solid var(--color-border-default);
+  padding: 24px 0 8px;
+}
+.comparisonHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+}
+.comparisonHeading h3 {
+  margin: 5px 0 0;
+  font-size: clamp(26px, 2.8vw, 36px);
+  letter-spacing: -0.03em;
+}
+.comparisonHeading > span {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.comparisonIntro {
+  margin: 7px 0 22px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.comparisonRows {
+  display: grid;
+  gap: 10px;
+  max-width: 1080px;
+}
+.comparisonButton {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(160px, 0.75fr) minmax(0, 2fr) 108px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.comparisonButton:hover,
+.comparisonButton[aria-pressed="true"] {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-subtle);
+}
+.comparisonButton[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--color-data-accent);
+}
+.comparisonLabel {
+  font-size: 15px;
+  font-weight: 500;
+}
+.comparisonTrack {
+  height: 32px;
+  border-radius: 4px;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+}
+.comparisonBar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 4px;
+}
+.comparison_blue {
+  background: var(--research-asset-1);
+}
+.comparison_neutral {
+  background: var(--research-neutral-2);
+}
+.comparison_positive {
+  background: var(--research-positive-text);
+}
+.comparison_negative {
+  background: var(--research-negative);
+}
+.comparisonButton strong {
+  justify-self: end;
+  font:
+    400 17px/1.1 var(--font-rohlik-clash-regular),
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.comparisonSigned .comparisonTrack {
+  height: 20px;
+}
+.comparisonDiverging {
+  display: flex;
+  width: 100%;
+  height: 20px;
+}
+.comparisonNegativeHalf,
+.comparisonPositiveHalf {
+  display: flex;
+  width: 50%;
+  height: 100%;
+  background: var(--color-bg-subtle);
+}
+.comparisonNegativeHalf {
+  justify-content: flex-end;
+  border-right: 1px solid var(--color-text-secondary);
+  border-radius: 4px 0 0 4px;
+}
+.comparisonPositiveHalf {
+  border-radius: 0 4px 4px 0;
+}
+.comparisonSigned .comparisonButton {
+  padding-block: 4px;
+}
+.comparisonResult {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 20px 0 18px;
+  padding: 16px 8px;
+  border-top: 1px solid var(--color-border-default);
+}
+.comparisonResult > span {
+  font-size: 15px;
+}
+.comparisonResult button {
+  color: var(--research-negative);
+  font:
+    600 21px/1.2 var(--font-rohlik-clash),
+    Arial,
+    sans-serif;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.comparisonFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  border-top: 1px solid var(--color-border-default);
+  padding-top: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+.comparisonFoot a {
+  color: var(--color-data-accent);
+  text-underline-offset: 3px;
+}
+.comparisonTable {
+  margin: 12px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.comparisonTable summary {
+  cursor: pointer;
+}
+.comparisonTable table {
+  margin-top: 10px;
+  border-collapse: collapse;
+  width: min(100%, 700px);
+  text-align: left;
+}
+.comparisonTable :is(th, td) {
+  border-bottom: 1px solid var(--color-border-default);
+  padding: 8px;
+}
+.comparisonTable td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .viewToolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .selectedPreview {
+    grid-template-columns: 1fr;
+  }
+  .selectedPreview > span {
+    grid-column: auto;
+  }
+  .comparisonHeading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .comparisonButton {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .comparisonTrack {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .comparisonResult {
+    flex-wrap: wrap;
+  }
+}

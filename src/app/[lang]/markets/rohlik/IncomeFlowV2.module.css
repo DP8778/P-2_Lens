@@ -543,6 +543,30 @@
   width: 100%;
   min-width: 0;
 }
+.mobileDigest {
+  display: none;
+}
+@media (max-width: 700px) {
+  .mobileDigest {
+    display: grid;
+    gap: 5px;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--color-data-accent);
+    background: var(--color-bg-subtle);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+  }
+  .mobileDigest strong {
+    font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+  }
+  .mobileDigest small {
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+  }
+}
 
 .emptyHint {
   padding: 10px 0 0;

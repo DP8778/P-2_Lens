@@ -6,7 +6,15 @@ import { rohlikValuationHistory } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 
 const observations = rohlikValuationHistory;
-const xs = [72, 254, 653, 915];
+const monthIndex = (date: string) => {
+  const [year, month] = date.split("-").map(Number);
+  return year * 12 + month;
+};
+const firstMonth = monthIndex(observations[0].date);
+const monthSpan = monthIndex(observations[observations.length - 1].date) - firstMonth;
+const xs = observations.map(
+  (point) => 72 + ((monthIndex(point.date) - firstMonth) / monthSpan) * 843,
+);
 const y = (value: number) => 214 - (value - 1.5) * 208;
 const formatted = (value: number) =>
   new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(
@@ -17,7 +25,6 @@ export default function ValuationHistory() {
   const [selected, setSelected] = useState(observations.length - 1);
   const id = useId().replaceAll(":", "");
   const active = observations[selected];
-  const line = observations.map((point, index) => `${xs[index]},${y(point.billionEur)}`).join(" ");
 
   return (
     <figure className={styles.valuationChart}>
@@ -40,12 +47,6 @@ export default function ValuationHistory() {
             Čtyři jednotlivá ocenění mezi červnem 2024 a červnem 2026. Úvodní bod vychází z
             investičního kola, ostatní ze znaleckých odhadů.
           </desc>
-          <defs>
-            <linearGradient id={`${id}-area`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--color-data-accent)" stopOpacity=".18" />
-              <stop offset="100%" stopColor="var(--color-data-accent)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
           <ChartSurface id={id} width={1000} height={260} />
           {[1.6, 1.8, 2.0, 2.2].map((tick) => (
             <g key={tick} aria-hidden="true">
@@ -61,11 +62,6 @@ export default function ValuationHistory() {
               </text>
             </g>
           ))}
-          <path
-            d={`M${line.replaceAll(" ", " L")} L915,214 L72,214 Z`}
-            fill={`url(#${id}-area)`}
-            aria-hidden="true"
-          />
           <line
             x1={xs[selected]}
             x2={xs[selected]}
@@ -109,14 +105,27 @@ export default function ValuationHistory() {
               className={styles.valuationPoint}
             >
               <circle cx={xs[index]} cy={y(point.billionEur)} r="16" fill="transparent" />
-              <circle
-                cx={xs[index]}
-                cy={y(point.billionEur)}
-                r={selected === index ? 6 : 4}
-                fill="var(--color-data-accent)"
-                stroke="var(--color-bg-surface)"
-                strokeWidth="2"
-              />
+              {index === 0 ? (
+                <rect
+                  x={xs[index] - 6}
+                  y={y(point.billionEur) - 6}
+                  width="12"
+                  height="12"
+                  rx="2"
+                  fill="var(--color-data-accent)"
+                  stroke="var(--color-bg-surface)"
+                  strokeWidth="2"
+                />
+              ) : (
+                <circle
+                  cx={xs[index]}
+                  cy={y(point.billionEur)}
+                  r={selected === index ? 6 : 4}
+                  fill="var(--color-bg-surface)"
+                  stroke="var(--color-data-accent)"
+                  strokeWidth="2.5"
+                />
+              )}
               <text
                 x={xs[index]}
                 y="241"
@@ -140,8 +149,8 @@ export default function ValuationHistory() {
         </a>
       </figcaption>
       <p className={styles.valuationChartNote}>
-        Přerušovaný úsek přechází z ceny investičního kola na znalecké odhady. Spojnice ukazuje jen
-        směr mezi zveřejněnými body; mezi nimi není známá tržní cena.
+        Čtverec označuje investiční kolo, kruhy externí odhady. Vzdálenost bodů odpovídá času;
+        spojnice jen naznačuje směr mezi zveřejněnými údaji, nikoli známou tržní cenu mezi nimi.
       </p>
     </figure>
   );

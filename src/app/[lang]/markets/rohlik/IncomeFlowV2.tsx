@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { rohlikFlow as flow } from "@/lib/finance/rohlik-flow";
 import { rohlikRevenueBreakdown2025 } from "@/lib/finance/rohlik-research";
 import IncomeFlowDetail from "./IncomeFlowDetail";
@@ -11,7 +11,7 @@ const revenue = rohlikRevenueBreakdown2025.byType;
 const money = (n: number) =>
   `${new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n)} mil. EUR`;
 const available = s.grossProfit + flow.otherIncome;
-const data = {
+export const incomeFlowItems = {
   primary: {
     name: revenue[0].label,
     value: revenue[0].amount,
@@ -32,6 +32,11 @@ const data = {
     value: s.revenue,
     note: "Výnosy z prodeje zboží a služeb celé skupiny. Nejde o přijatou hotovost.",
   },
+  totalIncome: {
+    name: "Výnosy v tomto modelu",
+    value: s.revenue + flow.otherIncome,
+    note: "Tržby plus ostatní provozní výnosy a podíl na výsledku přidružených společností v tomto účetním srovnání.",
+  },
   goods: {
     name: "Prodané zboží",
     value: s.costOfSales,
@@ -46,6 +51,26 @@ const data = {
     name: "Ostatní výnosy a podíl",
     value: flow.otherIncome,
     note: "Součet ostatních provozních výnosů a podílu na výsledku přidružených společností.",
+  },
+  otherOperating: {
+    name: "Ostatní provozní výnosy",
+    value: s.otherOperatingIncome,
+    note: "Čistý provozní příspěvek podle auditované výsledovky; podíl na výsledku přidružených společností je vykázán samostatně.",
+  },
+  exceptional: {
+    name: "Výjimečné položky",
+    value: s.exceptionalItems,
+    note: "Účetní náklad spojený s odměnami vázanými na akcie.",
+  },
+  operating: {
+    name: "Provozní výsledek",
+    value: s.operatingLoss,
+    note: "Výsledek po provozních nákladech a výjimečných položkách, před čistým finančním dopadem a daní.",
+  },
+  finance: {
+    name: "Finance, podíl a daň",
+    value: s.netLoss - s.operatingLoss,
+    note: "Čistý dopad financování, výsledku přidružených společností a daně. Liší se od širší skupiny „Finance, daň a další“ v toku tržeb.",
   },
   available: {
     name: "Na další náklady zbývá",
@@ -72,13 +97,19 @@ const data = {
     value: flow.totalCosts,
     note: "Prodej a distribuce, správa, výjimečné položky, čisté finanční náklady a daň.",
   },
+  modelCosts: {
+    name: "Náklady v tomto modelu",
+    value: s.costOfSales + flow.totalCosts,
+    note: "Prodané zboží a všechny další náklady použité v tomto účetním srovnání. Čistá ztráta už není další náklad.",
+  },
   loss: {
     name: "Čistá ztráta",
     value: s.netLoss,
     note: "Výsledek po odečtení všech nákladů. Záporná částka znamená, že náklady převýšily výnosy. Nejde o peněžní tok.",
   },
 };
-type Key = keyof typeof data;
+const data = incomeFlowItems;
+export type Key = keyof typeof incomeFlowItems;
 const positions: { key: Key; x: number; y: number; tone: string; width?: number }[] = [
   { key: "primary", x: 30, y: 120, tone: "blue" },
   { key: "services", x: 30, y: 300, tone: "blue" },
@@ -138,10 +169,20 @@ const bands: { key: Key; target: Key; d: string; tone: string; value: number }[]
   },
 ];
 
-export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean }) {
+export default function IncomeFlowV2({
+  embedded = false,
+  selected: controlledSelection,
+  onSelect,
+}: {
+  embedded?: boolean;
+  selected?: Key | null;
+  onSelect?: (key: Key | null) => void;
+}) {
   const uid = useId().replace(/:/g, "");
-  const [selected, setSelected] = useState<Key | null>(null);
-  const toggle = (id: Key) => setSelected((old) => (old === id ? null : id));
+  const [localSelection, setLocalSelection] = useState<Key | null>(null);
+  const selected = onSelect ? (controlledSelection ?? null) : localSelection;
+  const setSelected = (next: Key | null) => (onSelect ? onSelect(next) : setLocalSelection(next));
+  const toggle = (id: Key) => setSelected(selected === id ? null : id);
   const active = selected ? data[selected] : null;
   const detailRef = useRef<HTMLDivElement>(null);
   const graphRef = useRef<HTMLElement>(null);
@@ -151,18 +192,6 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
       ?.focus();
     setSelected(null);
   };
-  useEffect(() => {
-    if (!selected || !detailRef.current) return;
-    const rect = detailRef.current.getBoundingClientRect();
-    if (rect.top > window.innerHeight - 100 || rect.bottom < 0) {
-      detailRef.current.scrollIntoView?.({
-        block: "start",
-        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
-    }
-  }, [selected]);
   return (
     <section
       ref={graphRef}
@@ -185,6 +214,17 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
         </header>
       )}
       <figure>
+        {embedded && (
+          <div className={styles.mobileDigest}>
+            <strong>Tržby {money(s.revenue)}</strong>
+            <span>
+              Po zboží zbývá {money(s.grossProfit)}. Konečný výsledek je {money(s.netLoss)}.
+            </span>
+            <small>
+              Podrobný tok lze posouvat vodorovně; pro přímé srovnání zvol Výnosy a náklady.
+            </small>
+          </div>
+        )}
         <div
           className={styles.viewport}
           role="region"
@@ -241,7 +281,7 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
                     tabIndex={0}
                     aria-label={`${data[link.key].name} → ${data[link.target].name}: ${money(link.value)}. Otevřít detail`}
                     aria-pressed={selected === (link.key === "revenue" ? link.target : link.key)}
-                    aria-controls="income-flow-detail"
+                    aria-controls={embedded ? "overview-detail" : "income-flow-detail"}
                     onClick={() => toggle(link.key === "revenue" ? link.target : link.key)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -265,10 +305,11 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
             <button
               type="button"
               data-flow-node="income"
+              data-metric-id="income"
               aria-pressed={selected === "income"}
               className={styles.otherIncome}
               onClick={() => toggle("income")}
-              aria-controls="income-flow-detail"
+              aria-controls={embedded ? "overview-detail" : "income-flow-detail"}
             >
               + Ostatní výnosy {money(flow.otherIncome)}
             </button>
@@ -276,8 +317,9 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
               <button
                 key={key}
                 data-flow-node={key}
+                data-metric-id={key}
                 type="button"
-                className={`${styles.node} ${styles[tone]} ${key === "primary" ? styles.primary : ""} ${key === "revenue" ? styles.revenueNode : ""} ${selected === key ? styles.selected : ""} ${selected && selected !== key ? styles.muted : ""}`}
+                className={`${styles.node} ${styles[tone]} ${key === "primary" ? styles.primary : ""} ${key === "revenue" ? styles.revenueNode : ""} ${selected === key ? styles.selected : ""}`}
                 style={{
                   left: `${(x / 1570) * 100}%`,
                   top: y,
@@ -286,7 +328,7 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
                 onClick={() => toggle(key)}
                 aria-label={`${data[key].name}: ${money(data[key].value)}. Otevřít detail`}
                 aria-pressed={selected === key}
-                aria-controls="income-flow-detail"
+                aria-controls={embedded ? "overview-detail" : "income-flow-detail"}
               >
                 <span>{data[key].name}</span>
                 <strong>{money(data[key].value)}</strong>
@@ -295,10 +337,11 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
             <button
               type="button"
               data-flow-node="costs"
+              data-metric-id="costs"
               aria-pressed={selected === "costs"}
               className={styles.costSum}
               onClick={() => toggle("costs")}
-              aria-controls="income-flow-detail"
+              aria-controls={embedded ? "overview-detail" : "income-flow-detail"}
             >
               Další náklady celkem <strong>{money(flow.totalCosts)}</strong>
             </button>
@@ -308,23 +351,26 @@ export default function IncomeFlowV2({ embedded = false }: { embedded?: boolean 
             </p>
           </div>
         </div>
-        <div ref={detailRef} id="income-flow-detail" aria-live="polite">
-          {active && selected ? (
-            <IncomeFlowDetail
-              key={selected}
-              selected={selected}
-              name={active.name}
-              value={active.value}
-              note={active.note}
-              onSelect={setSelected}
-              onClose={closeDetail}
-            />
-          ) : (
-            <div className={styles.emptyHint}>
-              <p>Vyber položku v grafu pro rozpad částky a zdroj.</p>
-            </div>
-          )}
-        </div>
+        {!embedded && (
+          <div ref={detailRef} id="income-flow-detail" aria-live="polite">
+            {active && selected ? (
+              <IncomeFlowDetail
+                key={selected}
+                selected={selected}
+                name={active.name}
+                value={active.value}
+                note={active.note}
+                onSelect={setSelected}
+                onClose={closeDetail}
+                focusOnOpen
+              />
+            ) : (
+              <div className={styles.emptyHint}>
+                <p>Vyber položku v grafu pro rozpad částky a zdroj.</p>
+              </div>
+            )}
+          </div>
+        )}
         <figcaption className={styles.caption}>
           <span>
             <a href={s.source} target="_blank" rel="noopener noreferrer">

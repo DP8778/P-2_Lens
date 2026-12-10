@@ -62,3 +62,47 @@ button.rowContent{padding:10px 12px;border:1px solid #dce8e2;border-radius:10px;
   background: var(--color-accent-soft);
   border-color: var(--color-data-accent);
 }
+
+:global([data-company="rohlik"]) .panel {
+  padding: clamp(16px, 2vw, 26px);
+}
+:global([data-company="rohlik"]) .header {
+  gap: 14px;
+  padding-bottom: 15px;
+}
+:global([data-company="rohlik"]) .header h2 {
+  font-size: clamp(23px, 2vw, 29px);
+}
+:global([data-company="rohlik"]) .total {
+  font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 400;
+}
+:global([data-company="rohlik"]) .metrics {
+  gap: 8px;
+  margin: 14px 0;
+}
+:global([data-company="rohlik"]) .metrics > div {
+  padding: 10px 12px;
+}
+:global([data-company="rohlik"]) .metrics dd {
+  font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+:global([data-company="rohlik"]) .cards article {
+  padding: 14px;
+}
+:global([data-company="rohlik"]) .breakdown {
+  margin: 16px 0;
+}
+:global([data-company="rohlik"]) .breakdown ul {
+  gap: 10px;
+}
+:global([data-company="rohlik"]) .question {
+  margin: 16px 0 10px;
+}
+:global([data-company="rohlik"]) .sources {
+  margin-top: 16px;
+  padding-top: 12px;
+}

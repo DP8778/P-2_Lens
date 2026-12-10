@@ -73,6 +73,7 @@ export default function IncomeFlowDetail({
   note,
   onSelect,
   onClose,
+  focusOnOpen = false,
 }: {
   selected: FlowDetailKey;
   name: string;
@@ -80,14 +81,15 @@ export default function IncomeFlowDetail({
   note: string;
   onSelect: (key: FlowDetailKey) => void;
   onClose: () => void;
+  focusOnOpen?: boolean;
 }) {
   const [view, setView] = useState<"meaning" | "regions">("meaning");
   const uid = useId();
-  const info = rohlikFlowDetails[selected];
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    headingRef.current?.focus({ preventScroll: true });
-  }, []);
+    if (focusOnOpen) headingRef.current?.focus({ preventScroll: true });
+  }, [focusOnOpen]);
+  const info = rohlikFlowDetails[selected];
   return (
     <section
       className={styles.panel}

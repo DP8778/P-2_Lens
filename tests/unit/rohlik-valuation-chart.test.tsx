@@ -6,7 +6,7 @@ it("keeps sparse private valuations accessible and exposes the selected source",
   expect(
     screen.getByRole("graphics-document", { name: /Vývoj ocenění Rohlíku/ }),
   ).toHaveAccessibleName(/nejde o burzovní kurz/);
-  expect(screen.getByText(/Spojnice ukazuje jen směr/)).toBeInTheDocument();
+  expect(screen.getByText(/spojnice jen naznačuje směr/i)).toBeInTheDocument();
   const round = screen.getByRole("button", { name: /6\/2024, Investiční kolo/ });
   fireEvent.keyDown(round, { key: "Enter" });
   expect(round).toHaveAttribute("aria-pressed", "true");

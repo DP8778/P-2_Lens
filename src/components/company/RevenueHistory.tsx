@@ -16,6 +16,16 @@ export const regionPalette = [
   "var(--research-region-4, #bd8a58)",
   "var(--research-region-5, #a9b5b2)",
 ];
+const colorForRegion = (label: string, index: number) => {
+  const known: Record<string, number> = {
+    Česko: 0,
+    Německo: 1,
+    Maďarsko: 2,
+    Rakousko: 3,
+    Ostatní: 4,
+  };
+  return regionPalette[known[label] ?? index % regionPalette.length];
+};
 export default function RevenueHistory({
   title,
   currency,
@@ -62,7 +72,7 @@ export default function RevenueHistory({
               key={point.year}
               aria-pressed={year === point.year}
               aria-controls={`${id}-detail`}
-              aria-label={`${point.year}: ${n(point.total)} milionů ${currency}, ${point.evidence}. Zobrazit rozdělení tržeb.`}
+              aria-label={`${point.year}: ${n(point.total)} milionů ${currency}, ${point.evidence}. ${point.regions ? "Zobrazit rozdělení podle zemí." : "Rozdělení podle zemí není ověřeno."}`}
               onClick={() => setYear(point.year)}
             >
               <span className={styles.columnValue}>{n(point.total)}</span>
@@ -75,7 +85,7 @@ export default function RevenueHistory({
                     key={r.label}
                     style={{
                       height: `${(r.amount / point.total) * 100}%`,
-                      background: regionPalette[i % regionPalette.length],
+                      background: colorForRegion(r.label, i),
                     }}
                   />
                 ))}
@@ -98,7 +108,7 @@ export default function RevenueHistory({
             {selected.regions.map((r, i) => (
               <div key={r.label}>
                 <dt>
-                  <i style={{ background: regionPalette[i % regionPalette.length] }} />
+                  <i style={{ background: colorForRegion(r.label, i) }} />
                   {r.label}
                 </dt>
                 <dd>
