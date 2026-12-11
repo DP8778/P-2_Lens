@@ -10,7 +10,9 @@ it("keeps sparse private valuations accessible and exposes the selected source",
   const round = screen.getByRole("button", { name: /6\/2024, Investiční kolo/ });
   fireEvent.keyDown(round, { key: "Enter" });
   expect(round).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByText("1,65 mld. EUR")).toBeInTheDocument();
+  expect(screen.getAllByText("1,65 mld. EUR").some((node) => node.closest("figcaption"))).toBe(
+    true,
+  );
   expect(screen.getByRole("link", { name: "Doklad ocenění ↗" })).toHaveAttribute(
     "href",
     expect.stringContaining("fond_rohlik_growth"),

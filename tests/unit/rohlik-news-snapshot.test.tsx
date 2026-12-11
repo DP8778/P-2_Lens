@@ -41,3 +41,39 @@ describe("Rohlik news snapshot", () => {
     }
   });
 });
+
+it("keeps the last successful research visible when a later request fails", async () => {
+  const previousFetch = global.fetch;
+  global.fetch = jest
+    .fn()
+    .mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        researchedAt: "2026-12-10",
+        from: "2026-11-10",
+        items: [
+          {
+            title: "Ověřená nová událost",
+            text: "Detail zprávy",
+            eventDate: "2026-12-09",
+            sources: [],
+          },
+        ],
+      }),
+    })
+    .mockResolvedValueOnce({ ok: false, json: async () => ({ error: "api_quota" }) });
+  try {
+    render(<RohlikNews />);
+    fireEvent.click(screen.getByText("Použít vlastní AI model"));
+    fireEvent.change(screen.getByLabelText("API klíč"), { target: { value: "sk-test" } });
+    fireEvent.click(screen.getByRole("button", { name: "Vygenerovat vlastním modelem" }));
+    await screen.findByText("Ověřená nová událost");
+    fireEvent.change(screen.getByLabelText("API klíč"), { target: { value: "sk-test" } });
+    fireEvent.click(screen.getByRole("button", { name: "Vygenerovat vlastním modelem" }));
+    await screen.findByText(/API účet OpenAI nemá dostupný kredit/);
+    expect(screen.getByText("Ověřená nová událost")).toBeVisible();
+    expect(screen.getByLabelText("API klíč")).toHaveValue("");
+  } finally {
+    global.fetch = previousFetch;
+  }
+});

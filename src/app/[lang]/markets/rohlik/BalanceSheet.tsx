@@ -1,11 +1,45 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { rohlikBalanceSheets, rohlikSources } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
 const n = (v: number) =>
   v.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 type Item = { label: string; value: number; color: string };
-function BalanceSide({ title, total, items }: { title: string; total: number; items: Item[] }) {
+const definitions: Record<string, string> = {
+  "Dlouhodobá aktiva":
+    "Majetek využívaný déle než jeden rok. Účetní hodnota aktiv není částka, kterou má firma na účtu ani její tržní ocenění.",
+  Zásoby:
+    "Zboží a další zásoby k rozvahovému dni. Jde o majetek, který se teprve promění v tržby; ne o roční náklady na prodané zboží.",
+  Pohledávky:
+    "Částky, které skupině dluží jiné subjekty. Dokud nejsou zaplacené, nejde o disponibilní hotovost.",
+  "Ostatní krátkodobá finanční aktiva":
+    "Finanční aktiva vykázaná odděleně od hotovosti. Do zde uvedeného odečtu hotovosti při výpočtu čistého dluhu je nezahrnujeme.",
+  Hotovost:
+    "Peníze a peněžní ekvivalenty k rozvahovému dni. Odečítají se od půjček a leasingů při výpočtu čistého finančního dluhu; nejsou ziskem.",
+  Půjčky:
+    "Úročené půjčky jsou jednou složkou finančního dluhu. Spolu s leasingy tvoří hrubý finanční dluh, nikoli všechny závazky.",
+  Leasingy:
+    "Závazky spojené s užíváním pronajatého majetku. Jsou součástí finančního dluhu, ale mají jiný charakter než půjčky.",
+  "Obchodní a ostatní závazky":
+    "Dluhy vůči dodavatelům a další účetní závazky. Patří do všech závazků, nikoli do zde uvedených půjček a leasingů.",
+  "Rezervy, daně a smluvní závazky":
+    "Další účetní povinnosti skupiny. Zahrnují i odhady budoucího plnění; nejde o samostatnou úročenou půjčku.",
+  "Vlastní kapitál":
+    "Rozdíl mezi aktivy a závazky. Jde o účetní vlastní kapitál, nikoli tržní ocenění nebo další dluh.",
+};
+function BalanceSide({
+  title,
+  total,
+  items,
+  selected,
+  onSelect,
+}: {
+  title: string;
+  total: number;
+  items: Item[];
+  selected: string | null;
+  onSelect: (label: string) => void;
+}) {
   return (
     <div className={styles.balanceSide}>
       <h4>
@@ -25,7 +59,15 @@ function BalanceSide({ title, total, items }: { title: string; total: number; it
           <div key={item.label}>
             <dt>
               <i style={{ background: item.color }} />
-              {item.label}
+              <button
+                type="button"
+                aria-pressed={selected === item.label}
+                aria-controls="balance-item-detail"
+                onClick={() => onSelect(item.label)}
+              >
+                {item.label}
+                <span aria-hidden="true"> ↗</span>
+              </button>
             </dt>
             <dd>{n(item.value)}</dd>
           </div>
@@ -35,11 +77,27 @@ function BalanceSide({ title, total, items }: { title: string; total: number; it
   );
 }
 export default function BalanceSheet() {
+  const containerRef = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [year, setYear] = useState<2024 | 2025>(2025);
   const b = rohlikBalanceSheets.find((item) => item.year === year)!;
   const debt = b.loans + b.leases;
   return (
-    <figure className={`${styles.figure} ${styles.balanceFigure}`} aria-labelledby="balance-title">
+    <figure
+      ref={containerRef}
+      className={`${styles.figure} ${styles.balanceFigure}`}
+      aria-labelledby="balance-title"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && selected) {
+          containerRef.current
+            ?.querySelector<HTMLButtonElement>(
+              '[aria-controls="balance-item-detail"][aria-pressed="true"]',
+            )
+            ?.focus();
+          setSelected(null);
+        }
+      }}
+    >
       <div className={styles.figureTop}>
         <div>
           <span className={styles.overline}>ROZVAHA / AUDIT IFRS</span>
@@ -82,6 +140,8 @@ export default function BalanceSheet() {
         </div>
         <div className={styles.balanceColumns}>
           <BalanceSide
+            selected={selected}
+            onSelect={setSelected}
             title="Aktiva"
             total={b.assets}
             items={[
@@ -101,6 +161,8 @@ export default function BalanceSheet() {
             ]}
           />
           <BalanceSide
+            selected={selected}
+            onSelect={setSelected}
             title="Závazky a vlastní kapitál"
             total={b.liabilities + b.equity}
             items={[
@@ -120,6 +182,35 @@ export default function BalanceSheet() {
             ]}
           />
         </div>
+      </div>
+      <div id="balance-item-detail" aria-live="polite">
+        {selected ? (
+          <div className={styles.balanceDetail}>
+            <div>
+              <span className={styles.overline}>VYSVĚTLENÍ POLOŽKY · {year}</span>
+              <h4>{selected}</h4>
+              <p>{definitions[selected]}</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Zavřít vysvětlení rozvahy"
+              onClick={() => {
+                containerRef.current
+                  ?.querySelector<HTMLButtonElement>(
+                    '[aria-controls="balance-item-detail"][aria-pressed="true"]',
+                  )
+                  ?.focus();
+                setSelected(null);
+              }}
+            >
+              ×
+            </button>
+          </div>
+        ) : (
+          <p className={styles.localNote}>
+            Vyber položku v seznamu pro vysvětlení jejího vztahu k dluhu a hotovosti.
+          </p>
+        )}
       </div>
       <figcaption className={styles.caption}>
         <span>

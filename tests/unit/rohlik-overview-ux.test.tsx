@@ -6,9 +6,9 @@ it("keeps an expense selected through all three views and exposes one shared det
   render(<FinancialOverview />);
   fireEvent.click(screen.getByRole("button", { name: /^Prodej a distribuce: 354,0/ }));
   expect(screen.getAllByText(/Náklady na doručení a prodej zahrnují/).length).toBeGreaterThan(0);
-  fireEvent.click(screen.getByRole("button", { name: "Waterfall" }));
+  fireEvent.click(screen.getByRole("button", { name: "Od tržeb k výsledku" }));
   const waterfall = screen.getByRole("group", { name: "Zobrazení výsledovky" });
-  expect(within(waterfall).getByRole("button", { name: "Waterfall" })).toHaveAttribute(
+  expect(within(waterfall).getByRole("button", { name: "Od tržeb k výsledku" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );

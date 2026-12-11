@@ -577,3 +577,12 @@
 .emptyHint p {
   margin: 0;
 }
+
+.flowTable { margin-top: 12px; font-size: 13px; }
+.flowTable summary { cursor: pointer; padding: 8px 0; }
+.flowTable table { width: 100%; border-collapse: collapse; }
+.flowTable caption { text-align: left; color: var(--color-text-secondary); margin: 8px 0; }
+.flowTable th, .flowTable td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--color-border-default); }
+.flowTable td { text-align: right; white-space: nowrap; }
+.flowTable tbody th { font-weight: 400; }
+.flowTable summary:focus-visible { outline: 2px solid var(--color-data-accent); outline-offset: 3px; }

@@ -9,7 +9,7 @@ it("switches between two views of the same income statement without duplicating 
   expect(screen.getByRole("button", { name: /^Čistá ztráta:/ })).toBeVisible();
   expect(screen.queryByText("Od tržeb k čisté ztrátě")).not.toBeInTheDocument();
   const controls = screen.getByRole("group", { name: "Zobrazení výsledovky" });
-  fireEvent.click(within(controls).getByRole("button", { name: "Waterfall" }));
+  fireEvent.click(within(controls).getByRole("button", { name: "Od tržeb k výsledku" }));
   expect(screen.getByText("Od tržeb k čisté ztrátě")).toBeVisible();
   expect(screen.queryByRole("button", { name: /^Čistá ztráta:/ })).not.toBeInTheDocument();
   fireEvent.click(within(controls).getByRole("button", { name: "Tok tržeb" }));

@@ -70,7 +70,7 @@ const messages: Record<string, string> = {
     "API účet OpenAI nemá dostupný kredit nebo narazil na limit útraty. Zkontroluj Billing a Limits na platform.openai.com; předplatné ChatGPT Plus API kredit nezahrnuje.",
   model_unavailable:
     "Zvolený model nebo webové vyhledávání není pro tento API projekt dostupné. Zkus jiný podporovaný model.",
-  unavailable: "Novější zprávy se teď nepodařilo ověřit. Zůstává archivní výběr.",
+  unavailable: "Novější zprávy se teď nepodařilo ověřit. Zůstává poslední dostupný přehled.",
 };
 export default function RohlikNews() {
   const [news, setNews] = useState<News | null>(null);
@@ -84,7 +84,6 @@ export default function RohlikNews() {
   async function load(apiKey: string) {
     setLoading(true);
     setError("");
-    setNews(null);
     try {
       const response = await fetch("/api/ai/rohlik-news", {
         method: "POST",
@@ -100,7 +99,11 @@ export default function RohlikNews() {
             : "";
         throw new Error((messages[payload.error] || messages.unavailable) + detail);
       }
-      setNews(payload as News);
+      if (payload.items?.length) setNews(payload as News);
+      else
+        setError(
+          "Nová rešerše nenašla další doložené události. Zůstává poslední dostupný přehled.",
+        );
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : messages.unavailable);
     } finally {
@@ -112,6 +115,7 @@ export default function RohlikNews() {
       <div className={styles.sectionHeading}>
         <span className={styles.overline}>ROHLÍK V ČASE</span>
         <h2 id="rohlik-news-title">Poslední události</h2>
+        <p>Datované zprávy doplňují výkazy. Nová AI rešerše je volitelná a nemění finanční data.</p>
       </div>
       <div className={styles.newsPanel}>
         <div className={styles.newsPanelTop}>

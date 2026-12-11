@@ -381,6 +381,28 @@ export default function IncomeFlowV2({
             </a>
           </span>
         </figcaption>
+        {embedded && (
+          <details className={styles.flowTable}>
+            <summary>Tok tržeb v tabulce</summary>
+            <table>
+              <caption>Rohlik Group · FY2025 · mil. EUR. Součty a mezisoučty se nesčítají.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Položka</th>
+                  <th scope="col">Hodnota</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...positions.map((p) => p.key), "income" as const].map((key) => (
+                  <tr key={key}>
+                    <th scope="row">{data[key].name}</th>
+                    <td>{money(data[key].value)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        )}
       </figure>
     </section>
   );

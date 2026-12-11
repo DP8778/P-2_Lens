@@ -317,3 +317,41 @@
     transition: none;
   }
 }
+
+/* The Rohlik explorer keeps the selected year next to its chart. */
+.revenueExplorer { padding: 22px 24px; }
+.historyToolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.historyToolbar > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.historyToolbar button { background: transparent; color: inherit; border: 1px solid var(--color-border-default); border-radius: 6px; padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer; min-height: 40px; }
+.historyToolbar button[aria-pressed="true"] { background: var(--color-text-primary); color: var(--color-bg-surface); border-color: var(--color-text-primary); }
+.historyToolbar > span { font-size: 12px; color: var(--color-text-secondary); }
+.revenueWorkspace { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; margin-top: 20px; }
+.revenueExplorer .historyChart { height: 310px; margin: 0 0 16px; }
+.revenueExplorer .historyDetail { display: block; min-height: 0; border-top: 0; border-left: 1px solid var(--color-border-default); padding: 0 0 0 24px; }
+.revenueExplorer .historyDetail > div { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; align-items: baseline; margin-bottom: 14px; }
+.revenueExplorer .historyDetail > div > span { grid-row: 2; grid-column: 1/-1; }
+.revenueExplorer .historyDetail strong { font-size: 21px; }
+.revenueExplorer .historyDetail dl { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.revenueExplorer .historyDetail dl > div { display: grid; grid-template-columns: 1fr auto; gap: 5px; }
+.revenueExplorer .historyDetail dd { margin: 0; font-size: 14px; }
+.revenueExplorer .historyDetail small { font-size: 12px; }
+.regionTrack { height: 4px; background: var(--color-bg-subtle); grid-column: 1/-1; }
+.regionTrack i { display: block; height: 100%; }
+.revenueExplorer .caption { margin-top: 12px; font-size: 12px; }
+.historyToolbar button:focus-visible { outline: 2px solid var(--color-data-accent); outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .revenueWorkspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .revenueExplorer .historyDetail { border-left: 0; border-top: 1px solid var(--color-border-default); padding: 16px 0; }
+  .revenueExplorer .historyDetail dl { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px 24px; }
+}
+@media (max-width: 600px) {
+  .revenueExplorer { padding: 16px; }
+  .revenueExplorer .historyChart { height: 250px; grid-template-columns: 32px 1fr; }
+  .revenueExplorer .columnValue { font-size: 10px; }
+  .revenueExplorer .historyBars { gap: 3px; }
+  .revenueExplorer .historyAxis { font-size: 10px; padding-right: 5px; }
+  .revenueExplorer .historyBar { width: 75%; }
+  .revenueExplorer .figureHeader { display: block; }
+  .revenueExplorer .historyDetail dl { grid-template-columns: 1fr; }
+  .historyToolbar button { min-height: 44px; }
+}

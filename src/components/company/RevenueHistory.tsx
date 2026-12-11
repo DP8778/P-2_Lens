@@ -34,7 +34,9 @@ export default function RevenueHistory({
   defaultYear,
   note,
   sources,
+  compactExplorer = false,
 }: {
+  compactExplorer?: boolean;
   title: string;
   currency: string;
   period: string;
@@ -43,86 +45,125 @@ export default function RevenueHistory({
   note: string;
   sources: ReadonlyArray<{ href: string; label: string }>;
 }) {
+  const [scope, setScope] = useState<"all" | "regions">("all");
   const [year, setYear] = useState(defaultYear);
   const selected = points.find((p) => p.year === year) ?? points[points.length - 1];
+  const shown = scope === "regions" ? points.filter((p) => p.regions) : points;
   const id = useId();
   const max = Math.ceil(Math.max(...points.map((p) => p.total)) / 500) * 500;
   return (
-    <figure className={styles.figure} aria-labelledby={`${id}-title`}>
+    <figure
+      className={`${styles.figure} ${compactExplorer ? styles.revenueExplorer : ""}`}
+      aria-labelledby={`${id}-title`}
+    >
       <header className={styles.figureHeader}>
         <h3 id={`${id}-title`}>{title}</h3>
         <span>
           mil. {currency} · {period}
         </span>
       </header>
-      <div className={styles.historyChart}>
-        <div className={styles.historyAxis} aria-hidden="true">
-          {[max, (max * 2) / 3, max / 3, 0].map((v) => (
-            <span key={v}>{Math.round(v).toLocaleString("cs-CZ")}</span>
-          ))}
-        </div>
-        <div
-          className={styles.historyBars}
-          style={{ gridTemplateColumns: `repeat(${points.length},minmax(0,1fr))` }}
-        >
-          {points.map((point) => (
+      {compactExplorer && (
+        <div className={styles.historyToolbar}>
+          <div role="group" aria-label="Rozsah historie tržeb">
+            <button type="button" aria-pressed={scope === "all"} onClick={() => setScope("all")}>
+              Celá historie
+            </button>
             <button
               type="button"
-              className={styles.historyColumn}
-              key={point.year}
-              aria-pressed={year === point.year}
-              aria-controls={`${id}-detail`}
-              aria-label={`${point.year}: ${n(point.total)} milionů ${currency}, ${point.evidence}. ${point.regions ? "Zobrazit rozdělení podle zemí." : "Rozdělení podle zemí není ověřeno."}`}
-              onClick={() => setYear(point.year)}
+              aria-pressed={scope === "regions"}
+              onClick={() => {
+                setScope("regions");
+                if (!selected.regions) setYear(defaultYear);
+              }}
             >
-              <span className={styles.columnValue}>{n(point.total)}</span>
-              <span
-                className={`${styles.historyBar} ${!point.regions ? styles.unsegmented : ""}`}
-                style={{ height: `calc((100% - 60px) * ${point.total / max})` }}
-              >
-                {point.regions?.map((r, i) => (
-                  <i
-                    key={r.label}
-                    style={{
-                      height: `${(r.amount / point.total) * 100}%`,
-                      background: colorForRegion(r.label, i),
-                    }}
-                  />
-                ))}
-              </span>
-              <span className={styles.columnYear}>{point.year}</span>
+              Roky s rozpadem zemí
             </button>
-          ))}
+          </div>
+          <span>Vyber rok pro detail · šrafování = bez rozpadu zemí</span>
         </div>
-      </div>
-      <div className={styles.historyDetail} id={`${id}-detail`} aria-live="polite">
-        <div>
-          <strong>{selected.year}</strong>
-          <span>{selected.evidence}</span>
-          <b>
-            {n(selected.total)} mil. {currency}
-          </b>
-        </div>
-        {selected.regions ? (
-          <dl>
-            {selected.regions.map((r, i) => (
-              <div key={r.label}>
-                <dt>
-                  <i style={{ background: colorForRegion(r.label, i) }} />
-                  {r.label}
-                </dt>
-                <dd>
-                  {n(r.amount)} <small>{n((r.amount / selected.total) * 100)} %</small>
-                </dd>
-              </div>
+      )}
+      <div className={compactExplorer ? styles.revenueWorkspace : undefined}>
+        <div className={styles.historyChart}>
+          <div className={styles.historyAxis} aria-hidden="true">
+            {[max, (max * 2) / 3, max / 3, 0].map((v) => (
+              <span key={v}>{Math.round(v).toLocaleString("cs-CZ")}</span>
             ))}
-          </dl>
-        ) : (
-          <p>
-            Pro tento rok je doložena celková výše tržeb. Rozdělení podle zemí není v použitém
-            zdroji ověřeno.
-          </p>
-        )}
+          </div>
+          <div
+            className={styles.historyBars}
+            style={{ gridTemplateColumns: `repeat(${shown.length},minmax(0,1fr))` }}
+          >
+            {shown.map((point) => (
+              <button
+                type="button"
+                className={styles.historyColumn}
+                key={point.year}
+                aria-pressed={year === point.year}
+                aria-controls={`${id}-detail`}
+                aria-label={`${point.year}: ${n(point.total)} milionů ${currency}, ${point.evidence}. ${point.regions ? "Zobrazit rozdělení podle zemí." : "Rozdělení podle zemí není ověřeno."}`}
+                onClick={() => setYear(point.year)}
+              >
+                <span className={styles.columnValue}>{n(point.total)}</span>
+                <span
+                  className={`${styles.historyBar} ${!point.regions ? styles.unsegmented : ""}`}
+                  style={{ height: `calc((100% - 60px) * ${point.total / max})` }}
+                >
+                  {point.regions?.map((r, i) => (
+                    <i
+                      key={r.label}
+                      style={{
+                        height: `${(r.amount / point.total) * 100}%`,
+                        background: colorForRegion(r.label, i),
+                      }}
+                    />
+                  ))}
+                </span>
+                <span className={styles.columnYear}>{point.year}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className={styles.historyDetail} id={`${id}-detail`} aria-live="polite">
+          <div>
+            <strong>{selected.year}</strong>
+            <span>
+              {selected.evidence} · účetní rok {selected.year}
+            </span>
+            <b>
+              {n(selected.total)} mil. {currency}
+            </b>
+          </div>
+          {selected.regions ? (
+            <dl>
+              {selected.regions.map((r, i) => (
+                <div key={r.label}>
+                  <dt>
+                    <i style={{ background: colorForRegion(r.label, i) }} />
+                    {r.label}
+                  </dt>
+                  <dd>
+                    {n(r.amount)} <small>{n((r.amount / selected.total) * 100)} %</small>
+                  </dd>
+                  {compactExplorer && (
+                    <div className={styles.regionTrack} aria-hidden="true">
+                      <i
+                        style={{
+                          width: `${(r.amount / selected.total) * 100}%`,
+                          background: colorForRegion(r.label, i),
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p>
+              Pro tento rok je doložena celková výše tržeb. Rozdělení podle zemí není v použitém
+              zdroji ověřeno.
+            </p>
+          )}
+        </div>
       </div>
       <figcaption className={styles.caption}>
         <span>{note}</span>

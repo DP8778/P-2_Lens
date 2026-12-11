@@ -55,7 +55,7 @@ export default function ValuationHistory() {
                 x="956"
                 y={y(tick) + 4}
                 fill="var(--color-text-muted)"
-                fontSize="12"
+                fontSize="16"
                 textAnchor="end"
               >
                 {formatted(tick)}
@@ -86,6 +86,7 @@ export default function ValuationHistory() {
             stroke="var(--color-data-accent)"
             strokeWidth="2.3"
             strokeLinejoin="round"
+            strokeDasharray="6 5"
             aria-hidden="true"
           />
           {observations.map((point, index) => (
@@ -131,7 +132,7 @@ export default function ValuationHistory() {
                 y="241"
                 textAnchor="middle"
                 fill="var(--color-text-secondary)"
-                fontSize="13"
+                fontSize="18"
               >
                 {point.label}
               </text>
@@ -148,6 +149,33 @@ export default function ValuationHistory() {
           Doklad ocenění ↗
         </a>
       </figcaption>
+      <details className={styles.compactDetails}>
+        <summary>Všechna ocenění a jejich zdroje</summary>
+        <div className={styles.valuationEvents}>
+          {observations.map((point, index) => (
+            <div key={point.date}>
+              <button
+                type="button"
+                aria-pressed={selected === index}
+                onClick={() => setSelected(index)}
+              >
+                <span>
+                  {point.label} · {point.basis}
+                </span>
+                <strong>{formatted(point.billionEur)} mld. EUR</strong>
+              </button>
+              <a
+                href={point.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Zdroj ocenění ${point.label}`}
+              >
+                Zdroj ↗
+              </a>
+            </div>
+          ))}
+        </div>
+      </details>
       <p className={styles.valuationChartNote}>
         Čtverec označuje investiční kolo, kruhy externí odhady. Vzdálenost bodů odpovídá času;
         spojnice jen naznačuje směr mezi zveřejněnými údaji, nikoli známou tržní cenu mezi nimi.

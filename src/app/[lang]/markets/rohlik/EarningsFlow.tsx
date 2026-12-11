@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { rohlikIncomeStatement2025, rohlikCostDetails2025 } from "@/lib/finance/rohlik-research";
+import { rohlikComparison } from "@/lib/finance/rohlik-comparison";
 import type { Key } from "./IncomeFlowV2";
 import styles from "./page.module.css";
 const decimal = (n: number, digits = 1) =>
@@ -27,8 +28,10 @@ export default function EarningsFlow({
   embedded = false,
   selected,
   onSelect,
+  unit = "millions",
 }: {
   embedded?: boolean;
+  unit?: "millions" | "hundred";
   selected?: Key | null;
   onSelect?: (key: Key | null) => void;
 }) {
@@ -120,11 +123,14 @@ export default function EarningsFlow({
   const y = (value: number) => plot.y + ((plot.max - value) / (plot.max - plot.min)) * plot.height;
   const step = plot.width / steps.length;
   const barWidth = 48;
+  const amount = (value: number) =>
+    unit === "hundred" ? rohlikComparison.perHundred(value) : value;
+  const unitLabel = unit === "hundred" ? "EUR na 100 EUR tržeb" : "mil. EUR";
   const ticks = [1000, 750, 500, 250, 0, -100];
   return (
     <section
       className={embedded ? styles.embeddedWaterfall : styles.moneyFlow}
-      id="tok-penez"
+      id={embedded ? undefined : "tok-penez"}
       aria-labelledby="money-flow-title"
     >
       <figure className={`${styles.figure} ${styles.waterfallFigure}`}>
@@ -133,8 +139,14 @@ export default function EarningsFlow({
             <span className={styles.overline}>VÝSLEDOVKA · AUDIT IFRS</span>
             <h3 id="money-flow-title">Od tržeb k čisté ztrátě</h3>
           </div>
-          <span>mil. EUR · k 30. 4. 2025</span>
+          <span>{unitLabel} · FY2025</span>
         </div>
+        {unit === "hundred" && (
+          <p className={styles.localNote}>
+            Přepočet celé skupiny na 100 € tržeb, nikoli marže jednoho nákupu. Detail položky uvádí
+            původní částku v mil. EUR.
+          </p>
+        )}
         <p className={styles.flowIntro}>
           Hrubý zisk zatím nepokrývá distribuci, správu a další náklady. Vyber nákladovou položku v
           grafu nebo pod ním a prohlédni si její složení.
@@ -167,7 +179,9 @@ export default function EarningsFlow({
                   className={tick === 0 ? styles.zeroLine : styles.chartGrid}
                 />
                 <text x={plot.x - 12} y={y(tick) + 4} textAnchor="end" className={styles.axisLabel}>
-                  {tick < 0 ? `−${Math.abs(tick)}` : tick.toLocaleString("cs-CZ")}
+                  {tick < 0
+                    ? `−${decimal(Math.abs(amount(tick)), unit === "hundred" ? 1 : 0)}`
+                    : decimal(amount(tick), unit === "hundred" ? 1 : 0)}
                 </text>
               </g>
             ))}
@@ -191,7 +205,7 @@ export default function EarningsFlow({
                     : item.amount < 0
                       ? styles.waterfallCost
                       : styles.waterfallGain;
-              const displayValue = `${item.amount < 0 ? "−" : item.kind === "change" ? "+" : ""}${decimal(Math.abs(item.amount), 1)}`;
+              const displayValue = `${item.amount < 0 ? "−" : item.kind === "change" ? "+" : ""}${decimal(Math.abs(amount(item.amount)), unit === "hundred" ? 2 : 1)}`;
               const valueY =
                 height > 28 && item.kind === "change" ? barY + height / 2 + 4 : barY - 8;
               const valueClass =
@@ -227,7 +241,7 @@ export default function EarningsFlow({
                   data-metric-id={actionable ? target : undefined}
                   aria-label={
                     actionable
-                      ? `${item.label}: ${displayValue} mil. EUR. Zobrazit detail`
+                      ? `${item.label}: ${displayValue} ${unitLabel}. Zobrazit detail`
                       : undefined
                   }
                   aria-pressed={
@@ -299,6 +313,38 @@ export default function EarningsFlow({
           </span>
           <span>{source(rohlikIncomeStatement2025.source, "Auditovaná výsledovka · s. 18")}</span>
         </figcaption>
+        <details className={styles.compactDetails}>
+          <summary>Výsledovka v tabulce</summary>
+          <div className={styles.tableScroll}>
+            <table>
+              <caption>
+                Rohlik Group · FY2025 · {unitLabel}. Mezisoučty se nepřičítají k nákladům.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Položka</th>
+                  <th scope="col">Hodnota</th>
+                  <th scope="col">Typ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {steps.map((item) => (
+                  <tr key={item.label}>
+                    <th scope="row">{item.label}</th>
+                    <td>{decimal(amount(item.amount), unit === "hundred" ? 2 : 1)}</td>
+                    <td>
+                      {item.kind === "change"
+                        ? "Příspěvek k výsledku"
+                        : item.kind === "subtotal"
+                          ? "Mezisoučet"
+                          : "Celek"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       </figure>
       {!embedded && (
         <div className={styles.costSection}>

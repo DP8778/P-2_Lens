@@ -1200,6 +1200,28 @@
   gap: 20px;
   margin: 0 0 8px;
 }
+.chartChooser { border-top: 1px solid var(--color-border-default); padding: 28px 0 20px; display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 1.8fr); gap: 30px; }
+.chooserIntro > span, .selectionSummary > div > span { color: var(--color-text-secondary); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+.chooserIntro h2 { font-family: var(--font-rohlik-serif), Georgia, serif; font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; line-height: 1.12; margin: 10px 0 8px; }
+.chooserIntro p { max-width: 290px; color: var(--color-text-secondary); font-size: 14px; line-height: 1.5; margin: 0; }
+.chooserOptions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.chooserOptions button { min-width: 0; text-align: left; cursor: pointer; border: 1px solid var(--color-border-default); background: transparent; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: background .15s, border-color .15s; }
+.chooserOptions button > span { width: 100%; display: flex; justify-content: space-between; color: var(--color-text-secondary); font-size: 11px; }
+.chooserOptions button strong { font-size: 15px; font-weight: 600; }
+.chooserOptions button small { color: var(--color-text-secondary); font-size: 12px; line-height: 1.45; }
+.chooserOptions button[aria-pressed="true"] { background: #19191b; border-color: #19191b; color: white; }
+.chooserOptions button[aria-pressed="true"] :is(span,small) { color: #d3d3d8; }
+.chooserOptions button:focus-visible, .selectionActions button:focus-visible { outline: 2px solid var(--color-data-accent); outline-offset: 3px; }
+.selectionHint { border-top: 1px solid var(--color-border-default); margin: 12px 0 0; padding: 16px 0; color: var(--color-text-secondary); font-size: 14px; }
+.selectionSummary { margin-top: 18px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--color-bg-subtle); border-left: 3px solid var(--color-data-accent); border-radius: 3px 12px 12px 3px; }
+.selectionSummary h2 { margin: 7px 0 5px; font-size: 19px; font-weight: 600; }
+.selectionSummary p { max-width: 650px; margin: 0; color: var(--color-text-secondary); font-size: 14px; line-height: 1.5; }
+.selectionActions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.selectionActions strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.selectionActions button { background: transparent; border: 0; cursor: pointer; color: var(--color-data-accent); font-size: 14px; }
+.selectionActions button:last-child { color: var(--color-text-secondary); font-size: 24px; }
+@media (max-width: 900px) { .chartChooser { grid-template-columns: 1fr; gap: 18px; } .chooserIntro p { max-width: none; } }
+@media (max-width: 600px) { .chooserOptions { grid-template-columns: 1fr; } .chooserOptions button { padding: 12px 15px; display: grid; grid-template-columns: 30px 1fr; gap: 3px 10px; } .chooserOptions button > span { grid-row: span 2; } .chooserOptions button > span span { display: none; } .selectionSummary { align-items: flex-start; flex-direction: column; padding: 18px; } .selectionActions { flex-wrap: wrap; } }
 .overviewHeader {
   align-items: stretch;
   gap: clamp(24px, 4vw, 76px);
@@ -1888,4 +1910,102 @@
   .comparisonResult {
     flex-wrap: wrap;
   }
+}
+
+/* Whole-page research layout: editorial headings, local exploration, evidence nearby. */
+.page[data-company="rohlik"] { --section-gap: 36px; }
+.page[data-company="rohlik"] > .section { margin-top: var(--section-gap); }
+.page[data-company="rohlik"] .sectionHeading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); column-gap: 32px; align-items: end; padding-top: 20px; margin-bottom: 16px; }
+.page[data-company="rohlik"] .sectionHeading > .overline { grid-column: 1/-1; margin-bottom: 6px; }
+.page[data-company="rohlik"] .sectionHeading h2 { font-size: clamp(28px, 2.5vw, 38px); margin: 0; }
+.page[data-company="rohlik"] .sectionHeading p { font-size: 14px; line-height: 1.5; max-width: 540px; }
+.page[data-company="rohlik"] :is(button, summary, a):focus-visible { outline: 2px solid var(--color-data-accent); outline-offset: 3px; }
+.localNote { margin: 7px 0 12px; color: var(--color-text-secondary); font-size: 12px; line-height: 1.5; }
+.page[data-company="rohlik"] .balanceMetrics { margin: 12px 0; padding: 14px 0; border-bottom: 1px solid var(--color-border-default); }
+.page[data-company="rohlik"] .balanceMetrics strong { font-size: 24px; }
+.balanceSide dl { gap: 0; }
+.balanceSide dl > div { align-items: center; min-height: 40px; border-bottom: 1px solid var(--color-bg-subtle); gap: 8px; }
+.balanceSide dt { align-items: center; min-width: 0; }
+.balanceSide dt button { text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 8px 0; cursor: pointer; }
+.balanceSide dt button > span { color: var(--color-text-muted); }
+.balanceSide dt button[aria-pressed="true"] { color: var(--color-data-accent); text-decoration: underline; text-underline-offset: 4px; }
+.balanceSide dd { flex-shrink: 0; }
+.balanceDetail { display: flex; justify-content: space-between; gap: 16px; border-left: 3px solid var(--color-data-accent); background: var(--color-accent-soft); padding: 14px 16px; margin: 12px 0; }
+.balanceDetail h4 { margin: 5px 0; font-size: 16px; }
+.balanceDetail p { margin: 0; max-width: 85ch; font-size: 14px; line-height: 1.55; }
+.balanceDetail > button { border: 0; background: transparent; color: inherit; font-size: 24px; min-width: 44px; height: 44px; cursor: pointer; }
+.ownershipWorkspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 16px; align-items: start; }
+.ownershipWorkspace .ownerLayout { display: grid; grid-template-columns: 1fr; margin-top: 0; gap: 12px; }
+.ownershipWorkspace .valuationPanel { padding: 22px; min-width: 0; }
+.ownershipWorkspace .valuationTop { gap: 20px; }
+.ownershipWorkspace .valuationTop strong { font-size: clamp(24px, 2.5vw, 36px); }
+.ownershipWorkspace .valuationTop p { font-size: 12px; }
+.ownershipWorkspace .valuationRound { padding-left: 20px; }
+.ownershipWorkspace .valuationChartHead { display: block; }
+.ownershipWorkspace .valuationChartHead h3 { margin-bottom: 8px; }
+.ownershipWorkspace .valuationPlot { min-width: 0; height: auto; }
+.ownershipWorkspace .valuationFoot { display: block; }
+.ownershipWorkspace .valuationFoot > div { margin-top: 10px; }
+.ownershipWorkspace .valuationMetrics { gap: 0; }
+.ownershipWorkspace .valuationMetrics > div { padding: 0 12px; min-width: 0; }
+.ownershipWorkspace .valuationMetrics > div:first-child { padding-left: 0; }
+.page[data-company="rohlik"] .valuationMetrics > div:nth-child(2) dd { color: var(--color-text-primary); font-size: 18px; }
+.ownershipWorkspace .ownerRows { gap: 10px; }
+.ownershipWorkspace .ownerTrack { height: 5px; }
+.ownershipWorkspace .ownerSide { padding: 18px 22px; }
+.ownershipWorkspace .ownerSide > strong { font-size: 26px; margin: 8px 0; }
+.valuationEvents { display: grid; margin-top: 10px; }
+.valuationEvents > div { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid var(--color-border-default); }
+.valuationEvents button { display: flex; flex: 1; justify-content: space-between; gap: 10px; text-align: left; padding: 12px 0; border: 0; background: none; font: inherit; font-size: 13px; color: inherit; cursor: pointer; }
+.valuationEvents button[aria-pressed="true"] { color: var(--color-data-accent); }
+.valuationEvents a { font-size: 12px; white-space: nowrap; }
+.businessMatrix { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 12px; padding: 0 22px; }
+.businessLabels, .businessMatrix article { display: grid; grid-template-columns: .65fr 1fr 1fr; gap: 28px; padding: 18px 0; }
+.businessLabels { font-size: 11px; color: var(--color-text-secondary); letter-spacing: .06em; padding-bottom: 12px; }
+.businessMatrix article { border-top: 1px solid var(--color-border-default); }
+.businessMatrix h3 { margin: 0; font-size: 24px; }
+.businessMatrix p { margin: 0; font-size: 14px; line-height: 1.6; }
+.businessMatrix article > div > p { color: var(--color-text-secondary); }
+.businessMatrix details { margin-top: 10px; font-size: 13px; }
+.businessMatrix summary { cursor: pointer; }
+.businessMatrix details p { margin: 10px 0; }
+.businessMatrix a { color: var(--color-data-accent); text-underline-offset: 3px; }
+.mobileLabel { display: none; }
+.businessConclusion { margin: 14px 0 0; font-size: 14px; line-height: 1.6; max-width: 95ch; }
+.newsList { display: block; }
+.newsItem { display: grid; grid-template-columns: 150px minmax(180px, .8fr) minmax(240px, 1.2fr); gap: 10px 24px; border-right: 0; border-bottom: 1px solid var(--color-border-default); margin-right: 0; padding: 18px 0; }
+.newsItem h3 { margin: 0; font-size: 23px; }
+.newsItem p { margin: 0; font-size: 14px; }
+.newsSources { grid-column: 3; }
+.newsItem time { color: var(--color-text-secondary); font-weight: 400; line-height: 1.5; }
+.page .caption { font-size: 12px; line-height: 1.6; gap: 16px; }
+@media (max-width: 1400px) {
+  .ownershipWorkspace { grid-template-columns: 1fr; }
+  .ownershipWorkspace .ownerLayout { grid-template-columns: 1.4fr 1fr; }
+  .ownershipWorkspace .valuationPlot { max-height: 260px; }
+}
+@media (max-width: 760px) {
+  .page[data-company="rohlik"] .sectionHeading { grid-template-columns: 1fr; gap: 8px; }
+  .ownershipWorkspace .ownerLayout { grid-template-columns: 1fr; }
+  .businessLabels { display: none; }
+  .businessMatrix article { grid-template-columns: 1fr; gap: 10px; }
+  .businessMatrix article:first-of-type { border-top: 0; }
+  .mobileLabel { display: block; font-size: 11px; color: var(--color-text-secondary); margin-bottom: 3px; }
+  .newsItem { grid-template-columns: 1fr; gap: 8px; }
+  .newsSources { grid-column: auto; }
+  .ownershipWorkspace .valuationTop { grid-template-columns: 1fr; }
+  .ownershipWorkspace .valuationRound { border-left: 0; border-top: 1px solid var(--color-border-default); padding: 14px 0 0; }
+  .valuationEvents button { flex-direction: column; }
+  .page[data-company="rohlik"] .balanceSide h4 { flex-wrap: wrap; gap: 6px; }
+  .page[data-company="rohlik"] .balanceSide dt button { min-height: 44px; }
+  .page[data-company="rohlik"] .debtRow { grid-template-columns: 48px minmax(0, 1fr) 80px; gap: 8px; }
+  .debtRow > small { grid-column: 2/-1; }
+}
+
+@media (max-width: 760px) {
+  .ownershipWorkspace .valuationPlot { min-width: 580px; }
+  .ownershipWorkspace .valuationMetrics { grid-template-columns: 1fr; gap: 12px; }
+  .ownershipWorkspace .valuationMetrics > div { padding: 0 0 12px; border-left: 0; border-bottom: 1px solid var(--color-border-default); }
+  .page .newsOwnModel input { max-width: 100%; width: 100%; }
+  .page .newsOwnModel label { width: 100%; }
 }
