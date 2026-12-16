@@ -318,7 +318,6 @@ export function RohlikResearch({ lang }: { lang: string }) {
       <section className={styles.section} id="dluh" aria-labelledby="debt-title">
         <div className={styles.sectionHeading}>
           <h2 id="debt-title">Rozvaha a dluh</h2>
-          <p>Co skupina vlastní, čím to financuje a kolik dluhu zbývá po odečtení hotovosti.</p>
         </div>
         <div className={styles.financingCard}>
           <BalanceSheet />

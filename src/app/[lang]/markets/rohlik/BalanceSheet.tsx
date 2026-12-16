@@ -184,7 +184,7 @@ export default function BalanceSheet() {
         </div>
       </div>
       <div id="balance-item-detail" aria-live="polite">
-        {selected ? (
+        {selected && (
           <div className={styles.balanceDetail}>
             <div>
               <h4>{selected}</h4>
@@ -205,17 +205,9 @@ export default function BalanceSheet() {
               ×
             </button>
           </div>
-        ) : (
-          <p className={styles.localNote}>
-            Vyber položku v seznamu pro vysvětlení jejího vztahu k dluhu a hotovosti.
-          </p>
         )}
       </div>
-      <figcaption className={styles.caption}>
-        <span>
-          Aktiva = závazky + vlastní kapitál. Vlastní kapitál není dluh. Celkové závazky zahrnují i
-          dodavatele a daně.
-        </span>
+      <figcaption className={`${styles.caption} ${styles.balanceSource}`}>
         <a
           className={styles.sourceLink}
           href={`${rohlikSources.annual2025}#page=19`}

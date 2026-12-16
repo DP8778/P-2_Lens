@@ -1566,6 +1566,7 @@
   background: var(--color-bg-surface);
   box-shadow: 0 3px 12px #24231f05;
 }
+.balanceSource { justify-content: flex-end; }
 .page[data-company="rohlik"] .financingCard > .figure {
   margin: 0;
   padding: clamp(18px, 1.8vw, 26px);
