@@ -2,21 +2,40 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import FinancialOverview from "@/app/[lang]/markets/rohlik/FinancialOverview";
 import DebtMaturity from "@/app/[lang]/markets/rohlik/DebtMaturity";
 import { rohlikMaturities2025, rohlikAudited } from "@/lib/finance/rohlik-research";
+const chartLabels = {
+  flow: "Tok tržeb",
+  waterfall: "Od tržeb k výsledku",
+  comparison: "Výnosy a náklady",
+} as const;
+function chooseChart(view: keyof typeof chartLabels) {
+  fireEvent.click(screen.getByRole("button", { name: /Typ grafu/ }));
+  fireEvent.click(screen.getByRole("menuitemradio", { name: chartLabels[view] }));
+}
 
 it("switches between two views of the same income statement without duplicating charts", () => {
   render(<FinancialOverview />);
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   expect(screen.getByRole("button", { name: /^Čistá ztráta:/ })).toBeVisible();
   expect(screen.queryByText("Od tržeb k čisté ztrátě")).not.toBeInTheDocument();
-  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
-    target: { value: "waterfall" },
-  });
+  chooseChart("waterfall");
   expect(screen.getByText("Od tržeb k čisté ztrátě")).toBeVisible();
   expect(screen.queryByRole("button", { name: /^Čistá ztráta:/ })).not.toBeInTheDocument();
-  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
-    target: { value: "flow" },
-  });
+  chooseChart("flow");
   expect(screen.getByRole("button", { name: /^Čistá ztráta:/ })).toBeVisible();
+});
+
+it("keeps the styled chart menu keyboard operable", () => {
+  render(<FinancialOverview />);
+  const trigger = screen.getByRole("button", { name: /Typ grafu/ });
+  fireEvent.keyDown(trigger, { key: "ArrowDown" });
+  const options = screen.getAllByRole("menuitemradio");
+  expect(options).toHaveLength(3);
+  options[0].focus();
+  fireEvent.keyDown(options[0], { key: "ArrowDown" });
+  expect(options[1]).toHaveFocus();
+  fireEvent.keyDown(options[1], { key: "Escape" });
+  expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  expect(trigger).toHaveFocus();
 });
 
 it("adds trade payables only when explicitly selected", () => {

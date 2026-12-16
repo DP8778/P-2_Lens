@@ -7,6 +7,15 @@ import {
   rohlikRevenueBreakdown2025,
   rohlikRevenueRegions2024,
 } from "@/lib/finance/rohlik-research";
+const chartLabels = {
+  flow: "Tok tržeb",
+  waterfall: "Od tržeb k výsledku",
+  comparison: "Výnosy a náklady",
+} as const;
+function chooseChart(view: keyof typeof chartLabels) {
+  fireEvent.click(screen.getByRole("button", { name: /Typ grafu/ }));
+  fireEvent.click(screen.getByRole("menuitemradio", { name: chartLabels[view] }));
+}
 
 it("distinguishes missing geography and focuses on years with a documented breakdown", () => {
   render(
@@ -57,15 +66,11 @@ it("retains balance-sheet context across dates and restores focus on Escape", ()
 
 it("retains normalized units and the selected expense between waterfall and comparison", () => {
   render(<FinancialOverview />);
-  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
-    target: { value: "waterfall" },
-  });
+  chooseChart("waterfall");
   fireEvent.click(screen.getByRole("button", { name: "Na 100 € tržeb" }));
   const distribution = screen.getByRole("button", { name: /^Prodej a distribuce: −31,77/ });
   fireEvent.click(distribution);
-  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
-    target: { value: "comparison" },
-  });
+  chooseChart("comparison");
   expect(screen.getByRole("button", { name: "Na 100 € tržeb" })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -87,11 +92,11 @@ it("starts with a readable comparison on mobile but honors an explicit chart cho
   }));
   try {
     render(<FinancialOverview />);
-    expect(screen.getByRole("combobox", { name: "Typ grafu" })).toHaveValue("comparison");
-    fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
-      target: { value: "flow" },
-    });
-    expect(screen.getByRole("combobox", { name: "Typ grafu" })).toHaveValue("flow");
+    expect(screen.getByRole("button", { name: /Typ grafu/ })).toHaveTextContent(
+      chartLabels.comparison,
+    );
+    chooseChart("flow");
+    expect(screen.getByRole("button", { name: /Typ grafu/ })).toHaveTextContent(chartLabels.flow);
   } finally {
     window.matchMedia = original;
   }

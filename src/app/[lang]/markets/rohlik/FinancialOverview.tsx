@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { rohlikAudited } from "@/lib/finance/rohlik-research";
 import IncomeFlow, { incomeFlowItems, type Key } from "./IncomeFlowV2";
 import IncomeFlowDetail from "./IncomeFlowDetail";
@@ -17,22 +17,52 @@ const subscribeToViewport = (notify: () => void) => {
 };
 const mobileSnapshot = () => window.matchMedia(mobileQuery).matches;
 const serverSnapshot = () => false;
+const chartViews = [
+  { value: "flow", label: "Tok tržeb" },
+  { value: "waterfall", label: "Od tržeb k výsledku" },
+  { value: "comparison", label: "Výnosy a náklady" },
+] as const;
+type ChartView = (typeof chartViews)[number]["value"];
 
 export default function FinancialOverview() {
   const isMobile = useSyncExternalStore(subscribeToViewport, mobileSnapshot, serverSnapshot);
-  const [chosenView, setView] = useState<"flow" | "waterfall" | "comparison" | null>(null);
+  const [chosenView, setView] = useState<ChartView | null>(null);
   const view = chosenView ?? (isMobile ? "comparison" : "flow");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const viewButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [menuOpen]);
+  const focusOption = (index: number) => {
+    menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]')[index]?.focus();
+  };
+  const openMenu = () => {
+    setMenuOpen(true);
+    requestAnimationFrame(() =>
+      focusOption(chartViews.findIndex((option) => option.value === view)),
+    );
+  };
+  const chooseView = (nextView: ChartView) => {
+    setView(nextView);
+    setMenuOpen(false);
+    viewButtonRef.current?.focus();
+  };
   const [unit, setUnit] = useState<"millions" | "hundred">("millions");
   const [selected, setSelected] = useState<Key | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const viewSelectRef = useRef<HTMLSelectElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
   const item = selected ? incomeFlowItems[selected] : null;
   const closeDetail = () => {
     (
       sectionRef.current?.querySelector<HTMLElement>(`[data-metric-id="${selected}"]`) ??
-      viewSelectRef.current
+      viewButtonRef.current
     )?.focus();
     setSelected(null);
     setDetailOpen(false);
@@ -93,19 +123,71 @@ export default function FinancialOverview() {
         </div>
       </header>
       <div className={styles.chartToolbar}>
-        <label className={styles.chartTypeControl}>
-          <span>Typ grafu</span>
-          <select
-            ref={viewSelectRef}
-            value={view}
-            aria-controls="financial-view"
-            onChange={(event) => setView(event.target.value as "flow" | "waterfall" | "comparison")}
+        <div className={styles.chartTypeControl} ref={menuRef}>
+          <span id="chart-type-label">Typ grafu</span>
+          <button
+            ref={viewButtonRef}
+            className={styles.chartTypeTrigger}
+            type="button"
+            aria-labelledby="chart-type-label chart-type-value"
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            aria-controls="chart-type-menu"
+            onClick={() => (menuOpen ? setMenuOpen(false) : openMenu())}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                openMenu();
+              }
+            }}
           >
-            <option value="flow">Tok tržeb</option>
-            <option value="waterfall">Od tržeb k výsledku</option>
-            <option value="comparison">Výnosy a náklady</option>
-          </select>
-        </label>
+            <span id="chart-type-value">
+              {chartViews.find((option) => option.value === view)?.label}
+            </span>
+            <span className={styles.chartChevron} aria-hidden="true" />
+          </button>
+          {menuOpen && (
+            <div
+              className={styles.chartTypeMenu}
+              id="chart-type-menu"
+              role="menu"
+              aria-labelledby="chart-type-label"
+              onKeyDown={(event) => {
+                const index = Array.from(
+                  menuRef.current?.querySelectorAll('[role="menuitemradio"]') ?? [],
+                ).indexOf(document.activeElement as Element);
+                if (event.key === "Escape") {
+                  event.stopPropagation();
+                  setMenuOpen(false);
+                  viewButtonRef.current?.focus();
+                } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  focusOption((index + (event.key === "ArrowDown" ? 1 : 2)) % chartViews.length);
+                } else if (event.key === "Home" || event.key === "End") {
+                  event.preventDefault();
+                  focusOption(event.key === "Home" ? 0 : chartViews.length - 1);
+                } else if (event.key === "Tab") {
+                  setMenuOpen(false);
+                }
+              }}
+            >
+              {chartViews.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={view === option.value}
+                  onClick={() => chooseView(option.value)}
+                >
+                  <span>{option.label}</span>
+                  <span className={styles.chartOptionCheck} aria-hidden="true">
+                    ✓
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {view !== "flow" && (
           <div className={styles.unitToolbar} role="group" aria-label="Jednotka srovnání">
             <button
