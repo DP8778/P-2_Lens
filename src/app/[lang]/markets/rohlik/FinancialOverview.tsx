@@ -74,7 +74,7 @@ export default function FinancialOverview() {
       detailRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }),
     );
   };
-  const [previous, current] = rohlikAudited;
+  const current = rohlikAudited[1];
   const percent = (value: number) =>
     `${new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value)} %`;
   return (
@@ -100,24 +100,21 @@ export default function FinancialOverview() {
         </div>
         <div className={styles.overviewFacts} aria-label="Hospodaření za účetní rok 2025 v kostce">
           <div className={styles.overviewFactsTop}>
-            <span>FY2025 · AUDITOVANÁ DATA</span>
-            <span>1. 5. 2024 – 30. 4. 2025 · mil. EUR</span>
+            <span>FY2025 · AUDIT IFRS</span>
+            <span>1. 5. 2024 – 30. 4. 2025</span>
           </div>
           <dl className={styles.overviewFactGrid}>
-            <div className={styles.overviewFactGrowth}>
-              <dt>Růst tržeb</dt>
-              <dd>+{percent((current.revenue / previous.revenue - 1) * 100)}</dd>
-              <small>proti roku 2024</small>
+            <div className={styles.overviewFactRevenue}>
+              <dt>Tržby</dt>
+              <dd>{flowMoney(current.revenue)}</dd>
             </div>
             <div className={styles.overviewFactMargin}>
               <dt>Hrubá marže</dt>
               <dd>{percent((current.grossProfit / current.revenue) * 100)}</dd>
-              <small>po nákladech na zboží</small>
             </div>
             <div className={styles.overviewFactLoss}>
-              <dt>Čistá marže</dt>
-              <dd>{percent((current.netLoss / current.revenue) * 100)}</dd>
-              <small>po všech nákladech</small>
+              <dt>Čistá ztráta</dt>
+              <dd>{flowMoney(current.netLoss)}</dd>
             </div>
           </dl>
         </div>
