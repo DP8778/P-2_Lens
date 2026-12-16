@@ -4,7 +4,7 @@
 }
 :global([data-company="rohlik"]) .figure { border-radius: 12px; }
 :global([data-company="rohlik"]) .unsegmented {
-  background: repeating-linear-gradient(45deg, var(--research-neutral-3) 0 6px, var(--research-neutral-4) 6px 8px);
+  background: var(--research-asset-2);
 }
 :global([data-company="rohlik"]) .historyColumn[aria-pressed="true"] .historyBar { outline-color: var(--color-data-accent); }
 
@@ -355,3 +355,7 @@
   .revenueExplorer .historyDetail dl { grid-template-columns: 1fr; }
   .historyToolbar button { min-height: 44px; }
 }
+
+.revenueWorkspace.revenueFullWidth { grid-template-columns: minmax(0, 1fr); }
+.revenueExplorer .historyDetail > div { grid-template-columns: 1fr; }
+.revenueExplorer .historyDetail strong { font-family: inherit; font-size: 14px; font-weight: 600; }

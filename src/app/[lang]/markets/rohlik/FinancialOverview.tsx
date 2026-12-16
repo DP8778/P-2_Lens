@@ -26,14 +26,13 @@ export default function FinancialOverview() {
   const [selected, setSelected] = useState<Key | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const viewSelectRef = useRef<HTMLSelectElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
   const item = selected ? incomeFlowItems[selected] : null;
   const closeDetail = () => {
     (
       sectionRef.current?.querySelector<HTMLElement>(`[data-metric-id="${selected}"]`) ??
-      sectionRef.current?.querySelector<HTMLElement>(
-        '[aria-controls="financial-view"][aria-pressed="true"]',
-      )
+      viewSelectRef.current
     )?.focus();
     setSelected(null);
     setDetailOpen(false);
@@ -93,55 +92,39 @@ export default function FinancialOverview() {
           </dl>
         </div>
       </header>
-      <div className={styles.chartChooser}>
-        <div className={styles.chooserIntro}>
-          <span>VÝSLEDOVKA / 2025</span>
-          <h2>Jeden výsledek, tři pohledy.</h2>
-          <p>Vyber si, co chceš zjistit. Položku můžeš prozkoumat v každém zobrazení.</p>
-        </div>
-        <div className={styles.chooserOptions} role="group" aria-label="Zobrazení výsledovky">
-          {(
-            [
-              ["flow", "01", "Tok tržeb", "Odkud tržby přicházejí a kam se rozdělují"],
-              ["waterfall", "02", "Od tržeb k výsledku", "Jak jednotlivé náklady mění výsledek"],
-              ["comparison", "03", "Výnosy a náklady", "Jak velký je rozdíl mezi výnosy a náklady"],
-            ] as const
-          ).map(([id, number, title, description]) => (
+      <div className={styles.chartToolbar}>
+        <label className={styles.chartTypeControl}>
+          <span>Typ grafu</span>
+          <select
+            ref={viewSelectRef}
+            value={view}
+            aria-controls="financial-view"
+            onChange={(event) => setView(event.target.value as "flow" | "waterfall" | "comparison")}
+          >
+            <option value="flow">Tok tržeb</option>
+            <option value="waterfall">Od tržeb k výsledku</option>
+            <option value="comparison">Výnosy a náklady</option>
+          </select>
+        </label>
+        {view !== "flow" && (
+          <div className={styles.unitToolbar} role="group" aria-label="Jednotka srovnání">
             <button
-              key={id}
               type="button"
-              aria-label={title}
-              aria-pressed={view === id}
-              aria-controls="financial-view"
-              onClick={() => setView(id)}
+              aria-pressed={unit === "millions"}
+              onClick={() => setUnit("millions")}
             >
-              <span>
-                {number} <span aria-hidden="true">↗</span>
-              </span>
-              <strong>{title}</strong>
-              <small>{description}</small>
+              mil. EUR
             </button>
-          ))}
-        </div>
+            <button
+              type="button"
+              aria-pressed={unit === "hundred"}
+              onClick={() => setUnit("hundred")}
+            >
+              Na 100 € tržeb
+            </button>
+          </div>
+        )}
       </div>
-      {view !== "flow" && (
-        <div className={styles.unitToolbar} role="group" aria-label="Jednotka srovnání">
-          <button
-            type="button"
-            aria-pressed={unit === "millions"}
-            onClick={() => setUnit("millions")}
-          >
-            mil. EUR
-          </button>
-          <button
-            type="button"
-            aria-pressed={unit === "hundred"}
-            onClick={() => setUnit("hundred")}
-          >
-            Na 100 € tržeb
-          </button>
-        </div>
-      )}
       <div id="financial-view" className={styles.financialView}>
         {view === "flow" ? (
           <IncomeFlow embedded selected={selected} onSelect={setSelected} />
@@ -173,11 +156,7 @@ export default function FinancialOverview() {
             </button>
           </div>
         </div>
-      ) : (
-        <p className={styles.selectionHint}>
-          ↗ Vyber položku v grafu a zjisti, co se za číslem skrývá.
-        </p>
-      )}
+      ) : null}
       <div ref={detailRef} id="overview-detail" className={styles.overviewDetail}>
         {item && selected && detailOpen && (
           <IncomeFlowDetail

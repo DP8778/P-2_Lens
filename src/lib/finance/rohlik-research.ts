@@ -44,6 +44,39 @@ export const rohlikAudited: ReadonlyArray<{
 export const rohlik2026Reported = { grossDebtIncludingLeases: 319.4, netLoss: -66.1,
   adjustedEbitda: 23.2, operatingCashFlow: 12.7, source: rohlikSources["2026Summary"] } as const;
 
+/** Financial debt including leases, EUR millions, fiscal year-end 30 April.
+ * FY2023: prospectus PDF p.25 discloses non-current loans 33.356 + current 4.700;
+ * FY2025 report PDF p.57 discloses opening lease liabilities at 1 May 2023: 89.269.
+ * FY2024–2025: restated comparative / closing balances in FY2025 report p.41.
+ * FY2026 remains a secondary press transcription; no fabricated component split.
+ */
+export type RohlikDebtPoint = {
+  endYear: number; borrowings: number | null; leases: number | null;
+  grossDebt: number; cash: number | null; netDebt: number | null;
+  evidence: string; restated?: boolean;
+  sources: ReadonlyArray<{ label: string; href: string }>;
+};
+export const rohlikDebtHistory: ReadonlyArray<RohlikDebtPoint> = [
+  { endYear: 2023, borrowings: 33.356 + 4.700, leases: 89.269,
+    grossDebt: 33.356 + 4.700 + 89.269, cash: null, netDebt: null,
+    evidence: "Historické údaje IFRS",
+    sources: [
+      { label: "2023 · půjčky v prospektu", href: rohlikSources.prospectus.split("#")[0] + "#page=25" },
+      { label: "2023 · leasingy v auditu", href: rohlikSources.annual2025 + "#page=57" },
+    ] },
+  ...rohlikAudited.map(record => ({
+    endYear: record.endYear, borrowings: record.borrowings, leases: record.leases,
+    grossDebt: record.borrowings + record.leases, cash: record.cash, netDebt: record.netDebt,
+    evidence: record.restated ? "Audit IFRS · opravené srovnání" : "Audit IFRS",
+    restated: record.restated,
+    sources: [{ label: `${record.endYear} · audit`, href: rohlikSources.annual2025 + "#page=41" }],
+  })),
+  { endYear: 2026, borrowings: null, leases: null,
+    grossDebt: rohlik2026Reported.grossDebtIncludingLeases, cash: null, netDebt: null,
+    evidence: "Tiskový souhrn",
+    sources: [{ label: "2026 · tiskový souhrn", href: rohlik2026Reported.source }] },
+];
+
 /** Private-company indicative valuations (EUR millions), not quoted share prices.
  * 2024 comes from the disclosed financing round; 2026 is an external fund appraisal. */
 export const rohlikValuation = {

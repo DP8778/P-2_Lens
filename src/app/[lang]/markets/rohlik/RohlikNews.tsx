@@ -114,8 +114,7 @@ export default function RohlikNews() {
     <section className={styles.section} aria-labelledby="rohlik-news-title">
       <div className={styles.sectionHeading}>
         <span className={styles.overline}>ROHLÍK V ČASE</span>
-        <h2 id="rohlik-news-title">Poslední události</h2>
-        <p>Datované zprávy doplňují výkazy. Nová AI rešerše je volitelná a nemění finanční data.</p>
+        <h2 id="rohlik-news-title">Zprávy o Rohlíku</h2>
       </div>
       <div className={styles.newsPanel}>
         <div className={styles.newsPanelTop}>
@@ -149,45 +148,41 @@ export default function RohlikNews() {
             {items.map((item, index) => (
               <article key={`${item.eventDate}-${index}`} className={styles.newsItem}>
                 <time dateTime={item.eventDate}>
-                  {liveItems ? "Událost" : "Zveřejněno"}{" "}
                   {new Intl.DateTimeFormat("cs-CZ", {
                     day: "numeric",
                     month: "long",
                     year: "numeric",
                   }).format(new Date(`${item.eventDate}T12:00:00Z`))}
                 </time>
-                {item.title && <h3>{item.title}</h3>}
-                <p>{item.text}</p>
-                <div className={styles.newsSources}>
-                  {item.sources.map((source) => (
-                    <a
-                      key={source.url}
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={source.title}
-                    >
-                      {source.domain} ↗
-                    </a>
-                  ))}
+                <div className={styles.newsBody}>
+                  {item.title && <h3>{item.title}</h3>}
+                  <p>{item.text}</p>
+                  <div className={styles.newsSources}>
+                    {item.sources.map((source) => (
+                      <a
+                        key={source.url}
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={source.title}
+                      >
+                        {source.domain} ↗
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </div>
-        <p className={styles.newsFootnote}>
-          {liveItems && news ? (
-            <>
-              Rešerše:{" "}
-              {new Intl.DateTimeFormat("cs-CZ", { dateStyle: "medium" }).format(
-                new Date(news.researchedAt),
-              )}
-              . Souhrn vytváří AI; fakta ověř v odkazovaných zdrojích.
-            </>
-          ) : (
-            "Redakční výběr k 5. 12. 2026. Novější zprávy můžeš ověřit vlastním modelem."
-          )}
-        </p>
+        {liveItems && news && (
+          <p className={styles.newsFootnote}>
+            AI souhrn ·{" "}
+            {new Intl.DateTimeFormat("cs-CZ", { dateStyle: "medium" }).format(
+              new Date(news.researchedAt),
+            )}
+          </p>
+        )}
         <details ref={ownModel} className={styles.newsOwnModel}>
           <summary>Použít vlastní AI model</summary>
           <form

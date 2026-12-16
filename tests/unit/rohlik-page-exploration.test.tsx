@@ -32,7 +32,8 @@ it("distinguishes missing geography and focuses on years with a documented break
     />,
   );
   fireEvent.click(screen.getByRole("button", { name: /^2023:/ }));
-  expect(screen.getByText(/Pro tento rok je doložena celková výše/)).toBeVisible();
+  expect(screen.queryByText(/Pro tento rok je doložena celková výše/)).not.toBeInTheDocument();
+  expect(screen.queryByText("Tržby podle zemí · 2025")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Roky s rozpadem zemí" }));
   expect(screen.queryByRole("button", { name: /^2023:/ })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: /^2025:/ })).toHaveAttribute("aria-pressed", "true");
@@ -56,11 +57,15 @@ it("retains balance-sheet context across dates and restores focus on Escape", ()
 
 it("retains normalized units and the selected expense between waterfall and comparison", () => {
   render(<FinancialOverview />);
-  fireEvent.click(screen.getByRole("button", { name: "Od tržeb k výsledku" }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
+    target: { value: "waterfall" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Na 100 € tržeb" }));
   const distribution = screen.getByRole("button", { name: /^Prodej a distribuce: −31,77/ });
   fireEvent.click(distribution);
-  fireEvent.click(screen.getByRole("button", { name: "Výnosy a náklady" }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
+    target: { value: "comparison" },
+  });
   expect(screen.getByRole("button", { name: "Na 100 € tržeb" })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -74,26 +79,19 @@ it("retains normalized units and the selected expense between waterfall and comp
 
 it("starts with a readable comparison on mobile but honors an explicit chart choice", () => {
   const original = window.matchMedia;
-  window.matchMedia = jest
-    .fn()
-    .mockImplementation((query) => ({
-      matches: true,
-      media: query,
-      addEventListener: jest.fn(),
-      removeEventListener: jest.fn(),
-    }));
+  window.matchMedia = jest.fn().mockImplementation((query) => ({
+    matches: true,
+    media: query,
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+  }));
   try {
     render(<FinancialOverview />);
-    const views = screen.getByRole("group", { name: "Zobrazení výsledovky" });
-    expect(within(views).getByRole("button", { name: "Výnosy a náklady" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    fireEvent.click(within(views).getByRole("button", { name: "Tok tržeb" }));
-    expect(within(views).getByRole("button", { name: "Tok tržeb" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    expect(screen.getByRole("combobox", { name: "Typ grafu" })).toHaveValue("comparison");
+    fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
+      target: { value: "flow" },
+    });
+    expect(screen.getByRole("combobox", { name: "Typ grafu" })).toHaveValue("flow");
   } finally {
     window.matchMedia = original;
   }

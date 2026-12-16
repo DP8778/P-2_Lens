@@ -6,17 +6,17 @@ it("keeps an expense selected through all three views and exposes one shared det
   render(<FinancialOverview />);
   fireEvent.click(screen.getByRole("button", { name: /^Prodej a distribuce: 354,0/ }));
   expect(screen.getAllByText(/Náklady na doručení a prodej zahrnují/).length).toBeGreaterThan(0);
-  fireEvent.click(screen.getByRole("button", { name: "Od tržeb k výsledku" }));
-  const waterfall = screen.getByRole("group", { name: "Zobrazení výsledovky" });
-  expect(within(waterfall).getByRole("button", { name: "Od tržeb k výsledku" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
+    target: { value: "waterfall" },
+  });
+  expect(screen.getByRole("combobox", { name: "Typ grafu" })).toHaveValue("waterfall");
   expect(screen.getByRole("button", { name: /^Prodej a distribuce: −354,0/ })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  fireEvent.click(screen.getByRole("button", { name: "Výnosy a náklady" }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
+    target: { value: "comparison" },
+  });
   expect(screen.getByRole("heading", { name: "Prodej a distribuce" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Na 100 € tržeb" }));
   expect(
@@ -32,7 +32,9 @@ it("reconciles comparable totals and shows a signed net result, never a third co
   expect(comparison.income - comparison.costs).toBeCloseTo(comparison.net, 6);
   expect(comparison.perHundred(comparison.net)).toBeCloseTo(-8.3134, 3);
   render(<FinancialOverview />);
-  fireEvent.click(screen.getByRole("button", { name: "Výnosy a náklady" }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Typ grafu" }), {
+    target: { value: "comparison" },
+  });
   expect(screen.getAllByText("1 118,4").length).toBeGreaterThan(0);
   expect(screen.getAllByText("1 211,1").length).toBeGreaterThan(0);
   const table = screen.getByText("Částky v tabulce");

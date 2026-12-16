@@ -30,10 +30,9 @@ export default function ValuationHistory() {
     <figure className={styles.valuationChart}>
       <div className={styles.valuationChartHead}>
         <div>
-          <span>VÝVOJ OCENĚNÍ</span>
-          <h3>Od investičního kola k odhadu fondu</h3>
+          <h3>Vývoj ocenění</h3>
         </div>
-        <span>mld. EUR · čtyři doložené body</span>
+        <span>mld. EUR</span>
       </div>
       <div className={styles.valuationPlotScroll}>
         <svg
@@ -151,6 +150,10 @@ export default function ValuationHistory() {
       </figcaption>
       <details className={styles.compactDetails}>
         <summary>Všechna ocenění a jejich zdroje</summary>
+        <p>
+          Čtverec označuje investiční kolo, kruhy externí odhady. Spojnice jen naznačuje směr mezi
+          zveřejněnými údaji.
+        </p>
         <div className={styles.valuationEvents}>
           {observations.map((point, index) => (
             <div key={point.date}>
@@ -176,10 +179,6 @@ export default function ValuationHistory() {
           ))}
         </div>
       </details>
-      <p className={styles.valuationChartNote}>
-        Čtverec označuje investiční kolo, kruhy externí odhady. Vzdálenost bodů odpovídá času;
-        spojnice jen naznačuje směr mezi zveřejněnými údaji, nikoli známou tržní cenu mezi nimi.
-      </p>
     </figure>
   );
 }

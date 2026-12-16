@@ -3,6 +3,7 @@ import {
   historicalFilingArchive,
   rohlik2026Reported,
   rohlikAudited,
+  rohlikDebtHistory,
   rohlikOwners2024,
   rohlikRevenue,
   rohlikRevenueBreakdown2025,
@@ -62,7 +63,7 @@ function RevenueChart() {
   return (
     <RevenueHistory
       compactExplorer
-      title="Tržby podle zemí"
+      title="Vývoj tržeb"
       currency="EUR"
       defaultYear={2025}
       period="Účetní rok končí 30. dubna"
@@ -82,7 +83,7 @@ function RevenueChart() {
               ? rohlikRevenueBreakdown2025.byRegion
               : undefined,
       }))}
-      note="Rozpad na země je doložen pro 2024–2025. Ostatní roky zobrazují pouze celkové tržby. Změny konsolidace omezují srovnání."
+      note="Rozpad podle zemí: 2024–2025. Účetní rok končí 30. dubna."
       sources={[
         { href: rohlikSources.overview, label: "Prezentace" },
         { href: rohlikSources.annual2025 + "#page=40", label: "Závěrka 2025" },
@@ -93,77 +94,97 @@ function RevenueChart() {
 }
 
 function DebtChart() {
-  const max = rohlik2026Reported.grossDebtIncludingLeases;
+  const max = Math.max(...rohlikDebtHistory.map((record) => record.grossDebt));
   return (
-    <figure className={styles.figure}>
+    <figure
+      className={`${styles.figure} ${styles.debtHistory}`}
+      aria-labelledby="debt-history-title"
+    >
       <div className={styles.figureTop}>
-        <div>
-          <h3>Vývoj finančního dluhu</h3>
-          <p className={styles.localNote}>
-            Půjčky a leasingy na stejné škále; hotovost se odečítá až v čistém dluhu.
-          </p>
-        </div>
-        <span>mil. EUR · stav k 30. dubnu</span>
+        <h3 id="debt-history-title">Vývoj finančního dluhu</h3>
+        <span>mil. EUR · k 30. dubnu</span>
       </div>
       <div
         className={styles.debtRows}
         role="img"
-        aria-label="V roce 2024 půjčky 66,5, leasingy 134,5, hrubý finanční dluh 201,0, hotovost 48,0 a čistý dluh 153,0 milionů eur. V roce 2025 půjčky 80,7, leasingy 138,7, hrubý dluh 219,4, hotovost 41,6 a čistý dluh 177,8. Za rok 2026 tiskové shrnutí výroční zprávy uvádí hrubý dluh včetně leasingů 319,4; rozklad a čistý dluh zde nejsou ověřeny."
+        aria-label={rohlikDebtHistory
+          .map(
+            (record) =>
+              `${record.endYear}: finanční dluh ${decimal(record.grossDebt)} milionů eur. ${record.evidence}.` +
+              (record.borrowings !== null && record.leases !== null
+                ? ` Půjčky ${decimal(record.borrowings)}, leasingy ${decimal(record.leases)}.`
+                : " Rozpis není ověřen.") +
+              (record.netDebt !== null && record.cash !== null
+                ? ` Čistý dluh ${decimal(record.netDebt)}, hotovost ${decimal(record.cash)}.`
+                : ""),
+          )
+          .join(" ")}
       >
-        {rohlikAudited.map((record) => (
+        {rohlikDebtHistory.map((record) => (
           <div className={styles.debtRow} key={record.endYear}>
             <strong>
               {record.endYear}
               {record.restated && <sup>†</sup>}
             </strong>
-            <div className={styles.debtTrack}>
-              <div
-                className={styles.loans}
-                style={{ width: `${(record.borrowings / max) * 100}%` }}
-              />
-              <div className={styles.leases} style={{ width: `${(record.leases / max) * 100}%` }} />
+            <div className={styles.debtTrack} aria-hidden="true">
+              {record.borrowings !== null && record.leases !== null ? (
+                <>
+                  <div
+                    className={styles.loans}
+                    style={{ width: `${(record.borrowings / max) * 100}%` }}
+                  />
+                  <div
+                    className={styles.leases}
+                    style={{ width: `${(record.leases / max) * 100}%` }}
+                  />
+                </>
+              ) : (
+                <div
+                  className={styles.debtReported}
+                  style={{ width: `${(record.grossDebt / max) * 100}%` }}
+                />
+              )}
             </div>
-            <b>{decimal(record.borrowings + record.leases)} mil.</b>
-            <small>
-              čistý {decimal(record.netDebt)} · hotovost {decimal(record.cash)}
-            </small>
+            <b>{decimal(record.grossDebt)} mil.</b>
+            {record.netDebt !== null && record.cash !== null ? (
+              <small>
+                čistý {decimal(record.netDebt)} · hotovost {decimal(record.cash)}
+              </small>
+            ) : record.borrowings === null ? (
+              <small>{record.evidence}</small>
+            ) : null}
           </div>
         ))}
-        <div className={styles.debtRow}>
-          <strong>
-            2026<span className={styles.asterisk}>*</span>
-          </strong>
-          <div className={`${styles.debtTrack} ${styles.pressTrack}`}>
-            <div style={{ width: "100%" }} />
-          </div>
-          <b>319,4 mil.</b>
-          <small>rozklad zatím neověřen</small>
-        </div>
       </div>
       <div className={styles.legend}>
         <span>
           <i className={styles.loansKey} />
-          Půjčky a úročené závazky
+          Půjčky
         </span>
         <span>
           <i className={styles.leasesKey} />
           Leasingy
         </span>
         <span>
-          <i className={styles.pressKey} />
-          Tiskové shrnutí
+          <i className={styles.debtReportedKey} />
+          Celkem · bez ověřeného rozpisu
         </span>
       </div>
-      <figcaption className={styles.caption}>
-        <span>
-          Půjčky a leasingy, bez dodavatelských závazků. † Opravený audit 2024. * Rok 2026: tiskové
-          shrnutí, rozpis neověřen.
-        </span>
-        <span>
-          {source(`${rohlikSources.annual2025}#page=41`, "Audit a definice")}
-          {source(rohlikSources["2026Summary"], "Shrnutí 2026")}
-        </span>
-      </figcaption>
+      <details className={styles.compactDetails}>
+        <summary>Podklady a srovnatelnost let</summary>
+        <p>
+          Finanční dluh zahrnuje půjčky a leasingy. Rok 2023 vychází z historických údajů v
+          prospektu a auditu; † 2024 je opravené srovnání. Údaj 2026 je převzat z tiskového souhrnu.
+          Hotovost a čistý dluh uvádíme jen tam, kde jsou ověřeny.
+        </p>
+        <div className={styles.debtSources}>
+          {rohlikDebtHistory
+            .flatMap((record) => record.sources)
+            .map((item) => (
+              <span key={item.label}>{source(item.href, item.label)}</span>
+            ))}
+        </div>
+      </details>
     </figure>
   );
 }
@@ -175,10 +196,6 @@ function Ownership() {
       <div className={styles.sectionHeading}>
         <span className={styles.overline}>VLASTNICTVÍ</span>
         <h2 id="ownership-title">Akcie a vlastníci</h2>
-        <p>
-          Ocenění není burzovní kurz. Investiční kolo, odhady fondu a vlastnické podíly mají různá
-          data i podklady.
-        </p>
       </div>
       <div className={styles.ownershipWorkspace}>
         <div className={styles.valuationPanel}>
@@ -188,14 +205,12 @@ function Ownership() {
               <strong>
                 {decimal(rohlikValuation.externalAppraisal.millionEur / 1000, 3)} mld. EUR
               </strong>
-              <p>Externí ocenění pro fond Rohlik Growth. Nejde o cenu akcií na burze.</p>
             </div>
             <div className={styles.valuationRound}>
-              <span>POSLEDNÍ VEŘEJNĚ DOLOŽENÉ KOLO · 6/2024</span>
+              <span>INVESTIČNÍ KOLO · 6/2024</span>
               <strong>
                 {decimal(rohlikValuation.lastDisclosedRound.millionEur / 1000, 2)} mld. EUR
               </strong>
-              <p>Ocenění odvozené od investičního kola, nikoli dnešní obchodní kurz.</p>
             </div>
           </div>
           <ValuationHistory />
@@ -221,9 +236,7 @@ function Ownership() {
           </dl>
           <div className={styles.valuationFoot}>
             <p>
-              Rohlík není veřejně obchodovaný: aktuální tržní kapitalizaci ani cenu jedné akcie
-              nelze z veřejných dat ověřit. P/S je orientační poměr odhadu k tržbám za rok končící
-              30. 4. 2026.
+              Soukromá firma · ocenění z investičního kola a odhadů fondu, nikoli burzovní kurz.
             </p>
             <div>
               {source(rohlikValuation.lastDisclosedRound.source, "Kolo 2024")}
@@ -314,10 +327,6 @@ export function RohlikResearch({ lang }: { lang: string }) {
         <div className={styles.sectionHeading}>
           <span className={styles.overline}>TRŽBY</span>
           <h2 id="performance-title">Růst a geografický mix</h2>
-          <p>
-            Nejprve velikost skupiny v čase, potom složení vybraného roku. Česko zůstává modré v
-            každém období.
-          </p>
         </div>
         <RevenueChart />
       </section>

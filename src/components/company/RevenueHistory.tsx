@@ -59,7 +59,8 @@ export default function RevenueHistory({
       <header className={styles.figureHeader}>
         <h3 id={`${id}-title`}>{title}</h3>
         <span>
-          mil. {currency} · {period}
+          mil. {currency}
+          {!compactExplorer && ` · ${period}`}
         </span>
       </header>
       {compactExplorer && (
@@ -79,10 +80,15 @@ export default function RevenueHistory({
               Roky s rozpadem zemí
             </button>
           </div>
-          <span>Vyber rok pro detail · šrafování = bez rozpadu zemí</span>
         </div>
       )}
-      <div className={compactExplorer ? styles.revenueWorkspace : undefined}>
+      <div
+        className={
+          compactExplorer
+            ? `${styles.revenueWorkspace} ${!selected.regions ? styles.revenueFullWidth : ""}`
+            : undefined
+        }
+      >
         <div className={styles.historyChart}>
           <div className={styles.historyAxis} aria-hidden="true">
             {[max, (max * 2) / 3, max / 3, 0].map((v) => (
@@ -99,7 +105,7 @@ export default function RevenueHistory({
                 className={styles.historyColumn}
                 key={point.year}
                 aria-pressed={year === point.year}
-                aria-controls={`${id}-detail`}
+                aria-controls={!compactExplorer || point.regions ? `${id}-detail` : undefined}
                 aria-label={`${point.year}: ${n(point.total)} milionů ${currency}, ${point.evidence}. ${point.regions ? "Zobrazit rozdělení podle zemí." : "Rozdělení podle zemí není ověřeno."}`}
                 onClick={() => setYear(point.year)}
               >
@@ -123,47 +129,53 @@ export default function RevenueHistory({
             ))}
           </div>
         </div>
-        <div className={styles.historyDetail} id={`${id}-detail`} aria-live="polite">
-          <div>
-            <strong>{selected.year}</strong>
-            <span>
-              {selected.evidence} · účetní rok {selected.year}
-            </span>
-            <b>
-              {n(selected.total)} mil. {currency}
-            </b>
+        {(!compactExplorer || selected.regions) && (
+          <div className={styles.historyDetail} id={`${id}-detail`} aria-live="polite">
+            <div>
+              <strong>
+                {compactExplorer ? `Tržby podle zemí · ${selected.year}` : selected.year}
+              </strong>
+              {!compactExplorer && (
+                <>
+                  <span>{selected.evidence}</span>
+                  <b>
+                    {n(selected.total)} mil. {currency}
+                  </b>
+                </>
+              )}
+            </div>
+            {selected.regions ? (
+              <dl>
+                {selected.regions.map((r, i) => (
+                  <div key={r.label}>
+                    <dt>
+                      <i style={{ background: colorForRegion(r.label, i) }} />
+                      {r.label}
+                    </dt>
+                    <dd>
+                      {n(r.amount)} <small>{n((r.amount / selected.total) * 100)} %</small>
+                    </dd>
+                    {compactExplorer && (
+                      <div className={styles.regionTrack} aria-hidden="true">
+                        <i
+                          style={{
+                            width: `${(r.amount / selected.total) * 100}%`,
+                            background: colorForRegion(r.label, i),
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p>
+                Pro tento rok je doložena celková výše tržeb. Rozdělení podle zemí není v použitém
+                zdroji ověřeno.
+              </p>
+            )}
           </div>
-          {selected.regions ? (
-            <dl>
-              {selected.regions.map((r, i) => (
-                <div key={r.label}>
-                  <dt>
-                    <i style={{ background: colorForRegion(r.label, i) }} />
-                    {r.label}
-                  </dt>
-                  <dd>
-                    {n(r.amount)} <small>{n((r.amount / selected.total) * 100)} %</small>
-                  </dd>
-                  {compactExplorer && (
-                    <div className={styles.regionTrack} aria-hidden="true">
-                      <i
-                        style={{
-                          width: `${(r.amount / selected.total) * 100}%`,
-                          background: colorForRegion(r.label, i),
-                        }}
-                      />
-                    </div>
-                  )}
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <p>
-              Pro tento rok je doložena celková výše tržeb. Rozdělení podle zemí není v použitém
-              zdroji ověřeno.
-            </p>
-          )}
-        </div>
+        )}
       </div>
       <figcaption className={styles.caption}>
         <span>{note}</span>
