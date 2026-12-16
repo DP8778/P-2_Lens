@@ -1225,32 +1225,38 @@
 .selectionActions button { background: transparent; border: 0; cursor: pointer; color: var(--color-data-accent); font-size: 14px; }
 .selectionActions button:last-child { color: var(--color-text-secondary); font-size: 24px; }
 @media (max-width: 600px) { .chartTypeControl { width: 100%; } .chartTypeMenu { width: 100%; } .selectionSummary { align-items: flex-start; flex-direction: column; padding: 18px; } .selectionActions { flex-wrap: wrap; } }
-.overviewHeader {
-  align-items: stretch;
+.overview .overviewHeader {
+  align-items: center;
   gap: clamp(24px, 3vw, 52px);
+  min-height: 340px;
+  margin: calc(-1 * clamp(18px, 1.8vw, 26px)) calc(-1 * clamp(18px, 1.8vw, 26px)) 26px;
+  padding: clamp(28px, 3vw, 48px);
+  border-radius: 19px 19px 0 0;
+  background-color: #17181d;
+  background-image:
+    url("/textures/lens-contours.svg"),
+    radial-gradient(ellipse at 75% -30%, #655c8b3d, transparent 62%),
+    linear-gradient(115deg, #25262b, #14151a);
+  background-size: cover, 100% 100%, 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #f7f7f5;
+  box-shadow: inset 0 1px #ffffff20;
 }
 .overviewHeader > div:first-child {
   flex: 1 1 52%;
   min-width: 0;
   align-self: center;
 }
+.overviewHeader > div:first-child > span { color: #cbc9d4; }
+.overviewHeader h1 { color: #fff; }
+.overviewHeader > div:first-child p { color: #d3d1d7; max-width: 670px; }
 .overviewFacts {
   flex: 1 1 44%;
-  align-self: stretch;
   min-width: 0;
-  padding: clamp(19px, 2vw, 28px);
+  padding: 8px 0 8px clamp(24px, 3vw, 52px);
   color: #f7f8f5;
-  background-color: #191b19;
-  background-image:
-    url("/textures/brushed-graphite.svg"),
-    radial-gradient(ellipse at 42% -50%, #ffffff13, transparent 70%),
-    linear-gradient(180deg, #2d302d, #191b19);
-  background-size: 960px 256px, 100% 100%, 100% 100%;
-  background-repeat: repeat, no-repeat, no-repeat;
-  background-blend-mode: soft-light, normal, normal;
-  border: 1px solid #ffffff24;
-  border-radius: 14px;
-  box-shadow: inset 0 1px #ffffff2e, 0 10px 24px #14151417;
+  border-left: 1px solid #ffffff36;
 }
 .overviewFactsTop {
   display: flex;
@@ -1305,14 +1311,16 @@
   white-space: nowrap;
 }
 @media (max-width: 1050px) {
-  .overviewHeader { flex-direction: column; gap: 22px; }
+  .overview .overviewHeader { flex-direction: column; gap: 22px; }
   .overviewHeader > div:first-child { align-self: stretch; }
-  .overviewFacts { flex: auto; width: 100%; }
+  .overviewFacts { flex: auto; width: 100%; padding: 22px 0 0; border-left: 0; border-top: 1px solid #ffffff36; }
 }
 @media (max-width: 560px) {
   .overviewFactsTop { flex-wrap: wrap; }
   .overviewFactsTop span:last-child { text-align: left; }
-  .overviewFactGrid dd { font-size: 20px; }
+  .overviewFactGrid { grid-template-columns: 1fr; }
+  .overviewFactGrid > .overviewFactLoss { padding: 16px 0 0; border-left: 0; border-top: 1px solid #ffffff34; }
+  .overviewFactGrid dd { font-size: 24px; }
   .overviewFactRevenue dd { font-size: clamp(27px, 8vw, 38px); white-space: normal; }
 }
 .viewToolbar p {
