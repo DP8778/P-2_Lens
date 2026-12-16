@@ -148,37 +148,34 @@ export default function ValuationHistory() {
           Doklad ocenění ↗
         </a>
       </figcaption>
-      <details className={styles.compactDetails}>
-        <summary>Všechna ocenění a jejich zdroje</summary>
-        <p>
-          Čtverec označuje investiční kolo, kruhy externí odhady. Spojnice jen naznačuje směr mezi
-          zveřejněnými údaji.
-        </p>
-        <div className={styles.valuationEvents}>
-          {observations.map((point, index) => (
-            <div key={point.date}>
-              <button
-                type="button"
-                aria-pressed={selected === index}
-                onClick={() => setSelected(index)}
-              >
-                <span>
-                  {point.label} · {point.basis}
-                </span>
-                <strong>{formatted(point.billionEur)} mld. EUR</strong>
-              </button>
-              <a
-                href={point.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Zdroj ocenění ${point.label}`}
-              >
-                Zdroj ↗
-              </a>
-            </div>
-          ))}
-        </div>
-      </details>
+      <div
+        className={styles.valuationEvents}
+        role="group"
+        aria-label="Všechna ocenění a jejich zdroje"
+      >
+        {observations.map((point, index) => (
+          <div key={point.date}>
+            <button
+              type="button"
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+            >
+              <span>
+                {point.label} · {point.basis}
+              </span>
+              <strong>{formatted(point.billionEur)} mld. EUR</strong>
+            </button>
+            <a
+              href={point.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Zdroj ocenění ${point.label}`}
+            >
+              Zdroj ↗
+            </a>
+          </div>
+        ))}
+      </div>
     </figure>
   );
 }

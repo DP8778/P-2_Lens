@@ -201,7 +201,7 @@ function Ownership() {
       </div>
       <div className={styles.ownershipWorkspace}>
         <div className={styles.valuationPanel}>
-          <div className={`${styles.valuationTop} ${surface.dark}`}>
+          <div className={`${styles.valuationTop} ${surface.solid}`}>
             <div className={styles.valuationCurrent}>
               <span>INDIKATIVNÍ OCENĚNÍ · 30. 6. 2026</span>
               <strong>
@@ -249,9 +249,7 @@ function Ownership() {
         </div>
         <div className={styles.ownerLayout}>
           <div className={styles.ownerCard}>
-            <span>PROSPEKT DLUHOPISŮ · 2024</span>
             <h3>Rozdělení základního kapitálu</h3>
-            <p className={styles.localNote}>Podíl na celku · stav v prospektu 2024</p>
             <div className={styles.ownerRows}>
               {rohlikOwners2024.map((owner) => (
                 <div key={owner.name} className={styles.ownerRow}>
@@ -265,21 +263,7 @@ function Ownership() {
                 </div>
               ))}
             </div>
-            {source(rohlikSources.prospectus, "Prospekt · tabulka akcionářů")}
-          </div>
-          <div className={styles.ownerSide}>
-            <span>POZDĚJŠÍ DOKUMENT · 30. 4. 2025</span>
-            <strong>32,07 %</strong>
-            <p>Přímý podíl Rohlik.cz investment a.s. k 30. 4. 2025.</p>
-            <details className={styles.ownerMethod}>
-              <summary>Jak číst tyto podíly</summary>
-              <p>
-                Další účast vede přes Rohlik Growth SICAV. Podíly jednotlivých společností nelze
-                jednoduše sečíst jako osobní podíl Tomáše Čupra.
-              </p>
-            </details>
-            {source(`${rohlikSources.annual2025}#page=42`, "Výroční zpráva 2025")}
-            {source(rohlikSources.ownership2025, "Schéma 2025")}
+            {source(rohlikSources.prospectus, "Prospekt 2024 · tabulka akcionářů")}
           </div>
         </div>
       </div>

@@ -355,23 +355,27 @@
 .revenueExplorer .historyDetail strong { font-family: inherit; font-size: 14px; font-weight: 600; }
 
 .revenueWithSidebar {
+  --sidebar-inset-block: 22px;
+  --sidebar-inset-inline: 24px;
   display: grid;
+  padding: 0;
+  overflow: hidden;
   grid-template-columns: minmax(0, 1fr) 300px;
-  grid-template-areas: "heading aside" "chart aside" "caption aside" "table table";
+  grid-template-areas: "heading aside" "chart aside" "caption aside" "table aside";
   column-gap: 24px;
 }
-.revenueWithSidebar > .figureHeader { grid-area: heading; }
+.revenueWithSidebar > .figureHeader { grid-area: heading; margin: var(--sidebar-inset-block) 0 0 var(--sidebar-inset-inline); }
 .revenueWithSidebar .revenueWorkspace { display: contents; }
-.revenueWithSidebar .historyChart { grid-area: chart; margin-top: 20px; }
-.revenueWithSidebar > .caption { grid-area: caption; }
-.revenueWithSidebar > .dataTable { grid-area: table; }
+.revenueWithSidebar .historyChart { grid-area: chart; margin: 20px 0 16px var(--sidebar-inset-inline); }
+.revenueWithSidebar > .caption { grid-area: caption; margin-left: var(--sidebar-inset-inline); }
+.revenueWithSidebar > .dataTable { grid-area: table; margin: 16px 0 var(--sidebar-inset-block) var(--sidebar-inset-inline); }
 .revenueExplorer .darkRevenuePanel {
   grid-area: aside;
   display: flex;
   flex-direction: column;
   padding: 22px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   --research-region-1: #a59aff;
   --research-region-2: #91b5dc;
   --research-region-3: #92c3b4;
@@ -388,5 +392,9 @@
 .historySources a:focus-visible { outline: 2px solid #c3bbff; outline-offset: 3px; }
 @media (max-width: 1000px) {
   .revenueWithSidebar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "chart" "aside" "caption" "table"; }
+  .revenueWithSidebar > :is(.figureHeader, .caption, .dataTable), .revenueWithSidebar .historyChart { margin-right: var(--sidebar-inset-inline); }
   .revenueExplorer .darkRevenuePanel { padding: 20px; }
+}
+@media (max-width: 600px) {
+  .revenueWithSidebar { --sidebar-inset-block: 16px; --sidebar-inset-inline: 16px; }
 }

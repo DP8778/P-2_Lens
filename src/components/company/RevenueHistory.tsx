@@ -121,7 +121,7 @@ export default function RevenueHistory({
         </div>
         {(!compactExplorer || selected.regions) && (
           <div
-            className={`${styles.historyDetail} ${darkSidebar ? `${styles.darkRevenuePanel} ${surface.dark}` : ""}`}
+            className={`${styles.historyDetail} ${darkSidebar ? `${styles.darkRevenuePanel} ${surface.solid}` : ""}`}
             id={`${id}-detail`}
             aria-live="polite"
           >
