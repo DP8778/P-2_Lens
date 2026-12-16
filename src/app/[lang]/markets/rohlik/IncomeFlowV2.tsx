@@ -298,7 +298,7 @@ export default function IncomeFlowV2({
                 className={styles.bracket}
               />
               <path
-                d="M1275 222 C1290 222 1290 365 1328 365 M1275 347 H1328 M1275 472 C1290 472 1290 365 1328 365"
+                d="M1275 222 C1300 222 1300 366 1320 366 M1275 347 C1300 347 1300 366 1320 366 M1275 472 C1300 472 1300 366 1320 366"
                 className={styles.resultConnector}
               />
             </svg>
@@ -311,7 +311,7 @@ export default function IncomeFlowV2({
               onClick={() => toggle("income")}
               aria-controls={embedded ? "overview-detail" : "income-flow-detail"}
             >
-              + Ostatní výnosy {money(flow.otherIncome)}
+              + {money(flow.otherIncome)} · ostatní výnosy
             </button>
             {positions.map(({ key, x, y, tone, width }) => (
               <button
