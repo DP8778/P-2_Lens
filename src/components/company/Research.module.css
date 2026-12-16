@@ -3,6 +3,7 @@
   color: var(--color-data-accent);
 }
 :global([data-company="rohlik"]) .figure { border-radius: 12px; }
+:global([data-company="rohlik"]) .companyLinks { margin-bottom: 12px; }
 :global([data-company="rohlik"]) .unsegmented {
   background: var(--research-asset-2);
 }
@@ -352,3 +353,40 @@
 .revenueWorkspace.revenueFullWidth { grid-template-columns: minmax(0, 1fr); }
 .revenueExplorer .historyDetail > div { grid-template-columns: 1fr; }
 .revenueExplorer .historyDetail strong { font-family: inherit; font-size: 14px; font-weight: 600; }
+
+.revenueWithSidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: "heading aside" "chart aside" "caption aside" "table table";
+  column-gap: 24px;
+}
+.revenueWithSidebar > .figureHeader { grid-area: heading; }
+.revenueWithSidebar .revenueWorkspace { display: contents; }
+.revenueWithSidebar .historyChart { grid-area: chart; margin-top: 20px; }
+.revenueWithSidebar > .caption { grid-area: caption; }
+.revenueWithSidebar > .dataTable { grid-area: table; }
+.revenueExplorer .darkRevenuePanel {
+  grid-area: aside;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 0;
+  border-radius: 10px;
+  --research-region-1: #a59aff;
+  --research-region-2: #91b5dc;
+  --research-region-3: #92c3b4;
+  --research-region-4: #bcb0d4;
+  --research-region-5: #c2c6d1;
+}
+.revenueExplorer .darkRevenuePanel :is(span, small) { color: #d3d1d7; }
+.revenueExplorer .darkRevenuePanel > div { gap: 14px; }
+.revenueExplorer .darkRevenuePanel .historyUnit { grid-column: 1; grid-row: 1; text-align: right; font-size: 12px; }
+.revenueExplorer .darkRevenuePanel dl { align-content: start; gap: 16px; }
+.darkRevenuePanel .regionTrack { background: #ffffff20; }
+.historySources { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: auto; padding-top: 24px; font-size: 12px; }
+.historySources a { color: #c3bbff; text-decoration: underline; text-underline-offset: 3px; }
+.historySources a:focus-visible { outline: 2px solid #c3bbff; outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .revenueWithSidebar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "chart" "aside" "caption" "table"; }
+  .revenueExplorer .darkRevenuePanel { padding: 20px; }
+}

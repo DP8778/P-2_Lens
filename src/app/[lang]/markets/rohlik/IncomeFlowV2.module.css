@@ -157,17 +157,17 @@
   width: 100%;
   overflow: hidden;
   background: transparent;
-  height: 525px;
+  height: calc(525px * var(--flow-density, 1));
   min-width: 1120px;
 }
 .flows {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 580px;
+  height: calc(580px * var(--flow-density, 1));
   z-index: 1;
   overflow: visible;
-  transform: translateY(-65px);
+  transform: translateY(calc(-65px * var(--flow-density, 1)));
 }
 .band,
 .faded {
@@ -219,7 +219,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 6px;
-  min-height: 84px;
+  min-height: calc(84px * var(--flow-density, 1));
   padding: 16px 13px;
   border: 1px solid #ffffff79;
   border-radius: 20px;
@@ -232,7 +232,7 @@
     transform 0.2s,
     box-shadow 0.2s,
     opacity 0.2s;
-  translate: 0 -65px;
+  translate: 0 calc(-65px * var(--flow-density, 1));
   box-shadow:
     inset 0 1px 2px #ffffff56,
     inset 0 -12px 23px #060e1740,
@@ -240,10 +240,10 @@
   font-size: 1rem;
 }
 .primary {
-  height: 117px;
+  height: calc(117px * var(--flow-density, 1));
 }
 .revenueNode {
-  height: 120px;
+  height: calc(120px * var(--flow-density, 1));
 }
 .node:hover,
 .node.selected {
@@ -277,7 +277,7 @@
     0 12px 20px #16302b35;
 }
 .teal {
-  min-height: 111px;
+  min-height: calc(111px * var(--flow-density, 1));
   border-color: #7be6d6aa;
   background: linear-gradient(142deg, #1b7774, #145552 42%, #102d35 100%);
   box-shadow:
@@ -286,7 +286,7 @@
     0 12px 20px #16302b35;
 }
 .amber {
-  min-height: 96px;
+  min-height: calc(96px * var(--flow-density, 1));
   border-color: #ffd0a3b8;
   background: linear-gradient(140deg, #9b6039, #6b3b32 56%, #3a292c);
   box-shadow:
@@ -295,7 +295,7 @@
     0 12px 20px #16302b35;
 }
 .slate {
-  min-height: 84px;
+  min-height: calc(84px * var(--flow-density, 1));
   border-color: #dbe7e79c;
   background: linear-gradient(135deg, #49555b, #30363c 58%, #23292f);
   box-shadow:
@@ -304,7 +304,7 @@
     0 12px 20px #16302b35;
 }
 .red {
-  min-height: 112px;
+  min-height: calc(112px * var(--flow-density, 1));
   border-color: #ff9da7c4;
   background: linear-gradient(142deg, #ba5861, #8f3d4c 45%, #4b2737);
   box-shadow:
@@ -329,23 +329,23 @@
   font-weight: 650;
   letter-spacing: 0.01em;
   cursor: pointer;
-  translate: 0 -65px;
+  translate: 0 calc(-65px * var(--flow-density, 1));
   font-size: 0.8125rem;
 }
 .otherIncome {
   left: 45.2%;
-  top: 337px;
+  top: calc(337px * var(--flow-density, 1));
   color: #287970;
 }
 .available {
   left: 67.5%;
-  top: 136px;
+  top: calc(136px * var(--flow-density, 1));
   color: #5a6668;
   letter-spacing: 0.08em;
 }
 .costSum {
   left: 67.5%;
-  top: 542px;
+  top: calc(542px * var(--flow-density, 1));
   color: #344a4b;
   font-size: 12px;
 }
@@ -542,7 +542,13 @@
   padding: 0;
   width: 100%;
   min-width: 0;
+  --flow-density: .8;
 }
+.embedded .node { padding: 10px 11px; }
+.embedded .node span { font-size: 14px; }
+.embedded .node strong { font-size: 15px; }
+.embedded :is(.revenueNode, .teal, .red) strong { font-size: 18px; }
+.embedded .caption { margin-top: 6px; padding-top: 8px; }
 .mobileDigest {
   display: none;
 }

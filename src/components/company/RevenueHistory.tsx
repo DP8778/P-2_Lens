@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState } from "react";
 import styles from "./Research.module.css";
+import surface from "./ResearchSurface.module.css";
 export type RevenuePoint = {
   year: number;
   total: number;
@@ -35,8 +36,10 @@ export default function RevenueHistory({
   note,
   sources,
   compactExplorer = false,
+  darkDetail = false,
 }: {
   compactExplorer?: boolean;
+  darkDetail?: boolean;
   title: string;
   currency: string;
   period: string;
@@ -49,17 +52,25 @@ export default function RevenueHistory({
   const selected = points.find((p) => p.year === year) ?? points[points.length - 1];
   const id = useId();
   const max = Math.ceil(Math.max(...points.map((p) => p.total)) / 500) * 500;
+  const darkSidebar = compactExplorer && darkDetail && !!selected.regions;
+  const sourceLinks = sources.map((s) => (
+    <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
+      {s.label}
+    </a>
+  ));
   return (
     <figure
-      className={`${styles.figure} ${compactExplorer ? styles.revenueExplorer : ""}`}
+      className={`${styles.figure} ${compactExplorer ? styles.revenueExplorer : ""} ${darkSidebar ? styles.revenueWithSidebar : ""}`}
       aria-labelledby={`${id}-title`}
     >
       <header className={styles.figureHeader}>
         <h3 id={`${id}-title`}>{title}</h3>
-        <span>
-          mil. {currency}
-          {!compactExplorer && ` · ${period}`}
-        </span>
+        {!darkSidebar && (
+          <span>
+            mil. {currency}
+            {!compactExplorer && ` · ${period}`}
+          </span>
+        )}
       </header>
       <div
         className={
@@ -109,8 +120,13 @@ export default function RevenueHistory({
           </div>
         </div>
         {(!compactExplorer || selected.regions) && (
-          <div className={styles.historyDetail} id={`${id}-detail`} aria-live="polite">
+          <div
+            className={`${styles.historyDetail} ${darkSidebar ? `${styles.darkRevenuePanel} ${surface.dark}` : ""}`}
+            id={`${id}-detail`}
+            aria-live="polite"
+          >
             <div>
+              {darkSidebar && <span className={styles.historyUnit}>mil. {currency}</span>}
               <strong>
                 {compactExplorer ? `Tržby podle zemí · ${selected.year}` : selected.year}
               </strong>
@@ -153,18 +169,17 @@ export default function RevenueHistory({
                 zdroji ověřeno.
               </p>
             )}
+            {darkSidebar && (
+              <nav className={styles.historySources} aria-label="Zdroje tržeb">
+                {sourceLinks}
+              </nav>
+            )}
           </div>
         )}
       </div>
       <figcaption className={styles.caption}>
         <span>{note}</span>
-        <span>
-          {sources.map((s) => (
-            <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
-              {s.label}
-            </a>
-          ))}
-        </span>
+        {!darkSidebar && <span>{sourceLinks}</span>}
       </figcaption>
       <details className={styles.dataTable}>
         <summary>Data v tabulce</summary>

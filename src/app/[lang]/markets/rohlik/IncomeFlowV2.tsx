@@ -322,7 +322,7 @@ export default function IncomeFlowV2({
                 className={`${styles.node} ${styles[tone]} ${key === "primary" ? styles.primary : ""} ${key === "revenue" ? styles.revenueNode : ""} ${selected === key ? styles.selected : ""}`}
                 style={{
                   left: `${(x / 1570) * 100}%`,
-                  top: y,
+                  top: `calc(${y}px * var(--flow-density, 1))`,
                   width: `${((width ?? 190) / 1570) * 100}%`,
                 }}
                 onClick={() => toggle(key)}

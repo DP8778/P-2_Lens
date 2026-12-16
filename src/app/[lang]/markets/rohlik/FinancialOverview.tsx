@@ -8,6 +8,7 @@ import FinancialComparison from "./FinancialComparison";
 import { flowMoney } from "@/lib/finance/rohlik-flow-details";
 import graph from "./IncomeFlowV2.module.css";
 import styles from "./page.module.css";
+import surface from "@/components/company/ResearchSurface.module.css";
 
 const mobileQuery = "(max-width: 700px)";
 const subscribeToViewport = (notify: () => void) => {
@@ -90,7 +91,7 @@ export default function FinancialOverview() {
         }
       }}
     >
-      <header className={`${graph.header} ${styles.overviewHeader}`}>
+      <header className={`${graph.header} ${styles.overviewHeader} ${surface.dark}`}>
         <div>
           <span className={graph.eyebrow}>ONLINE POTRAVINY · AUDIT IFRS 2025</span>
           <h1 id="income-flow-heading">Rohlik Group</h1>

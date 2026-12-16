@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { rohlikBalanceSheets, rohlikSources } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
+import surface from "@/components/company/ResearchSurface.module.css";
 const n = (v: number) =>
   v.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 type Item = { label: string; value: number; color: string };
@@ -121,7 +122,7 @@ export default function BalanceSheet() {
         K 30. 4. {year} · mil. EUR{year === 2024 ? " · opravené srovnání" : ""}
       </p>
       <div id="balance-content" aria-live="polite">
-        <div className={styles.balanceMetrics}>
+        <div className={`${styles.balanceMetrics} ${surface.dark}`}>
           <div>
             <span>Závazky celkem</span>
             <strong>{n(b.liabilities)}</strong>

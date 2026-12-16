@@ -12,6 +12,7 @@ import {
   rohlikValuation,
 } from "@/lib/finance/rohlik-research";
 import styles from "./page.module.css";
+import surface from "@/components/company/ResearchSurface.module.css";
 import RevenueHistory from "@/components/company/RevenueHistory";
 import CompanyLinks from "@/components/company/CompanyLinks";
 import FinancialOverview from "./FinancialOverview";
@@ -63,6 +64,7 @@ function RevenueChart() {
   return (
     <RevenueHistory
       compactExplorer
+      darkDetail
       title="Vývoj tržeb"
       currency="EUR"
       defaultYear={2025}
@@ -199,7 +201,7 @@ function Ownership() {
       </div>
       <div className={styles.ownershipWorkspace}>
         <div className={styles.valuationPanel}>
-          <div className={styles.valuationTop}>
+          <div className={`${styles.valuationTop} ${surface.dark}`}>
             <div className={styles.valuationCurrent}>
               <span>INDIKATIVNÍ OCENĚNÍ · 30. 6. 2026</span>
               <strong>

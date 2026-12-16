@@ -21,12 +21,13 @@ it("keeps the complete revenue history visible while showing only documented cou
   render(
     <RevenueHistory
       compactExplorer
+      darkDetail
       title="Tržby podle zemí"
       currency="EUR"
       period="FY"
       defaultYear={2025}
       note="Zdrojová data"
-      sources={[]}
+      sources={[{ href: "https://example.com/annual-report", label: "Závěrka" }]}
       points={rohlikRevenue.map((p) => ({
         year: p.endYear,
         total: p.millionEur,
@@ -43,10 +44,22 @@ it("keeps the complete revenue history visible while showing only documented cou
   expect(screen.queryByRole("button", { name: "Roky s rozpadem zemí" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Celá historie" })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: /^2020:/ })).toBeVisible();
+  expect(
+    within(screen.getByRole("navigation", { name: "Zdroje tržeb" })).getByRole("link", {
+      name: "Závěrka",
+    }),
+  ).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: /^2023:/ }));
+  expect(screen.queryByRole("navigation", { name: "Zdroje tržeb" })).not.toBeInTheDocument();
+  expect(screen.getAllByRole("link", { name: "Závěrka" })).toHaveLength(1);
   expect(screen.queryByText(/Pro tento rok je doložena celková výše/)).not.toBeInTheDocument();
   expect(screen.queryByText("Tržby podle zemí · 2025")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /^2024:/ }));
+  expect(
+    within(screen.getByRole("navigation", { name: "Zdroje tržeb" })).getByRole("link", {
+      name: "Závěrka",
+    }),
+  ).toBeVisible();
   expect(screen.getByText("Tržby podle zemí · 2024")).toBeVisible();
   expect(screen.getByRole("button", { name: /^2024:/ })).toHaveAttribute("aria-pressed", "true");
 });
