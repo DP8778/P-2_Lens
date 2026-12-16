@@ -71,7 +71,8 @@ it("retains balance-sheet context across dates and restores focus on Escape", ()
   expect(screen.getByText(/Úročené půjčky jsou jednou složkou/)).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "2024" }));
   expect(loans).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByText(/VYSVĚTLENÍ POLOŽKY · 2024/)).toBeVisible();
+  expect(screen.getByText(/K 30. 4. 2024.*opravené srovnání/)).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Půjčky" })).toBeVisible();
   fireEvent.keyDown(screen.getByRole("button", { name: "2024" }), { key: "Escape" });
   expect(screen.queryByText(/Úročené půjčky jsou jednou složkou/)).not.toBeInTheDocument();
   expect(loans).toHaveFocus();

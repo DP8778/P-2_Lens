@@ -69,7 +69,6 @@ export default function FinancialComparison({
     <figure className={styles.comparison} aria-labelledby="comparison-title">
       <div className={styles.comparisonHeading}>
         <div>
-          <span className={styles.overline}>VÝSLEDOVKA · FY2025</span>
           <h3 id="comparison-title">
             {unit === "hundred" ? "Na každých 100 € tržeb" : "Výnosy a náklady"}
           </h3>

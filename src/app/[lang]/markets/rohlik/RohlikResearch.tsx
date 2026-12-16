@@ -196,7 +196,6 @@ function Ownership() {
   return (
     <section className={styles.section} id="vlastnictvi" aria-labelledby="ownership-title">
       <div className={styles.sectionHeading}>
-        <span className={styles.overline}>VLASTNICTVÍ</span>
         <h2 id="ownership-title">Akcie a vlastníci</h2>
       </div>
       <div className={styles.ownershipWorkspace}>
@@ -311,7 +310,6 @@ export function RohlikResearch({ lang }: { lang: string }) {
 
       <section className={styles.section} id="vykonnost" aria-labelledby="performance-title">
         <div className={styles.sectionHeading}>
-          <span className={styles.overline}>TRŽBY</span>
           <h2 id="performance-title">Růst a geografický mix</h2>
         </div>
         <RevenueChart />
@@ -319,18 +317,14 @@ export function RohlikResearch({ lang }: { lang: string }) {
 
       <section className={styles.section} id="dluh" aria-labelledby="debt-title">
         <div className={styles.sectionHeading}>
-          <span className={styles.overline}>FINANCOVÁNÍ</span>
           <h2 id="debt-title">Rozvaha a dluh</h2>
           <p>Co skupina vlastní, čím to financuje a kolik dluhu zbývá po odečtení hotovosti.</p>
         </div>
-        <BalanceSheet />
-        <div className={styles.debtTrend}>
+        <div className={styles.financingCard}>
+          <BalanceSheet />
           <DebtChart />
-        </div>
-        <details className={styles.compactDetails}>
-          <summary>Splatnosti závazků</summary>
           <DebtMaturity />
-        </details>
+        </div>
       </section>
 
       <Ownership />
@@ -352,7 +346,6 @@ export function RohlikResearch({ lang }: { lang: string }) {
         </div>{" "}
         <div className={styles.statement}>
           <div>
-            <span className={styles.overline}>AUDITOVANÉ VÝKAZY</span>
             <h3>Dva srovnatelné roky</h3>
           </div>
           <div className={styles.tableScroll}>
@@ -459,7 +452,6 @@ export function RohlikResearch({ lang }: { lang: string }) {
         </div>{" "}
         <section className={styles.section} aria-labelledby="archive-title">
           <div className={styles.sectionHeading}>
-            <span className={styles.overline}>ZDROJOVÉ DOKUMENTY</span>
             <h2 id="archive-title">Výkazy od počátků</h2>
             <p>
               Rohlík vznikl v roce 2014. Ve veřejném archivu jsou dohledatelné výroční dokumenty

@@ -113,7 +113,6 @@ export default function RohlikNews() {
   return (
     <section className={styles.section} aria-labelledby="rohlik-news-title">
       <div className={styles.sectionHeading}>
-        <span className={styles.overline}>ROHLÍK V ČASE</span>
         <h2 id="rohlik-news-title">Zprávy o Rohlíku</h2>
       </div>
       <div className={styles.newsPanel}>

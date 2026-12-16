@@ -202,7 +202,6 @@ export default function IncomeFlowV2({
       {!embedded && (
         <header className={styles.header}>
           <div>
-            <span className={styles.eyebrow}>ROHLIK GROUP / AUDIT IFRS 2025</span>
             <h1 id="income-flow-heading">Od tržeb k výsledku.</h1>
             <p>Odkud pocházejí tržby, co stojí zboží a proč hospodaření končí ztrátou.</p>
           </div>

@@ -84,7 +84,6 @@ export default function IncomeFlow() {
     <section id="prehled" className={styles.card} aria-labelledby="income-flow-heading">
       <header className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>ROHLIK GROUP · AUDIT IFRS 2025</span>
           <h1 id="income-flow-heading">Rohlik: od tržeb k výsledku</h1>
         </div>
         <span>1. 5. 2024 – 30. 4. 2025 · mil. EUR</span>

@@ -136,7 +136,6 @@ export default function EarningsFlow({
       <figure className={`${styles.figure} ${styles.waterfallFigure}`}>
         <div className={styles.figureTop}>
           <div>
-            <span className={styles.overline}>VÝSLEDOVKA · AUDIT IFRS</span>
             <h3 id="money-flow-title">Od tržeb k čisté ztrátě</h3>
           </div>
           <span>{unitLabel} · FY2025</span>
@@ -438,7 +437,6 @@ function CostDetailCard({
     <article className={styles.costCard}>
       <div className={styles.costCardHead}>
         <div>
-          <span className={styles.costEyebrow}>NÁKLADOVÁ SKUPINA</span>
           <h4>{title}</h4>
         </div>
         <div className={styles.costCardTotal}>

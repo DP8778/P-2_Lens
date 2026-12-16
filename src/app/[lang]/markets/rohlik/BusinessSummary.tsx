@@ -32,7 +32,6 @@ export default function BusinessSummary() {
   return (
     <section className={styles.section} aria-labelledby="business-summary-title">
       <div className={styles.sectionHeading}>
-        <span className={styles.overline}>OBCHODNÍ MODEL · POHLED LENS</span>
         <h2 id="business-summary-title">Co může zlepšit hospodaření</h2>
       </div>
       <div className={styles.businessCards}>

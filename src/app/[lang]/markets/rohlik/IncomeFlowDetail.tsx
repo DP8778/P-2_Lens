@@ -103,7 +103,6 @@ export default function IncomeFlowDetail({
     >
       <header className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>DETAIL POLOŽKY · ROHLIK GROUP · 2025</span>
           <h2 ref={headingRef} tabIndex={-1} id={`${uid}-title`}>
             {name}
           </h2>

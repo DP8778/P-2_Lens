@@ -93,7 +93,6 @@ export default function FinancialOverview() {
     >
       <header className={`${graph.header} ${styles.overviewHeader} ${surface.dark}`}>
         <div>
-          <span className={graph.eyebrow}>ONLINE POTRAVINY · AUDIT IFRS 2025</span>
           <h1 id="income-flow-heading">Rohlik Group</h1>
           <p>
             Skupina online supermarketů. V roce 2025 růst tržeb nestačil na pokrytí všech nákladů.
@@ -217,7 +216,6 @@ export default function FinancialOverview() {
       {item && selected ? (
         <div className={styles.selectionSummary} role="region" aria-label="Vybraná položka">
           <div>
-            <span>VYBRANÁ POLOŽKA · FY2025</span>
             <h2>{item.name}</h2>
             <p>{item.note}</p>
           </div>

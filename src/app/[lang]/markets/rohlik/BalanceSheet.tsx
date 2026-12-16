@@ -101,7 +101,6 @@ export default function BalanceSheet() {
     >
       <div className={styles.figureTop}>
         <div>
-          <span className={styles.overline}>ROZVAHA / AUDIT IFRS</span>
           <h3 id="balance-title">Aktiva a jejich financování</h3>
         </div>
         <div className={styles.switcher} role="group" aria-label="Rok rozvahy">
@@ -188,7 +187,6 @@ export default function BalanceSheet() {
         {selected ? (
           <div className={styles.balanceDetail}>
             <div>
-              <span className={styles.overline}>VYSVĚTLENÍ POLOŽKY · {year}</span>
               <h4>{selected}</h4>
               <p>{definitions[selected]}</p>
             </div>
