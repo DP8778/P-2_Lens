@@ -17,7 +17,7 @@ function chooseChart(view: keyof typeof chartLabels) {
   fireEvent.click(screen.getByRole("menuitemradio", { name: chartLabels[view] }));
 }
 
-it("distinguishes missing geography and focuses on years with a documented breakdown", () => {
+it("keeps the complete revenue history visible while showing only documented country detail", () => {
   render(
     <RevenueHistory
       compactExplorer
@@ -40,14 +40,14 @@ it("distinguishes missing geography and focuses on years with a documented break
       }))}
     />,
   );
+  expect(screen.queryByRole("button", { name: "Roky s rozpadem zemí" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Celá historie" })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /^2020:/ })).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: /^2023:/ }));
   expect(screen.queryByText(/Pro tento rok je doložena celková výše/)).not.toBeInTheDocument();
   expect(screen.queryByText("Tržby podle zemí · 2025")).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Roky s rozpadem zemí" }));
-  expect(screen.queryByRole("button", { name: /^2023:/ })).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: /^2025:/ })).toHaveAttribute("aria-pressed", "true");
   fireEvent.click(screen.getByRole("button", { name: /^2024:/ }));
-  fireEvent.click(screen.getByRole("button", { name: "Celá historie" }));
+  expect(screen.getByText("Tržby podle zemí · 2024")).toBeVisible();
   expect(screen.getByRole("button", { name: /^2024:/ })).toHaveAttribute("aria-pressed", "true");
 });
 

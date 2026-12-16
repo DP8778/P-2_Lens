@@ -45,10 +45,8 @@ export default function RevenueHistory({
   note: string;
   sources: ReadonlyArray<{ href: string; label: string }>;
 }) {
-  const [scope, setScope] = useState<"all" | "regions">("all");
   const [year, setYear] = useState(defaultYear);
   const selected = points.find((p) => p.year === year) ?? points[points.length - 1];
-  const shown = scope === "regions" ? points.filter((p) => p.regions) : points;
   const id = useId();
   const max = Math.ceil(Math.max(...points.map((p) => p.total)) / 500) * 500;
   return (
@@ -63,25 +61,6 @@ export default function RevenueHistory({
           {!compactExplorer && ` · ${period}`}
         </span>
       </header>
-      {compactExplorer && (
-        <div className={styles.historyToolbar}>
-          <div role="group" aria-label="Rozsah historie tržeb">
-            <button type="button" aria-pressed={scope === "all"} onClick={() => setScope("all")}>
-              Celá historie
-            </button>
-            <button
-              type="button"
-              aria-pressed={scope === "regions"}
-              onClick={() => {
-                setScope("regions");
-                if (!selected.regions) setYear(defaultYear);
-              }}
-            >
-              Roky s rozpadem zemí
-            </button>
-          </div>
-        </div>
-      )}
       <div
         className={
           compactExplorer
@@ -97,9 +76,9 @@ export default function RevenueHistory({
           </div>
           <div
             className={styles.historyBars}
-            style={{ gridTemplateColumns: `repeat(${shown.length},minmax(0,1fr))` }}
+            style={{ gridTemplateColumns: `repeat(${points.length},minmax(0,1fr))` }}
           >
-            {shown.map((point) => (
+            {points.map((point) => (
               <button
                 type="button"
                 className={styles.historyColumn}
