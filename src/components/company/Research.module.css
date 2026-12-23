@@ -1,13 +1,13 @@
 /* Keep navigation blue; green is reserved for financial outcomes. */
-:global([data-company="rohlik"]) :is(.companyLinks a:hover, .caption a, .dataTable a, .historyColumn[aria-pressed="true"] .columnYear) {
+:global([data-research-style="editorial"]) :is(.companyLinks a:hover, .caption a, .dataTable a, .historyColumn[aria-pressed="true"] .columnYear) {
   color: var(--color-data-accent);
 }
-:global([data-company="rohlik"]) .figure { border-radius: 12px; }
-:global([data-company="rohlik"]) .companyLinks { margin-bottom: 12px; }
-:global([data-company="rohlik"]) .unsegmented {
+:global([data-research-style="editorial"]) .figure { border-radius: 12px; }
+:global([data-research-style="editorial"]) .companyLinks { margin-bottom: 12px; }
+:global([data-research-style="editorial"]) .unsegmented {
   background: var(--research-asset-2);
 }
-:global([data-company="rohlik"]) .historyColumn[aria-pressed="true"] .historyBar { outline-color: var(--color-data-accent); }
+:global([data-research-style="editorial"]) .historyColumn[aria-pressed="true"] .historyBar { outline-color: var(--color-data-accent); }
 
 .companyLinks {
   display: flex;

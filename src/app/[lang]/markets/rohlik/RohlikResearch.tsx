@@ -1,4 +1,4 @@
-import localFont from "next/font/local";
+import { researchFontClassName } from "@/components/company/researchFonts";
 import {
   historicalFilingArchive,
   rohlik2026Reported,
@@ -22,32 +22,6 @@ import BusinessSummary from "./BusinessSummary";
 import RohlikNews from "./RohlikNews";
 import ValuationHistory from "./ValuationHistory";
 import { rohlikFinancingContext } from "@/lib/finance/rohlik-research";
-
-const geistSerif = localFont({
-  src: "../../../../fonts/GeistSerif-Variable.woff2",
-  weight: "100 900",
-  display: "swap",
-  variable: "--font-rohlik-serif",
-});
-
-const clashDisplay = localFont({
-  src: "../../../../fonts/ClashDisplay-Semibold.woff2",
-  weight: "600",
-  display: "swap",
-  variable: "--font-rohlik-clash",
-});
-const clashRegular = localFont({
-  src: "../../../../fonts/ClashDisplay-Regular.otf",
-  weight: "400",
-  display: "swap",
-  variable: "--font-rohlik-clash-regular",
-});
-const geistSans = localFont({
-  src: "../../../../fonts/Geist-Variable.woff2",
-  weight: "100 900",
-  display: "swap",
-  variable: "--font-rohlik-geist",
-});
 
 const decimal = (n: number, digits = 1) =>
   new Intl.NumberFormat("cs-CZ", {
@@ -303,7 +277,8 @@ export function RohlikResearch({ lang }: { lang: string }) {
   return (
     <main
       data-company="rohlik"
-      className={`${styles.page} ${geistSerif.variable} ${clashDisplay.variable} ${clashRegular.variable} ${geistSans.variable}`}
+      data-research-style="editorial"
+      className={`${styles.page} ${researchFontClassName}`}
     >
       <CompanyLinks lang={lang} active="rohlik" />
       <FinancialOverview />

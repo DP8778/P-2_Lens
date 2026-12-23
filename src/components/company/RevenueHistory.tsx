@@ -20,7 +20,6 @@ export const regionPalette = [
 const colorForRegion = (label: string, index: number) => {
   const known: Record<string, number> = {
     Česko: 0,
-    Německo: 1,
     Maďarsko: 2,
     Rakousko: 3,
     Ostatní: 4,

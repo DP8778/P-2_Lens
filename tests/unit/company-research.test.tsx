@@ -16,7 +16,8 @@ it('exposes Avast cost details in both views and keeps the historical period vis
  expect(screen.getByText(/Historický profil samostatného Avastu/)).toBeVisible();
  fireEvent.click(screen.getByRole('button',{name:/Náklady na služby/}));
  expect(screen.getByText('Provize a platební poplatky')).toBeVisible();
- fireEvent.click(screen.getByRole('button',{name:'Waterfall'}));
+ fireEvent.click(screen.getByRole('button',{name:/Typ grafu/}));
+ fireEvent.click(screen.getByRole('menuitemradio',{name:'Od tržeb k výsledku'}));
  fireEvent.click(screen.getByRole('button',{name:/Provozní náklady:.*Zobrazit detail/}));
  expect(screen.getByText('Výzkum a vývoj')).toBeVisible();
  expect(screen.getByText('397,0 mil. USD')).toBeVisible();

@@ -1,4 +1,4 @@
-.page[data-company="rohlik"] {
+.page[data-research-style="editorial"] {
   padding-top: 12px;
   --color-text-primary: #191918;
   --color-text-secondary: #62625c;
@@ -50,80 +50,80 @@
   font-family: var(--font-rohlik-geist), Arial, sans-serif;
   font-weight: 400;
 }
-.page[data-company="rohlik"] :is(h1, h2, h3) {
+.page[data-research-style="editorial"] :is(h1, h2, h3) {
   font-family: var(--font-rohlik-serif), Georgia, serif;
   font-weight: 400;
 }
-.page[data-company="rohlik"] :is(.sectionHeading h2, .figureTop h3, .ownerCard h3) { font-weight: 400; }
-.page[data-company="rohlik"] :is(button, input, select, svg text) {
+.page[data-research-style="editorial"] :is(.sectionHeading h2, .figureTop h3, .ownerCard h3) { font-weight: 400; }
+.page[data-research-style="editorial"] :is(button, input, select, svg text) {
   font-family: inherit;
 }
-.page[data-company="rohlik"] :is(.figure, .ownerCard, .ownerSide) {
+.page[data-research-style="editorial"] :is(.figure, .ownerCard, .ownerSide) {
   border-radius: 12px;
   box-shadow: 0 3px 12px #24231f05;
 }
-.page[data-company="rohlik"] .sectionHeading {
+.page[data-research-style="editorial"] .sectionHeading {
   border-top: 1px solid var(--color-border-default);
   padding-top: 22px;
   margin-top: 8px;
 }
-.page[data-company="rohlik"] .sectionHeading h2 {
+.page[data-research-style="editorial"] .sectionHeading h2 {
   font-size: clamp(32px, 3vw, 43px);
   letter-spacing: -0.035em;
   line-height: 1.12;
   margin: 3px 0 12px;
 }
-.page[data-company="rohlik"] .balanceMetrics {
+.page[data-research-style="editorial"] .balanceMetrics {
   gap: 14px;
   padding-top: 17px;
   border-top: 1px solid var(--color-border-default);
 }
-.page[data-company="rohlik"] .balanceMetrics > div {
+.page[data-research-style="editorial"] .balanceMetrics > div {
   gap: 5px;
   padding-left: 14px;
   border-left: 1px solid var(--color-border-default);
 }
-.page[data-company="rohlik"] .balanceMetrics span {
+.page[data-research-style="editorial"] .balanceMetrics span {
   font-size: 12px;
   font-weight: 500;
 }
-.page[data-company="rohlik"] .balanceMetrics strong {
+.page[data-research-style="editorial"] .balanceMetrics strong {
   font-family: var(--font-rohlik-clash-regular), Arial, sans-serif;
   font-size: clamp(17px, 1.5vw, 20px);
   font-weight: 400;
   letter-spacing: -0.015em;
 }
-.page[data-company="rohlik"] .switcher button[aria-pressed="true"] {
+.page[data-research-style="editorial"] .switcher button[aria-pressed="true"] {
   background: #191918;
   color: #fff;
 }
-.page[data-company="rohlik"] .overline {
+.page[data-research-style="editorial"] .overline {
   color: var(--color-text-secondary);
   font-family: var(--font-rohlik-geist), Arial, sans-serif;
   font-weight: 600;
 }
-.page[data-company="rohlik"] .balanceMetrics > div:first-child strong {
+.page[data-research-style="editorial"] .balanceMetrics > div:first-child strong {
   color: var(--color-text-primary);
 }
-.page[data-company="rohlik"] :is(.debtTrack .loans, .loansKey) {
+.page[data-research-style="editorial"] :is(.debtTrack .loans, .loansKey) {
   background: var(--research-debt-1);
 }
-.page[data-company="rohlik"] :is(.debtTrack .leases, .leasesKey) {
+.page[data-research-style="editorial"] :is(.debtTrack .leases, .leasesKey) {
   background: var(--research-debt-2);
 }
-.page[data-company="rohlik"] :is(.pressTrack > div, .pressKey) {
+.page[data-research-style="editorial"] :is(.pressTrack > div, .pressKey) {
   background: repeating-linear-gradient(45deg, var(--research-debt-2) 0 5px, var(--research-neutral-4) 5px 7px);
 }
-.page[data-company="rohlik"] .ownerRow:not(:first-child) .ownerTrack i {
+.page[data-research-style="editorial"] .ownerRow:not(:first-child) .ownerTrack i {
   background: var(--research-neutral-3);
 }
-.page[data-company="rohlik"] :is(.costTrack, .costItemTrack) i {
+.page[data-research-style="editorial"] :is(.costTrack, .costItemTrack) i {
   background: var(--research-neutral-3);
 }
-.page[data-company="rohlik"] .barValueInside {
+.page[data-research-style="editorial"] .barValueInside {
   fill: #191918;
 }
-:global([data-theme="dark"]) .page[data-company="rohlik"] {
+:global([data-theme="dark"]) .page[data-research-style="editorial"] {
   --color-text-primary: #eeeae2;
   --color-text-secondary: #c6c2b9;
   --color-text-muted: #a6a298;
@@ -1311,23 +1311,23 @@
 }
 
 /* Dark summaries punctuate the story while plot backgrounds remain light. */
-.page[data-company="rohlik"] .balanceMetrics {
+.page[data-research-style="editorial"] .balanceMetrics {
   border: 0;
   padding: 18px;
   border-radius: 10px;
 }
-.page[data-company="rohlik"] .balanceMetrics > div { border-color: #ffffff30; }
-.page[data-company="rohlik"] .balanceMetrics :is(span, small) { color: #d3d1d7; }
-.page[data-company="rohlik"] .balanceMetrics strong,
-.page[data-company="rohlik"] .balanceMetrics > div:first-child strong { color: #f7f7f5; }
-.page[data-company="rohlik"] .valuationTop {
+.page[data-research-style="editorial"] .balanceMetrics > div { border-color: #ffffff30; }
+.page[data-research-style="editorial"] .balanceMetrics :is(span, small) { color: #d3d1d7; }
+.page[data-research-style="editorial"] .balanceMetrics strong,
+.page[data-research-style="editorial"] .balanceMetrics > div:first-child strong { color: #f7f7f5; }
+.page[data-research-style="editorial"] .valuationTop {
   padding: 22px;
   margin: -22px -22px 20px;
   border-radius: 11px 11px 0 0;
 }
-.page[data-company="rohlik"] .valuationTop span { color: #d3d1d7; }
-.page[data-company="rohlik"] .valuationTop strong { color: #f7f7f5; }
-.page[data-company="rohlik"] .valuationRound { border-color: #ffffff30; }
+.page[data-research-style="editorial"] .valuationTop span { color: #d3d1d7; }
+.page[data-research-style="editorial"] .valuationTop strong { color: #f7f7f5; }
+.page[data-research-style="editorial"] .valuationRound { border-color: #ffffff30; }
 @media (max-width: 560px) {
   .overviewFactsTop { flex-wrap: wrap; }
   .overviewFactsTop span:last-child { text-align: left; }
@@ -1567,7 +1567,7 @@
   box-shadow: 0 3px 12px #24231f05;
 }
 .balanceSource { justify-content: flex-end; }
-.page[data-company="rohlik"] .financingCard > .figure {
+.page[data-research-style="editorial"] .financingCard > .figure {
   margin: 0;
   padding: clamp(18px, 1.8vw, 26px);
   border: 0;
@@ -1575,7 +1575,7 @@
   background: transparent;
   box-shadow: none;
 }
-.page[data-company="rohlik"] .financingCard > .figure + .figure {
+.page[data-research-style="editorial"] .financingCard > .figure + .figure {
   border-top: 1px solid var(--color-border-default);
 }
 .compactDetails {
@@ -1967,16 +1967,16 @@
 }
 
 /* Whole-page research layout: editorial headings, local exploration, evidence nearby. */
-.page[data-company="rohlik"] { --section-gap: 36px; }
-.page[data-company="rohlik"] > .section { margin-top: var(--section-gap); }
-.page[data-company="rohlik"] .sectionHeading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); column-gap: 32px; align-items: end; padding-top: 20px; margin-bottom: 16px; }
-.page[data-company="rohlik"] .sectionHeading > .overline { grid-column: 1/-1; margin-bottom: 6px; }
-.page[data-company="rohlik"] .sectionHeading h2 { font-size: clamp(28px, 2.5vw, 38px); margin: 0; }
-.page[data-company="rohlik"] .sectionHeading p { font-size: 14px; line-height: 1.5; max-width: 540px; }
-.page[data-company="rohlik"] :is(button, summary, a):focus-visible { outline: 2px solid var(--color-data-accent); outline-offset: 3px; }
+.page[data-research-style="editorial"] { --section-gap: 36px; }
+.page[data-research-style="editorial"] > .section { margin-top: var(--section-gap); }
+.page[data-research-style="editorial"] .sectionHeading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); column-gap: 32px; align-items: end; padding-top: 20px; margin-bottom: 16px; }
+.page[data-research-style="editorial"] .sectionHeading > .overline { grid-column: 1/-1; margin-bottom: 6px; }
+.page[data-research-style="editorial"] .sectionHeading h2 { font-size: clamp(28px, 2.5vw, 38px); margin: 0; }
+.page[data-research-style="editorial"] .sectionHeading p { font-size: 14px; line-height: 1.5; max-width: 540px; }
+.page[data-research-style="editorial"] :is(button, summary, a):focus-visible { outline: 2px solid var(--color-data-accent); outline-offset: 3px; }
 .localNote { margin: 7px 0 12px; color: var(--color-text-secondary); font-size: 12px; line-height: 1.5; }
-.page[data-company="rohlik"] .balanceMetrics { margin: 12px 0; padding: 18px; border: 0; }
-.page[data-company="rohlik"] .balanceMetrics strong { font-size: 24px; }
+.page[data-research-style="editorial"] .balanceMetrics { margin: 12px 0; padding: 18px; border: 0; }
+.page[data-research-style="editorial"] .balanceMetrics strong { font-size: 24px; }
 .balanceSide dl { gap: 0; }
 .balanceSide dl > div { align-items: center; min-height: 40px; border-bottom: 1px solid var(--color-bg-subtle); gap: 8px; }
 .balanceSide dt { align-items: center; min-width: 0; }
@@ -2003,7 +2003,7 @@
 .ownershipWorkspace .valuationMetrics { gap: 0; }
 .ownershipWorkspace .valuationMetrics > div { padding: 0 12px; min-width: 0; }
 .ownershipWorkspace .valuationMetrics > div:first-child { padding-left: 0; }
-.page[data-company="rohlik"] .valuationMetrics > div:nth-child(2) dd { color: var(--color-text-primary); font-size: 18px; }
+.page[data-research-style="editorial"] .valuationMetrics > div:nth-child(2) dd { color: var(--color-text-primary); font-size: 18px; }
 .ownershipWorkspace .ownerRows { gap: 10px; }
 .ownershipWorkspace .ownerTrack { height: 5px; }
 .ownershipWorkspace .ownerSide { padding: 18px 22px; }
@@ -2026,16 +2026,16 @@
   .ownershipWorkspace .valuationPlot { max-height: 260px; }
 }
 @media (max-width: 760px) {
-  .page[data-company="rohlik"] .sectionHeading { grid-template-columns: 1fr; gap: 8px; }
+  .page[data-research-style="editorial"] .sectionHeading { grid-template-columns: 1fr; gap: 8px; }
   .ownershipWorkspace .ownerLayout { grid-template-columns: 1fr; }
   .newsItem { grid-template-columns: 1fr; gap: 8px; }
   .newsSources { grid-column: auto; }
   .ownershipWorkspace .valuationTop { grid-template-columns: 1fr; }
   .ownershipWorkspace .valuationRound { border-left: 0; border-top: 1px solid var(--color-border-default); padding: 14px 0 0; }
   .valuationEvents button { flex-direction: column; }
-  .page[data-company="rohlik"] .balanceSide h4 { flex-wrap: wrap; gap: 6px; }
-  .page[data-company="rohlik"] .balanceSide dt button { min-height: 44px; }
-  .page[data-company="rohlik"] .debtRow { grid-template-columns: 48px minmax(0, 1fr) 80px; gap: 8px; }
+  .page[data-research-style="editorial"] .balanceSide h4 { flex-wrap: wrap; gap: 6px; }
+  .page[data-research-style="editorial"] .balanceSide dt button { min-height: 44px; }
+  .page[data-research-style="editorial"] .debtRow { grid-template-columns: 48px minmax(0, 1fr) 80px; gap: 8px; }
   .debtRow > small { grid-column: 2/-1; }
 }
 

@@ -1,6 +1,8 @@
 "use client";
 import { useId, useState } from "react";
 import { avastResearch as research } from "@/lib/finance/avast-research";
+import ResearchChartSelect from "@/components/company/ResearchChartSelect";
+import surface from "@/components/company/ResearchSurface.module.css";
 import graph from "../rohlik/IncomeFlowV2.module.css";
 import page from "../rohlik/page.module.css";
 import styles from "./avast.module.css";
@@ -86,7 +88,7 @@ const positions: { key: Key; x: number; y: number; width?: number; tone: string 
   { key: "direct", x: 30, y: 100, tone: "blue" },
   { key: "indirect", x: 30, y: 255, tone: "blue" },
   { key: "smb", x: 30, y: 365, tone: "blue" },
-  { key: "other", x: 30, y: 470, tone: "blue" },
+  { key: "other", x: 30, y: 480, tone: "blue" },
   { key: "revenue", x: 365, y: 250, width: 205, tone: "teal" },
   { key: "goods", x: 710, y: 110, tone: "amber" },
   { key: "gross", x: 710, y: 300, tone: "teal" },
@@ -98,11 +100,11 @@ const unit = 120 / s.revenue;
 const ribbon = (x1: number, x2: number, y1: number, y2: number, h: number) =>
   `M${x1} ${y1} C${x1 + 75} ${y1} ${x2 - 75} ${y2} ${x2} ${y2} V${y2 + h} C${x2 - 75} ${y2 + h} ${x1 + 75} ${y1 + h} ${x1} ${y1 + h}Z`;
 const links = [
-  { key: "direct", d: ribbon(209, 375, 100, 250, data.direct.value * unit), tone: "teal" },
+  { key: "direct", d: ribbon(209, 375, 100, 250, data.direct.value * unit), tone: "income" },
   {
     key: "indirect",
     d: ribbon(209, 375, 290, 250 + data.direct.value * unit, data.indirect.value * unit),
-    tone: "teal",
+    tone: "income",
   },
   {
     key: "smb",
@@ -113,12 +115,12 @@ const links = [
       250 + (data.direct.value + data.indirect.value) * unit,
       data.smb.value * unit,
     ),
-    tone: "teal",
+    tone: "income",
   },
   {
     key: "other",
     d: ribbon(209, 375, 510, 370 - data.other.value * unit, data.other.value * unit),
-    tone: "teal",
+    tone: "income",
   },
   { key: "goods", d: ribbon(559, 720, 250, 146, s.costOfRevenue * unit), tone: "amber" },
   {
@@ -150,40 +152,50 @@ export default function AvastFinancialOverview() {
   const detailId = `${id}-detail`;
   const choose = (key: Key) => setSelected((previous) => (previous === key ? null : key));
   return (
-    <section className={graph.card} aria-labelledby={`${id}-heading`}>
-      <header className={graph.header}>
+    <section className={`${graph.card} ${page.overview}`} aria-labelledby={`${id}-heading`}>
+      <header className={`${graph.header} ${page.overviewHeader} ${surface.dark}`}>
         <div>
-          <span className={graph.eyebrow}>KYBERBEZPEČNOST · AUDIT IFRS 2021</span>
           <h1 id={`${id}-heading`}>Avast</h1>
-          <p>Tržby, náklady a výsledek hospodaření.</p>
+          <p>
+            Historický profil samostatného Avastu za rok 2021. Od září 2022 patří do skupiny Gen
+            Digital.
+          </p>
         </div>
-        <span>
-          1. 1. – 31. 12. 2021
-          <br />
-          miliony USD
-        </span>
+        <div className={page.overviewFacts} aria-label="Hospodaření za rok 2021 v kostce">
+          <div className={page.overviewFactsTop}>
+            <span>FY2021 · AUDIT IFRS</span>
+            <span>1. 1. – 31. 12. 2021</span>
+          </div>
+          <dl className={page.overviewFactGrid}>
+            <div className={page.overviewFactRevenue}>
+              <dt>Tržby</dt>
+              <dd>{n(s.revenue)} mil. USD</dd>
+            </div>
+            <div className={page.overviewFactMargin}>
+              <dt>Hrubá marže</dt>
+              <dd>{n((s.grossProfit / s.revenue) * 100)} %</dd>
+            </div>
+            <div className={page.overviewFactLoss}>
+              <dt>Čistý zisk</dt>
+              <dd>{n(s.netIncome)} mil. USD</dd>
+            </div>
+          </dl>
+        </div>
       </header>
-      <p className={styles.historical}>
-        Historický profil samostatného Avastu. Od září 2022 patří do skupiny Gen Digital.
-      </p>
-      <div className={page.viewToolbar}>
-        <div className={page.switcher} role="group" aria-label="Zobrazení výsledovky">
-          {(
-            [
-              ["flow", "Tok tržeb"],
-              ["waterfall", "Waterfall"],
-            ] as const
-          ).map(([v, label]) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <p>Vyber položku pro vysvětlení a rozpad.</p>
+      <div className={page.chartToolbar}>
+        <ResearchChartSelect
+          id={`${id}-chart-type`}
+          options={[
+            { value: "flow", label: "Tok tržeb" },
+            { value: "waterfall", label: "Od tržeb k výsledku" },
+          ]}
+          value={view}
+          onChange={setView}
+        />
       </div>
       {view === "flow" ? (
         <div
-          className={graph.viewport}
+          className={`${graph.viewport} ${graph.embedded}`}
           tabIndex={0}
           role="region"
           aria-label="Tok tržeb Avastu; na malé obrazovce posuvný vodorovně"
@@ -197,13 +209,17 @@ export default function AvastFinancialOverview() {
               aria-label="Tržby 941,1, náklady na služby 149,5, hrubý zisk 791,6, provozní náklady 397,0 a provozní zisk 394,6 milionů USD. Po ostatních vlivech +55,7 a dani 101,9 činí čistý zisk 348,4 milionu USD."
             >
               <defs>
+                <linearGradient id={`${id}-income`}>
+                  <stop stopColor="var(--flow-income-start)" />
+                  <stop offset="1" stopColor="var(--flow-income-end)" />
+                </linearGradient>
                 <linearGradient id={`${id}-teal`}>
-                  <stop stopColor="#298782" />
-                  <stop offset="1" stopColor="#72bbb1" />
+                  <stop stopColor="var(--flow-margin-start)" />
+                  <stop offset="1" stopColor="var(--flow-margin-end)" />
                 </linearGradient>
                 <linearGradient id={`${id}-amber`}>
-                  <stop stopColor="#d9ad7d" />
-                  <stop offset="1" stopColor="#b57a50" />
+                  <stop stopColor="var(--flow-cost-start)" />
+                  <stop offset="1" stopColor="var(--flow-cost-end)" />
                 </linearGradient>
               </defs>
               {links.map((l) => (
@@ -223,7 +239,11 @@ export default function AvastFinancialOverview() {
                 aria-pressed={selected === key}
                 aria-controls={detailId}
                 className={`${graph.node} ${graph[tone]} ${key === "revenue" ? graph.revenueNode : ""} ${key === "direct" ? graph.primary : ""} ${selected === key ? graph.selected : ""}`}
-                style={{ left: `${(x / 1570) * 100}%`, top: y, width: `${(width / 1570) * 100}%` }}
+                style={{
+                  left: `${(x / 1570) * 100}%`,
+                  top: `calc(${y}px * var(--flow-density, 1))`,
+                  width: `${(width / 1570) * 100}%`,
+                }}
                 onClick={() => choose(key)}
               >
                 <span>{data[key].label}</span>
@@ -335,7 +355,10 @@ export default function AvastFinancialOverview() {
                       {n(value)}
                     </text>
                     <text x={x + 28} y="356" textAnchor="middle" className={page.categoryLabel}>
-                      {data[key].label.split(" ").map((word, j) => (
+                      {(key === "adjustments"
+                        ? ["Prodej části firmy", "a finance"]
+                        : data[key].label.split(" ")
+                      ).map((word, j) => (
                         <tspan key={j} x={x + 28} dy={j ? 13 : 0}>
                           {word}
                         </tspan>

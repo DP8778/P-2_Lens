@@ -1,4 +1,5 @@
-import localFont from "next/font/local";
+import { researchFontClassName } from "@/components/company/researchFonts";
+import surface from "@/components/company/ResearchSurface.module.css";
 import CompanyLinks from "@/components/company/CompanyLinks";
 import RevenueHistory from "@/components/company/RevenueHistory";
 import { avastResearch as research } from "@/lib/finance/avast-research";
@@ -6,23 +7,23 @@ import AvastFinancialOverview from "./AvastFinancialOverview";
 import AvastBalanceSheet from "./AvastBalanceSheet";
 import styles from "../rohlik/page.module.css";
 import own from "./avast.module.css";
-const geistSerif = localFont({
-  src: "../../../../fonts/GeistSerif-Variable.woff2",
-  weight: "100 900",
-  display: "swap",
-});
 export function AvastResearch({ lang }: { lang: string }) {
   return (
-    <main className={`${styles.page} ${geistSerif.className}`}>
+    <main
+      data-company="avast"
+      data-research-style="editorial"
+      className={`${styles.page} ${researchFontClassName}`}
+    >
       <CompanyLinks lang={lang} active="avast" />
       <AvastFinancialOverview />
       <section className={styles.section} aria-labelledby="avast-growth">
         <div className={styles.sectionHeading}>
-          <span className={styles.overline}>TRŽBY</span>
           <h2 id="avast-growth">Růst a geografický mix</h2>
         </div>
         <RevenueHistory
-          title="Tržby podle zemí"
+          title="Vývoj tržeb"
+          compactExplorer
+          darkDetail
           currency="USD"
           period="Kalendářní rok"
           defaultYear={2021}
@@ -47,14 +48,12 @@ export function AvastResearch({ lang }: { lang: string }) {
       </section>
       <section className={styles.section} aria-labelledby="avast-debt">
         <div className={styles.sectionHeading}>
-          <span className={styles.overline}>FINANCOVÁNÍ</span>
           <h2 id="avast-debt">Rozvaha a dluh</h2>
         </div>
         <AvastBalanceSheet />
       </section>
       <section className={styles.section} aria-labelledby="avast-ownership">
         <div className={styles.sectionHeading}>
-          <span className={styles.overline}>VLASTNICTVÍ</span>
           <h2 id="avast-ownership">Ze samostatné firmy do skupiny Gen</h2>
         </div>
         <div className={own.timeline}>
@@ -71,7 +70,7 @@ export function AvastResearch({ lang }: { lang: string }) {
               září ukončeno na londýnské burze.
             </p>
           </article>
-          <article>
+          <article className={surface.solid}>
             <span>Dnes</span>
             <h3>Značka Gen Digital</h3>
             <p>
@@ -104,7 +103,6 @@ export function AvastResearch({ lang }: { lang: string }) {
       </section>
       <section className={styles.section} aria-labelledby="avast-summary">
         <div className={styles.sectionHeading}>
-          <span className={styles.overline}>SHRNUTÍ · INTERPRETACE LENS</span>
           <h2 id="avast-summary">Obchodní model a jeho limity</h2>
         </div>
         <div className={styles.moatGrid}>

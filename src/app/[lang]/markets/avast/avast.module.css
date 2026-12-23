@@ -1,19 +1,10 @@
-.historical {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  padding: 12px 16px;
-  margin: 0 0 20px;
-  border-left: 3px solid var(--research-amber);
-  background: var(--color-bg-subtle);
-  color: var(--color-text-secondary);
-}
 .canvas {
-  height: 530px;
+  height: calc(530px * var(--flow-density, 1));
 }
 .adjustments {
   position: absolute;
   left: 83.9%;
-  top: 310px;
+  top: calc(310px * var(--flow-density, 1));
   display: grid;
   gap: 12px;
   max-width: 15%;
@@ -25,13 +16,13 @@
   padding: 8px 0;
   border: 0;
   border-bottom: 1px solid var(--color-border-default);
-  color: var(--research-teal);
+  color: var(--research-positive-text);
   background: transparent;
   text-align: left;
   cursor: pointer;
 }
 .adjustments button + button {
-  color: var(--research-amber);
+  color: var(--color-text-secondary);
 }
 .detail {
   margin: 18px 0 0;
@@ -74,7 +65,7 @@
 }
 .detail a {
   font-size: 0.8125rem;
-  color: var(--research-teal);
+  color: var(--research-positive-text);
   text-underline-offset: 4px;
 }
 .detail dl {
@@ -109,7 +100,7 @@
 }
 .timeline span {
   font-size: 0.8125rem;
-  color: var(--research-teal);
+  color: var(--research-positive-text);
 }
 .timeline h3 {
   margin: 12px 0;
@@ -132,5 +123,38 @@
   }
   .detail {
     padding: 18px;
+  }
+}
+
+/* The Gen endpoint closes the timeline with the same plain graphite surface as the geography sidebar. */
+.timeline {
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-bg-surface);
+}
+.timeline article {
+  min-width: 0;
+  padding: 24px;
+  border-left: 0;
+}
+.timeline article + article {
+  border-left: 1px solid var(--color-border-default);
+}
+.timeline article:last-child :is(span, p) {
+  color: #d3d1d7;
+}
+.timeline h3 {
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  .timeline {
+    gap: 0;
+  }
+  .timeline article + article {
+    border-left: 0;
+    border-top: 1px solid var(--color-border-default);
   }
 }
